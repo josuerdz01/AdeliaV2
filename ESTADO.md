@@ -65,14 +65,15 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 - [x] Mostrar fracciones visuales en proyección y permitir discusión y puntos de participación.
 - [x] Aislar los grupos y controles por sesión del docente.
 
-## En curso: última retroalimentación solicitada
+## Implementado: última retroalimentación solicitada
 
-- [ ] Permitir confirmar el acierto aunque la explicación sea breve, vacía o imprecisa, sin bloquear por un mínimo de caracteres.
-- [ ] Revisar por separado la explicación y ofrecer una observación concreta cuando no sustente bien la respuesta; el acierto lógico debe conservarse.
-- [ ] Al mostrar una pista nueva, desplazarla a la vista y darle foco.
-- [ ] Mostrar «Probemos otra manera de verlo» y «Tu idea está tomando forma» en una tarjeta flotante/modal.
-- [ ] Hacer más vistoso el acierto con celebración, conservando la paleta y respetando movimiento reducido.
-- [ ] Verificar estos cambios en navegador y actualizar esta lista al subirlos.
+- [x] Permitir confirmar el acierto aunque la explicación sea breve, vacía o imprecisa, sin bloquear por un mínimo de caracteres.
+- [x] Revisar por separado la explicación y ofrecer una observación concreta cuando no sustente bien la respuesta; el acierto lógico debe conservarse incluso si falla OpenAI.
+- [x] Al mostrar una pista nueva, desplazarla a la vista y darle foco.
+- [x] Mostrar «Probemos otra manera de verlo» y «Tu idea está tomando forma» en una tarjeta flotante/modal.
+- [x] Hacer más vistoso el acierto con celebración, conservando la paleta y respetando movimiento reducido.
+- [x] Verificar estos cambios en navegador y actualizar esta lista al subirlos.
+- [x] Mantener el contexto de teclado al volver de la retroalimentación y enfocar la pregunta al pasar al reto nuevo.
 
 ## Pendientes de lo solicitado
 
@@ -91,8 +92,10 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 11 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios.
+- 15 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicaciones vacías/breves y conservación del acierto ante una observación de IA o un error del proveedor.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
+- Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
+- La revisión de la última retroalimentación no sustituye la comparación visual completa de todas las pantallas con el demo original, que sigue pendiente.
 - El backend persiste datos localmente en SQLite. Un despliegue necesita un volumen persistente.
 - El manifiesto web está incluido. No está implementado el funcionamiento completo sin conexión ni se ha verificado la instalación en todos los dispositivos.
 - Las cuentas no incluyen todavía recuperación de contraseña ni verificación de correo; son ampliaciones posteriores al alcance solicitado.

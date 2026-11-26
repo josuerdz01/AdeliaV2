@@ -21,7 +21,7 @@ El servidor admite `OPENAI_API_KEY` y `OPENAI_MODEL` desde el entorno. También 
 
 - React, TypeScript, Vite, Tailwind y React Router.
 - Node, Express, SQLite nativo de Node y WebSocket.
-- OpenAI Responses API con JSON Schema estricto para el análisis inicial.
+- OpenAI Responses API con JSON Schema estricto para el análisis inicial y la revisión independiente del razonamiento.
 - Escena de foco y apagador recuperada de ADELia V1 con React Three Fiber/Drei. SVG para fracciones; Three.js, ley de Snell y dispersión aproximada para óptica, cargados bajo demanda.
 - Fuentes Fredoka y Plus Jakarta Sans alojadas localmente.
 
@@ -32,7 +32,7 @@ El servidor admite `OPENAI_API_KEY` y `OPENAI_MODEL` desde el entorno. También 
 1. Bienvenida → selección de perfil → Conozcámonos mejor (las seis pantallas originales) → dos reactivos y explicación → ruta sugerida.
 2. El análisis combina preferencias declaradas con dos reactivos y una explicación. Es una orientación inicial, no una prueba de dominio general. Si OpenAI falla se muestra el error y se permite explorar sin presentar un análisis simulado.
 3. Descubre tiene desplazamiento vertical con encaje por tema, botones y teclado. Los guardados viven en Mi perfil.
-4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes y registrar una explicación.
+4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes. Una explicación breve, imprecisa o vacía no bloquea el acierto. OpenAI puede revisar el razonamiento por separado y proponer una mejora; si falla, el acierto sigue registrado.
 5. «Un foco, dos estados» conserva la escena 3D y el sonido opcional de V1. Explorar → predecir tres cambios → cambiar la regla de los símbolos. La transferencia se registra en Lógica y reglas.
 6. Mi perfil conserva intentos, lecciones completadas, guardados, tamaño de texto y acceso opcional a la cuenta.
 7. ADELia Aula permite crear grupos, consultar señales por alumno y por grupo, revisar lecciones completadas y dirigir proyecciones.
@@ -41,7 +41,7 @@ El servidor admite `OPENAI_API_KEY` y `OPENAI_MODEL` desde el entorno. También 
 
 El grupo de demostración está identificado y contiene alumnos ficticios. Los grupos creados por el usuario comienzan vacíos. Los estudiantes se unen mediante un código desde Mi perfil, y solo el propietario puede consultar los datos de ese grupo.
 
-La señal «Reforzar» se deriva del último intento de una habilidad: respuesta incorrecta o dos o más pistas. «En progreso» describe una observación; no certifica dominio. La explicación se registra, pero no recibe una calificación semántica automática. Los puntos de participación del proyector no alteran el avance individual.
+La señal «Reforzar» se deriva del último intento de una habilidad: respuesta incorrecta o dos o más pistas. «En progreso» describe una observación; no certifica dominio. La explicación se registra y puede recibir una observación con IA que no altera el acierto ni los indicadores del grupo. Los puntos de participación del proyector no alteran el avance individual.
 
 Las cuentas usan contraseñas con scrypt y sesiones HttpOnly. El registro conserva el progreso del invitado. Este MVP no incluye verificación de correo ni recuperación de contraseña. No se deben usar datos reales de menores en el grupo de demostración.
 
@@ -62,6 +62,20 @@ pnpm start
 La suite comprueba aislamiento entre docentes, persistencia de intentos, transferencia en fracciones, acceso a cuentas, sincronización y ocultación de respuestas, contratos de OpenAI y cálculo óptico.
 
 El build produce `dist/client` y `dist/server/index.js`; Node sirve ambos desde un solo proceso. Hay un Dockerfile para un servidor Node con volumen persistente `/data`. Configura `OPENAI_API_KEY` como secreto, `DATABASE_PATH` en almacenamiento persistente y `COOKIE_SECURE=true` cuando sirvas mediante HTTPS. La aplicación usa una única instancia Node/SQLite; varias réplicas requerirían base compartida y distribución de eventos.
+
+En producción, configura las variables en el servicio que ejecuta Node. `ADELIA_ENV_FILE` es una comodidad local; una ruta de tu computadora no estará disponible en el servidor.
+
+| Variable | Configuración de producción |
+| --- | --- |
+| `OPENAI_API_KEY` | Clave como secreto del backend, sin comillas envolventes ni prefijo `VITE_`. |
+| `OPENAI_MODEL` | `gpt-4.1-mini`, o el modelo compatible configurado en tu proyecto. |
+| `NODE_ENV` | `production`. |
+| `HOST` | `0.0.0.0`. |
+| `PORT` | Puerto asignado por el proveedor; por defecto `4173`. |
+| `DATABASE_PATH` | Ruta en un volumen persistente; en Docker, `/data/adelia.sqlite`. |
+| `COOKIE_SECURE` | `true` al servir por HTTPS. |
+
+Comprueba `/api/health`: `ok: true` confirma que el servidor responde y `aiAvailable: true` indica que hay una clave configurada. Para comprobar también su validez, prueba el análisis o una explicación en la app.
 
 El manifiesto web está incluido. Esta versión necesita conexión al backend para iniciar sesión, sincronizar datos y analizar con OpenAI; no promete funcionamiento completo sin conexión.
 

@@ -6,6 +6,7 @@ import {WebSocketServer,WebSocket} from 'ws';
 import {z} from 'zod';
 import {openStore,createUser,getProfile,updateProfile,sessionFor,newSession,getProgress,hash} from './store';
 import {analyzeOnboarding,onboardingSchema} from './ai';
+import {reviewReasoning} from './reasoning';
 import {createClassroom,demoClassroom,getClassroom,code} from './classrooms';
 import {LESSONS,lessonById,transferFor} from '../shared/content';
 import type {ProjectionState,Profile} from '../shared/types';
@@ -21,7 +22,7 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
  const setCookie=(res:Response,token:string)=>res.setHeader('Set-Cookie',`adelia_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=7776000${options.secureCookies?'; Secure':''}`);
  app.disable('x-powered-by');app.use(express.json({limit:'16kb'}));
  const limits=new Map<string,{count:number;until:number}>();
- app.use('/api',(req,res,next)=>{if(req.method!=='POST'||!['/auth/login','/auth/register','/onboarding'].includes(req.path)){next();return;}const now=Date.now();for(const [k,v]of limits)if(v.until<now)limits.delete(k);const key=`${req.ip}:${req.path}`,limit=req.path==='/onboarding'?80:12;const bucket=limits.get(key)??{count:0,until:now+300000};bucket.count++;limits.set(key,bucket);if(bucket.count>limit){res.setHeader('Retry-After','300');res.status(429).json({error:'Hagamos una pausa breve antes de volver a intentarlo.'});return;}next();});
+ app.use('/api',(req,res,next)=>{if(req.method!=='POST'||!['/auth/login','/auth/register','/onboarding','/attempts'].includes(req.path)){next();return;}const now=Date.now();for(const [k,v]of limits)if(v.until<now)limits.delete(k);const key=`${req.ip}:${req.path}`,limit=req.path==='/onboarding'?80:req.path==='/attempts'?60:12;const bucket=limits.get(key)??{count:0,until:now+300000};bucket.count++;limits.set(key,bucket);if(bucket.count>limit){res.setHeader('Retry-After','300');res.status(429).json({error:'Hagamos una pausa breve antes de volver a intentarlo.'});return;}next();});
  app.use((req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('X-Frame-Options','SAMEORIGIN');if(req.path.startsWith('/api/'))res.setHeader('Cache-Control','no-store');next();});
  app.get('/api/health',(_req,res)=>res.json({ok:true,aiAvailable:!!options.apiKey,runtime:'node'}));
  // Invitados y cuentas usan la misma sesión de servidor: nunca se confía en un userId enviado por el navegador.
@@ -41,11 +42,12 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
   const profile:Profile={...getProfile(db,req.userId),alias:data.alias,stage:data.stage,interests:data.interests,preference:data.preference,readingEnjoyment:data.readingEnjoyment,readingConfidence:data.readingConfidence,onboarded:true,assessment};updateProfile(db,profile);res.json({profile,assessment});
  }));
  app.post('/api/onboarding/skip',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35),stage:z.string().max(50),interests:z.array(z.string().max(40)).max(9)}).parse(req.body);const profile={...getProfile(db,req.userId),...data,onboarded:true};updateProfile(db,profile);res.json({profile});}));
- app.post('/api/attempts',route((req,res)=>{
-  const data=z.object({lessonId:z.string(),answer:z.number().int().min(0).max(3),explanation:z.string().trim().min(15).max(1500),hints:z.number().int().min(0).max(4),clientId:z.string().min(8).max(100),phase:z.enum(['practice','transfer']).default('practice')}).parse(req.body);const lesson=lessonById(data.lessonId);if(!lesson){res.status(404).json({error:'No encontramos esa lección.'});return;}
+ app.post('/api/attempts',route(async(req,res)=>{
+  const data=z.object({lessonId:z.string(),answer:z.number().int().min(0).max(3),explanation:z.string().trim().max(1500).default(''),hints:z.number().int().min(0).max(4),clientId:z.string().min(8).max(100),phase:z.enum(['practice','transfer']).default('practice')}).parse(req.body);const lesson=lessonById(data.lessonId);if(!lesson){res.status(404).json({error:'No encontramos esa lección.'});return;}
   const transfer=transferFor(lesson.id);if(transfer&&data.phase==='transfer'&&!db.prepare('SELECT id FROM attempts WHERE user_id=? AND lesson_id=? AND correct=1 LIMIT 1').get(req.userId,lesson.id)){res.status(400).json({error:'Primero completa la exploración del laboratorio.'});return;}
   const exercise=transfer&&data.phase==='transfer'?transfer:lesson;const correct=data.answer===exercise.correct;const completed=correct&&(!transfer||data.phase==='transfer');db.prepare('INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,client_id) DO NOTHING').run(randomUUID(),req.userId,lesson.id,lesson.skill,correct?1:0,data.hints,data.explanation,completed?1:0,new Date().toISOString(),data.clientId);
-  res.json({correct,completed,feedback:correct?exercise.why:'Revisa qué representa cada opción. Puedes pedir una pista y volver a intentarlo.',progress:getProgress(db,req.userId)});
+  const reasoning=correct?await reviewReasoning(exercise,data.explanation,options.apiKey,options.model,options.fetcher):null;
+  res.json({correct,completed,reasoning,feedback:correct?exercise.why:'Revisa qué representa cada opción. Puedes pedir una pista y volver a intentarlo.',progress:getProgress(db,req.userId)});
  }));
  app.put('/api/saved/:lessonId',route((req,res)=>{if(!lessonById(String(req.params.lessonId))){res.status(404).json({error:'No encontramos esa lección.'});return;}const saved=z.boolean().parse(req.body.saved);if(saved)db.prepare('INSERT OR IGNORE INTO saved VALUES (?,?)').run(req.userId,String(req.params.lessonId));else db.prepare('DELETE FROM saved WHERE user_id=? AND lesson_id=?').run(req.userId,String(req.params.lessonId));res.json({progress:getProgress(db,req.userId)});}));
  app.post('/api/auth/register',route((req,res)=>{const data=z.object({email:z.email().max(200),password:z.string().min(10).max(200),alias:z.string().trim().min(1).max(35)}).parse(req.body);const email=data.email.toLowerCase();if(db.prepare('SELECT id FROM users WHERE email=?').get(email)){res.status(409).json({error:'Ya existe una cuenta con ese correo. Puedes iniciar sesión.'});return;}const salt=randomBytes(16).toString('hex');const password=`${salt}:${scryptSync(data.password,salt,64).toString('hex')}`;db.prepare('UPDATE users SET email=?,password_hash=?,alias=? WHERE id=?').run(email,password,data.alias,req.userId);res.json({profile:getProfile(db,req.userId)});}));
