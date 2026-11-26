@@ -7,6 +7,8 @@ import {z} from 'zod';
 import {openStore,createUser,getProfile,updateProfile,sessionFor,newSession,getProgress,hash} from './store';
 import {analyzeOnboarding,onboardingSchema,AiAnalysisError} from './ai';
 import {reviewReasoning} from './reasoning';
+import {accessibilitySchema} from './accessibility';
+import {buildLearningPath} from '../shared/accessibility';
 import {createClassroom,demoClassroom,getClassroom,code} from './classrooms';
 import {LESSONS,lessonById,transferFor} from '../shared/content';
 import type {ProjectionState,Profile} from '../shared/types';
@@ -33,20 +35,20 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
  });
  const route=(fn:(req:UserRequest,res:Response)=>unknown)=>async(req:Request,res:Response,next:NextFunction)=>{try{await fn(req as UserRequest,res);}catch(e){next(e);}};
  app.get('/api/bootstrap',route((req,res)=>{const enrollment=db.prepare('SELECT c.code FROM classes c JOIN enrollments e ON e.class_id=c.id WHERE e.user_id=? AND c.is_demo=0 LIMIT 1').get(req.userId) as {code:string}|undefined;res.json({profile:getProfile(db,req.userId),progress:getProgress(db,req.userId),aiAvailable:!!options.apiKey,classCode:enrollment?.code??null});}));
- app.patch('/api/profile',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35).optional(),textScale:z.number().min(0.9).max(1.3).optional()}).parse(req.body);const p={...getProfile(db,req.userId),...data};updateProfile(db,p);res.json(p);}));
+ app.patch('/api/profile',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35).optional(),textScale:z.number().min(0.9).max(1.6).optional(),accessibility:accessibilitySchema.optional()}).parse(req.body);const p={...getProfile(db,req.userId),...data};if(data.accessibility&&p.assessment?.observed){const learningPath=buildLearningPath(p.accessibility,p.assessment.observed.mathCorrect,p.assessment.observed.readingCorrect);p.assessment={...p.assessment,learningPath,nextLesson:learningPath[0].lessonId,explanation:learningPath[0].support};}updateProfile(db,p);res.json(p);}));
  app.post('/api/onboarding',route(async(req,res)=>{
-  const data=onboardingSchema.parse(req.body);if(!options.apiKey){res.status(503).json({error:'El análisis con OpenAI todavía no está disponible. Puedes reintentar o continuar explorando.',code:'AI_UNAVAILABLE'});return;}
+  const data=onboardingSchema.parse(req.body);data.accessibility??=getProfile(db,req.userId).accessibility;if(!options.apiKey){res.status(503).json({error:'El análisis con OpenAI todavía no está disponible. Puedes reintentar o continuar explorando.',code:'AI_UNAVAILABLE'});return;}
   const day=new Date().toISOString().slice(0,10);const usage=db.prepare('SELECT count FROM usage WHERE user_id=? AND day=?').get(req.userId,day) as {count:number}|undefined;if((usage?.count??0)>=12){res.status(429).json({error:'Ya realizaste los análisis disponibles hoy. Tu ruta anterior sigue guardada.'});return;}
   // Reservar antes de esperar evita sobrepasar el límite con solicitudes simultáneas.
   // Un fallo del servicio libera la reserva para que el estudiante pueda reintentar.
   db.prepare('INSERT INTO usage VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET count=count+1').run(req.userId,day);
   let assessment:Awaited<ReturnType<typeof analyzeOnboarding>>;
   try{assessment=await analyzeOnboarding(data,options.apiKey,options.model,options.fetcher);}catch(error){db.prepare('UPDATE usage SET count=MAX(0,count-1) WHERE user_id=? AND day=?').run(req.userId,day);throw error;}
-  const profile:Profile={...getProfile(db,req.userId),alias:data.alias,stage:data.stage,interests:data.interests,preference:data.preference,readingEnjoyment:data.readingEnjoyment,readingConfidence:data.readingConfidence,onboarded:true,assessment};updateProfile(db,profile);res.json({profile,assessment});
+  const profile:Profile={...getProfile(db,req.userId),alias:data.alias,stage:data.stage,interests:data.interests,preference:data.preference,readingEnjoyment:data.readingEnjoyment,readingConfidence:data.readingConfidence,accessibility:data.accessibility,onboarded:true,assessment};updateProfile(db,profile);res.json({profile,assessment});
  }));
- app.post('/api/onboarding/skip',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35),stage:z.string().max(50),interests:z.array(z.string().max(40)).max(9)}).parse(req.body);const profile={...getProfile(db,req.userId),...data,onboarded:true};updateProfile(db,profile);res.json({profile});}));
+ app.post('/api/onboarding/skip',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35),stage:z.string().max(50),interests:z.array(z.string().max(40)).max(9),accessibility:accessibilitySchema.optional()}).parse(req.body);const profile={...getProfile(db,req.userId),...data,accessibility:data.accessibility??getProfile(db,req.userId).accessibility,onboarded:true};updateProfile(db,profile);res.json({profile});}));
  app.post('/api/attempts',route(async(req,res)=>{
-  const data=z.object({lessonId:z.string(),answer:z.number().int().min(0).max(3),explanation:z.string().trim().max(1500).default(''),hints:z.number().int().min(0).max(4),clientId:z.string().min(8).max(100),phase:z.enum(['practice','transfer']).default('practice')}).parse(req.body);const lesson=lessonById(data.lessonId);if(!lesson){res.status(404).json({error:'No encontramos esa lección.'});return;}
+  const data=z.object({lessonId:z.string(),answer:z.number().int().min(0).max(3),explanation:z.string().trim().min(1,'Cuéntanos cómo llegaste a tu idea.').max(1500),hints:z.number().int().min(0).max(4),clientId:z.string().min(8).max(100),phase:z.enum(['practice','transfer']).default('practice')}).parse(req.body);const lesson=lessonById(data.lessonId);if(!lesson){res.status(404).json({error:'No encontramos esa lección.'});return;}
   const transfer=transferFor(lesson.id);if(transfer&&data.phase==='transfer'&&!db.prepare('SELECT id FROM attempts WHERE user_id=? AND lesson_id=? AND correct=1 LIMIT 1').get(req.userId,lesson.id)){res.status(400).json({error:'Primero completa la exploración del laboratorio.'});return;}
   const exercise=transfer&&data.phase==='transfer'?transfer:lesson;const correct=data.answer===exercise.correct;const completed=correct&&(!transfer||data.phase==='transfer');db.prepare('INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,client_id) DO NOTHING').run(randomUUID(),req.userId,lesson.id,lesson.skill,correct?1:0,data.hints,data.explanation,completed?1:0,new Date().toISOString(),data.clientId);
   const reasoning=correct?await reviewReasoning(exercise,data.explanation,options.apiKey,options.model,options.fetcher):null;

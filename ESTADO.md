@@ -67,13 +67,37 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 
 ## Implementado: última retroalimentación solicitada
 
-- [x] Permitir confirmar el acierto aunque la explicación sea breve, vacía o imprecisa, sin bloquear por un mínimo de caracteres.
+- [x] Conservar el acierto con una explicación breve o imprecisa. Por la solicitud más reciente, la explicación ahora es obligatoria: no se admite vacía ni solo espacios.
 - [x] Revisar por separado la explicación y ofrecer una observación concreta cuando no sustente bien la respuesta; el acierto lógico debe conservarse incluso si falla OpenAI.
 - [x] Al mostrar una pista nueva, desplazarla a la vista y darle foco.
 - [x] Mostrar «Probemos otra manera de verlo» y «Tu idea está tomando forma» en una tarjeta flotante/modal.
 - [x] Hacer más vistoso el acierto con celebración, conservando la paleta y respetando movimiento reducido.
 - [x] Verificar estos cambios en navegador y actualizar esta lista al subirlos.
 - [x] Mantener el contexto de teclado al volver de la retroalimentación y enfocar la pregunta al pasar al reto nuevo.
+
+## Accesibilidad del estudiante y ruta adaptada
+
+- [x] Nuevo primer paso del cuestionario para elegir presentación habitual, baja visión, uso sin apoyo visual y dictado. Las seis pantallas anteriores se conservan después.
+- [x] Guardar los apoyos desde ese primer paso, conservarlos al recargar y permitir cambiarlos desde Mi perfil, sin exigir un diagnóstico.
+- [x] Baja visión: texto ampliado, mayor contraste, controles y estados de foco visibles; conservar el zoom manual.
+- [x] Uso sin apoyo visual: controles por teclado, descripciones textuales del foco y del prisma, representación de fracciones con etiquetas y lectura en voz alta.
+- [x] Dictado en explicaciones del cuestionario y de los ejercicios, con inicio/detención, revisión del texto, aviso de permisos/compatibilidad y escritura alternativa. No se graba ni envía audio al backend de ADELia.
+- [x] Tomar los apoyos funcionales y los aciertos observados en cuenta en OpenAI y en una secuencia de aprendizaje progresiva. Los apoyos no cambian el acierto ni excluyen temas.
+- [x] Mostrar la secuencia y recomendar el siguiente descubrimiento pendiente conforme se completan actividades.
+- [x] Hacer obligatoria «¿Cómo llegaste a esa idea?» en interfaz y servidor, también en el reto de transferencia. Un texto breve o impreciso no elimina un acierto lógico.
+- [x] Lectura en voz alta para todos en «Probemos otra manera de verlo», «Tu idea está tomando forma» y descubrimiento completado, con control para detenerla.
+- [ ] Validar con VoiceOver y NVDA y con estudiantes que utilicen estos apoyos; no se afirma una auditoría completa de accesibilidad.
+- [ ] Probar dictado con voz y micrófono reales en los navegadores de la presentación. La integración y el tratamiento de transcripciones se han comprobado sin capturar audio del usuario.
+
+## Ajustes de interacción solicitados
+
+- [x] Mantener las acciones del cuestionario, sus resultados, los ejercicios y los resultados de la ruleta en la parte inferior visible.
+- [x] Separar el contenido desplazable y el pie de acciones de las hojas de retroalimentación e inicio de sesión.
+- [x] Transición del indicador entre iniciar sesión y crear cuenta, con aparición gradual del campo de apodo y respeto a movimiento reducido.
+- [x] Permitir girar la ruleta al tocarla, además del botón; activación con teclado y bloqueo durante el giro.
+- [x] Filtros de Laboratorio de ideas en una sola fila con desplazamiento horizontal.
+- [x] Campos de entrada con un mínimo de 16 px para evitar el zoom automático al enfocar, conservando el zoom manual.
+- [ ] Confirmar el comportamiento de foco, teclado virtual y zoom en un iPhone/Safari físico.
 
 ## Pendientes de lo solicitado
 
@@ -103,9 +127,9 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 27 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicaciones vacías/breves, conservación del acierto, límites de salida del análisis inicial, errores del proveedor y recuperación del cupo tras fallos.
+- 32 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
-- Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
+- Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. La explicación vacía se comprobó bajo la regla anterior; la nueva validación la rechaza. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
 - La revisión de la última retroalimentación no sustituye la comparación visual completa de todas las pantallas con el demo original, que sigue pendiente.
 - El backend persiste datos localmente en SQLite. Un despliegue necesita un volumen persistente.
 - El manifiesto web está incluido. No está implementado el funcionamiento completo sin conexión ni se ha verificado la instalación en todos los dispositivos.

@@ -29,13 +29,27 @@ El servidor admite `OPENAI_API_KEY` y `OPENAI_MODEL` desde el entorno. También 
 
 ## Flujos
 
-1. Bienvenida → selección de perfil → Conozcámonos mejor (las seis pantallas originales) → dos reactivos y explicación → ruta sugerida.
+1. Bienvenida → selección de perfil → Conozcámonos mejor (apoyos de accesibilidad y las seis pantallas originales) → dos reactivos y explicación → ruta sugerida.
 2. El análisis combina preferencias declaradas con dos reactivos y una explicación. Es una orientación inicial, no una prueba de dominio general. Si OpenAI falla se muestra el error y se permite explorar sin presentar un análisis simulado.
 3. Descubre tiene desplazamiento vertical con encaje por tema, botones y teclado. Los guardados viven en Mi perfil.
-4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes. Una explicación breve, imprecisa o vacía no bloquea el acierto. OpenAI puede revisar el razonamiento por separado y proponer una mejora; si falla, el acierto sigue registrado.
+4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes. La explicación es obligatoria, escrita o dictada; una explicación breve o imprecisa no elimina el acierto lógico. OpenAI puede revisar el razonamiento por separado y proponer una mejora; si falla, el acierto sigue registrado.
 5. «Un foco, dos estados» conserva la escena 3D y el sonido opcional de V1. Explorar → predecir tres cambios → cambiar la regla de los símbolos. La transferencia se registra en Lógica y reglas.
 6. Mi perfil conserva intentos, lecciones completadas, guardados, tamaño de texto y acceso opcional a la cuenta.
 7. ADELia Aula permite crear grupos, consultar señales por alumno y por grupo, revisar lecciones completadas y dirigir proyecciones.
+
+## Accesibilidad y voz
+
+El primer paso del cuestionario del estudiante permite elegir presentación habitual, baja visión o uso sin apoyo visual, y activar el dictado. Los apoyos se guardan antes de continuar y se pueden editar en Mi perfil. Los perfiles anteriores reciben valores por defecto sin perder sus datos.
+
+Baja visión amplía el texto y aumenta el contraste. El modo sin apoyo visual ofrece descripciones y controles por teclado para el foco y el prisma, sin depender del lienzo 3D. Fracciones mantiene etiquetas y una lectura de su estado. Los ejercicios, las pistas, el cuestionario y las tarjetas de retroalimentación tienen lectura en voz alta con inicio y detención; no requiere activar un perfil de discapacidad.
+
+La ruta combina las respuestas de los reactivos con preferencias funcionales de presentación. Comienza con reglas o textos breves y escala hacia actividades con más variables; todos los temas siguen disponibles. Completar una actividad actualiza la recomendación al siguiente paso pendiente. Las preferencias no se usan para inferir menor capacidad ni para cambiar aciertos.
+
+El dictado usa `SpeechRecognition` o `webkitSpeechRecognition` cuando el navegador lo admite. Se inicia únicamente al pulsar el micrófono; el texto se puede revisar antes de enviarlo. Algunos navegadores procesan voz mediante un servicio externo. ADELia recibe la transcripción, no el audio. Si el navegador no admite dictado o no se permite el micrófono, se puede escribir o usar el dictado del teclado del sistema. La lectura usa `speechSynthesis` con voz en español disponible en el dispositivo.
+
+Las explicaciones de los ejercicios son obligatorias y se validan también en el servidor, incluyendo transferencia. Se acepta texto breve; la IA revisa la coherencia por separado. Los CTA de resultados y los pies de las hojas permanecen visibles; los campos conservan al menos 16 px y no se bloquea el zoom manual.
+
+Queda validar con lectores de pantalla, micrófonos y dispositivos físicos de la presentación. Consulta ESTADO.md para las comprobaciones pendientes.
 
 ## Datos del aula
 

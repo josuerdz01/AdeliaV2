@@ -32,7 +32,7 @@ test('el contrato enviado a OpenAI limita los textos y exige una orientación in
    assert.equal(schema.properties[field].maxItems,3);
    assert.equal(schema.properties[field].items.maxLength,140);
   }
-  return generated({...plan,explanation:'a'.repeat(400)});
+  return generated({...plan,nextLesson:'patrones',explanation:'a'.repeat(400)});
  };
  const result=await analyzeOnboarding(answers,'test-key',undefined,fetcher);
  assert.equal(result.source,'openai');

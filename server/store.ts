@@ -3,6 +3,7 @@ import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import type {Profile,Progress,Attempt} from '../shared/types';
+import {DEFAULT_ACCESSIBILITY} from '../shared/accessibility';
 export function openStore(path:string){
  if(path!==':memory:')mkdirSync(dirname(path),{recursive:true});
  const db=new DatabaseSync(path); db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
@@ -19,12 +20,12 @@ export function openStore(path:string){
 export type Store=ReturnType<typeof openStore>;
 export const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
 export function createUser(db:Store,alias='Explorador'){
- const id=randomUUID();const profile:Profile={id,alias,stage:'Secundaria',interests:[],preference:'Con experimentos visuales',onboarded:false,email:null,assessment:null,textScale:1};
+ const id=randomUUID();const profile:Profile={id,alias,stage:'Secundaria',interests:[],preference:'Con experimentos visuales',onboarded:false,email:null,assessment:null,textScale:1,accessibility:{...DEFAULT_ACCESSIBILITY}};
  db.prepare('INSERT INTO users(id,alias,profile,created_at) VALUES (?,?,?,?)').run(id,alias,JSON.stringify(profile),new Date().toISOString());return profile;
 }
 export function getProfile(db:Store,id:string):Profile{
  const row=db.prepare('SELECT profile,alias,email FROM users WHERE id=?').get(id) as {profile:string;alias:string;email:string|null};
- return {...JSON.parse(row.profile),alias:row.alias,email:row.email};
+ const profile=JSON.parse(row.profile);return {...profile,accessibility:{...DEFAULT_ACCESSIBILITY,...profile.accessibility},alias:row.alias,email:row.email};
 }
 export function updateProfile(db:Store,profile:Profile){db.prepare('UPDATE users SET alias=?,profile=? WHERE id=?').run(profile.alias,JSON.stringify(profile),profile.id);}
 export function sessionFor(db:Store,token:string){

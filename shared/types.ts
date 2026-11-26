@@ -1,6 +1,9 @@
 export type Skill = 'fractions' | 'reading' | 'science' | 'logic';
-export type RoutePlan = {welcome:string; strengths:string[]; focus:string[]; nextLesson:string; explanation:string; evidence:string; source:'openai'; model:string};
-export type Profile = {id:string; alias:string; stage:string; interests:string[]; preference:string; readingEnjoyment?:string;readingConfidence?:string;onboarded:boolean; email:string|null; assessment:RoutePlan|null; textScale:number};
+export type AccessibilityPreferences={vision:'standard'|'low-vision'|'nonvisual';dictation:boolean};
+export type LessonId='fracciones'|'rios'|'venus'|'arte'|'optica'|'independencia'|'patrones'|'foco';
+export type LearningStep={lessonId:LessonId;level:1|2|3;support:string};
+export type RoutePlan = {welcome:string; strengths:string[]; focus:string[]; nextLesson:string; explanation:string; evidence:string; source:'openai'; model:string;learningPath?:LearningStep[];observed?:{mathCorrect:boolean;readingCorrect:boolean}};
+export type Profile = {id:string; alias:string; stage:string; interests:string[]; preference:string; readingEnjoyment?:string;readingConfidence?:string;onboarded:boolean; email:string|null; assessment:RoutePlan|null; textScale:number;accessibility:AccessibilityPreferences};
 export type Attempt = {id:string; lessonId:string; skill:Skill; correct:boolean; hints:number; explanation:string; createdAt:string; completed:boolean};
 export type Progress = {attempts:Attempt[]; completed:string[]; saved:string[]};
 export type ReasoningFeedback = {status:'clear'|'developing'|'unavailable';feedback:string;source:'openai'|'guide'};

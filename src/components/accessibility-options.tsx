@@ -1,0 +1,6 @@
+import {useId} from 'react';
+import {VISION_OPTIONS} from '../../shared/accessibility';
+import type {AccessibilityPreferences} from '../../shared/types';
+export function AccessibilityOptions({value,onChange,disabled=false}:{value:AccessibilityPreferences;onChange:(value:AccessibilityPreferences)=>void;disabled?:boolean}){
+ const name=useId();return <div className="accessibility-options"><fieldset disabled={disabled}><legend>¿Cómo prefieres acceder al contenido?</legend>{VISION_OPTIONS.map(option=><label className={`accessibility-option ${value.vision===option.value?'is-selected':''}`} key={option.value}><input type="radio" name={name} value={option.value} checked={value.vision===option.value} onChange={()=>onChange({...value,vision:option.value})}/><span><strong>{option.title}</strong><span>{option.description}</span></span></label>)}</fieldset><label className="dictation-preference"><input type="checkbox" checked={value.dictation} disabled={disabled} onChange={event=>onChange({...value,dictation:event.target.checked})}/><span><strong>Quiero responder con dictado</strong><span>Activa el botón del micrófono en tus explicaciones. También puedes escribir.</span></span></label><p className="accessibility-choice-note">Puedes cambiar estos apoyos en Mi perfil. No necesitas compartir un diagnóstico. La lectura en voz alta está disponible para todos.</p></div>;
+}
