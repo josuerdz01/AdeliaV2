@@ -5,7 +5,7 @@ import {randomUUID,scryptSync,timingSafeEqual,randomBytes} from 'node:crypto';
 import {WebSocketServer,WebSocket} from 'ws';
 import {z} from 'zod';
 import {openStore,createUser,getProfile,updateProfile,sessionFor,newSession,getProgress,hash} from './store';
-import {analyzeOnboarding,onboardingSchema} from './ai';
+import {analyzeOnboarding,onboardingSchema,AiAnalysisError} from './ai';
 import {reviewReasoning} from './reasoning';
 import {createClassroom,demoClassroom,getClassroom,code} from './classrooms';
 import {LESSONS,lessonById,transferFor} from '../shared/content';
@@ -36,9 +36,12 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
  app.patch('/api/profile',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35).optional(),textScale:z.number().min(0.9).max(1.3).optional()}).parse(req.body);const p={...getProfile(db,req.userId),...data};updateProfile(db,p);res.json(p);}));
  app.post('/api/onboarding',route(async(req,res)=>{
   const data=onboardingSchema.parse(req.body);if(!options.apiKey){res.status(503).json({error:'El análisis con OpenAI todavía no está disponible. Puedes reintentar o continuar explorando.',code:'AI_UNAVAILABLE'});return;}
-  const day=new Date().toISOString().slice(0,10);db.prepare('INSERT INTO usage VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET count=count+1').run(req.userId,day);
-  const usage=db.prepare('SELECT count FROM usage WHERE user_id=? AND day=?').get(req.userId,day) as {count:number};if(usage.count>12){res.status(429).json({error:'Ya realizaste los análisis disponibles hoy. Tu ruta anterior sigue guardada.'});return;}
-  const assessment=await analyzeOnboarding(data,options.apiKey,options.model,options.fetcher);
+  const day=new Date().toISOString().slice(0,10);const usage=db.prepare('SELECT count FROM usage WHERE user_id=? AND day=?').get(req.userId,day) as {count:number}|undefined;if((usage?.count??0)>=12){res.status(429).json({error:'Ya realizaste los análisis disponibles hoy. Tu ruta anterior sigue guardada.'});return;}
+  // Reservar antes de esperar evita sobrepasar el límite con solicitudes simultáneas.
+  // Un fallo del servicio libera la reserva para que el estudiante pueda reintentar.
+  db.prepare('INSERT INTO usage VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET count=count+1').run(req.userId,day);
+  let assessment:Awaited<ReturnType<typeof analyzeOnboarding>>;
+  try{assessment=await analyzeOnboarding(data,options.apiKey,options.model,options.fetcher);}catch(error){db.prepare('UPDATE usage SET count=MAX(0,count-1) WHERE user_id=? AND day=?').run(req.userId,day);throw error;}
   const profile:Profile={...getProfile(db,req.userId),alias:data.alias,stage:data.stage,interests:data.interests,preference:data.preference,readingEnjoyment:data.readingEnjoyment,readingConfidence:data.readingConfidence,onboarded:true,assessment};updateProfile(db,profile);res.json({profile,assessment});
  }));
  app.post('/api/onboarding/skip',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35),stage:z.string().max(50),interests:z.array(z.string().max(40)).max(9)}).parse(req.body);const profile={...getProfile(db,req.userId),...data,onboarded:true};updateProfile(db,profile);res.json({profile});}));
@@ -73,6 +76,6 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
  }));
  server.on('upgrade',(request,socket,head)=>{const match=request.url?.match(/^\/ws\/projection\/([A-Z0-9]{6})$/i);if(!match){if(request.url?.startsWith('/ws/projection/'))socket.destroy();return;}const origin=request.headers.origin;if(origin&&new URL(origin).host!==request.headers.host){socket.destroy();return;}const row=projectionRow(match[1]);if(!row){socket.destroy();return;}wss.handleUpgrade(request,socket,head,ws=>{const set=rooms.get(row.code)??new Set<WebSocket>();set.add(ws);rooms.set(row.code,set);ws.send(JSON.stringify(publicProjection(row.code,JSON.parse(row.state))));ws.on('close',()=>{set.delete(ws);if(!set.size)rooms.delete(row.code);});ws.on('error',()=>ws.close());});});
  app.use('/api',(_req,res)=>res.status(404).json({error:'Esta operación no existe.'}));
- app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El texto es demasiado largo.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
+ app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof AiAnalysisError){console.warn('[adelia:ai]',{code:error.code,...error.diagnostics});res.status(error.status).json({error:error.message,code:error.code});return;}if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El texto es demasiado largo.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
  return {app,server,db,wss,close:async()=>{for(const set of rooms.values())for(const ws of set)ws.terminate();await new Promise<void>(resolve=>wss.close(()=>resolve()));await new Promise<void>(resolve=>server.listening?server.close(()=>resolve()):resolve());db.close();}};
 }

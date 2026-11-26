@@ -80,10 +80,21 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 - [ ] Completar la revisión visual, pantalla por pantalla, contra el sitio y el video: espaciado, proporciones, gráficos y todos los estados. La selección de perfil y el cuestionario ya recibieron ajustes específicos; todavía no se afirma fidelidad completa de toda la app.
 - [ ] Repasar el recorrido completo del demo original y documentar cualquier diferencia restante antes de la final.
 
+## Corrección del análisis inicial con IA
+
+- [x] Reproducir el fallo intermitente local: una explicación generada incumplía el límite del servidor y terminaba como `400` de datos del usuario.
+- [x] Generar el esquema enviado a OpenAI desde el mismo contrato Zod del backend, incluidos los límites de textos y listas.
+- [x] Distinguir errores de entrada de respuestas inválidas de IA; conservar la ruta anterior y no consumir el cupo diario cuando falla el proveedor.
+- [x] Añadir códigos de error y registros de diagnóstico sin claves ni respuestas del estudiante.
+- [x] Verificar seis análisis reales consecutivos en local, distintas combinaciones de aciertos y el recorrido completo del cuestionario en navegador.
+- [x] Confirmar el mismo fallo en producción: una llamada exitosa y otra rechazada en `focus.0`. La clave del servicio funciona.
+- [ ] Aplicar esta corrección al backend de producción y repetir la verificación allí.
+
 ## Recomendaciones para la final
 
 - [ ] Ensayar un recorrido breve: error → representación visual → acierto → reto nuevo → evidencia docente → proyección.
-- [ ] Elegir dónde publicar la webapp y desplegar el backend Node con HTTPS y almacenamiento persistente. El repositorio y la vista local ya existen; no hay todavía un despliegue público de V2.
+- [x] Publicar V2 con HTTPS: `https://josueomarm25.sg-host.com/`. El endpoint de salud responde y se comprobó una llamada real a OpenAI.
+- [ ] Confirmar el almacenamiento persistente de SQLite en el servicio de producción y verificarlo después de un reinicio.
 - [ ] Probar controlador y proyector desde dos dispositivos conectados al servidor que se utilizará en la presentación.
 - [ ] Preparar un video de respaldo y comprobar el acceso a OpenAI antes de presentar.
 - [ ] Hacer una pasada final de teclado, móvil, contraste, tiempos de carga y errores de red en los flujos del pitch.
@@ -92,7 +103,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 15 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicaciones vacías/breves y conservación del acierto ante una observación de IA o un error del proveedor.
+- 27 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicaciones vacías/breves, conservación del acierto, límites de salida del análisis inicial, errores del proveedor y recuperación del cupo tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
 - Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
 - La revisión de la última retroalimentación no sustituye la comparación visual completa de todas las pantallas con el demo original, que sigue pendiente.

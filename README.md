@@ -77,6 +77,10 @@ En producción, configura las variables en el servicio que ejecuta Node. `ADELIA
 
 Comprueba `/api/health`: `ok: true` confirma que el servidor responde y `aiAvailable: true` indica que hay una clave configurada. Para comprobar también su validez, prueba el análisis o una explicación en la app.
 
+El contrato del análisis inicial se genera desde el esquema Zod del servidor: los límites de texto y listas enviados a OpenAI son los mismos que se validan al guardar. Una salida inválida del proveedor devuelve `502` con `code: AI_INVALID_RESPONSE`; un `400` con `fields` indica datos de entrada inválidos. Los errores de IA conservan la ruta anterior y liberan el cupo para reintentar. Los registros `[adelia:ai]` incluyen el código, el estado del proveedor y, cuando existe, su identificador de solicitud; no registran la clave ni las respuestas del estudiante.
+
+Si actualizas el backend, reinicia o vuelve a desplegar el proceso Node: la recarga de Vite solo actualiza el frontend. Los códigos distinguen límite temporal (`AI_RATE_LIMITED`), saldo o cuota (`AI_QUOTA_EXCEEDED`), autenticación (`AI_AUTHENTICATION_FAILED`), configuración (`AI_CONFIGURATION_ERROR`), tiempo de espera (`AI_TIMEOUT`) y conexión (`AI_CONNECTION_FAILED`).
+
 El manifiesto web está incluido. Esta versión necesita conexión al backend para iniciar sesión, sincronizar datos y analizar con OpenAI; no promete funcionamiento completo sin conexión.
 
 ## Procedencia visual
