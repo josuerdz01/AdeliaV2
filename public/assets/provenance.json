@@ -1,0 +1,355 @@
+{
+  "source_origin": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/",
+  "status": "recovered",
+  "blockers": [],
+  "downloaded_assets": [
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/stitch.css",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/google-fonts.css",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/material-symbols.css",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/exploradores.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/0954a9c1fbf4.png",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/matematicas.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/laboratorio-prisma.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/taller-arte.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/exploracion.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/independencia.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/meandros.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/venus.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/noche-estrellada.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/aula.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/luz-paisaje.webp",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/onboarding-inline.svg",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/4iCr6K5wfMRRjxp0DA6-2CLnB41HhqcL71QxtQ.woff2",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/4iCr6K5wfMRRjxp0DA6-2CLnB4NHhqcL71Q.woff2",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XgHPyhRMw.woff2",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89XgHPyh.woff2",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2",
+    "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2"
+  ],
+  "palette_from_video_approximate": {
+    "ink": "#212138",
+    "primary": "#6040C0",
+    "mint": "#85C5AF",
+    "mint_soft": "#DDF3EB",
+    "onboarding_surface": "#FFF8EE",
+    "labs_surface": "#FAFBF8",
+    "projection_surface": "#FFF2CE",
+    "science_soft": "#DEF2FD"
+  },
+  "fonts": [
+    {
+      "family": "Fragment Mono",
+      "subset": "latin-ext",
+      "weights": [
+        "400"
+      ],
+      "url": "https://fonts.gstatic.com/s/fragmentmono/v6/4iCr6K5wfMRRjxp0DA6-2CLnB41HhqcL71QxtQ.woff2",
+      "name": "4iCr6K5wfMRRjxp0DA6-2CLnB41HhqcL71QxtQ.woff2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/4iCr6K5wfMRRjxp0DA6-2CLnB41HhqcL71QxtQ.woff2",
+      "bytes": 7260,
+      "sha256": "e3085219252209a8d4128f90ff6d793315c752f73a979082d1d85d9cb46f63a4"
+    },
+    {
+      "family": "Fragment Mono",
+      "subset": "latin",
+      "weights": [
+        "400"
+      ],
+      "url": "https://fonts.gstatic.com/s/fragmentmono/v6/4iCr6K5wfMRRjxp0DA6-2CLnB4NHhqcL71Q.woff2",
+      "name": "4iCr6K5wfMRRjxp0DA6-2CLnB4NHhqcL71Q.woff2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/4iCr6K5wfMRRjxp0DA6-2CLnB4NHhqcL71Q.woff2",
+      "bytes": 15176,
+      "sha256": "4f4dc27f4a770c0d02fde800daa836c8adc0d1e423b28da74baaf0d1cc3ab96c"
+    },
+    {
+      "family": "Fredoka",
+      "subset": "latin-ext",
+      "weights": [
+        "500",
+        "600",
+        "700"
+      ],
+      "url": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XgHPyhRMw.woff2",
+      "name": "X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XgHPyhRMw.woff2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XgHPyhRMw.woff2",
+      "bytes": 4564,
+      "sha256": "337681f6b85d3ea22d9dd48c593d32a3a2588755a76ad9e3a4c64d014db51db1"
+    },
+    {
+      "family": "Fredoka",
+      "subset": "latin",
+      "weights": [
+        "500",
+        "600",
+        "700"
+      ],
+      "url": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89XgHPyh.woff2",
+      "name": "X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89XgHPyh.woff2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89XgHPyh.woff2",
+      "bytes": 29704,
+      "sha256": "27d49d7c8362279bf81267c615481f4be9548d7568d58889aeb1a6395dd6c070"
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "subset": "latin-ext",
+      "weights": [
+        "500",
+        "600",
+        "700"
+      ],
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2",
+      "name": "LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2",
+      "bytes": 21688,
+      "sha256": "0303e02b53b0298fb26a0193941a2e8754f0f9a9fce50d90b178d8da3424873f"
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "subset": "latin",
+      "weights": [
+        "500",
+        "600",
+        "700"
+      ],
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "name": "LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2",
+      "bytes": 27272,
+      "sha256": "cd8db90cd950e26bc8761f65d323588bd5cd112d326d6d322bc7c8ea86771215"
+    }
+  ],
+  "desired_asset_roles": [
+    "logo/penguin avatar",
+    "welcome/onboarding penguin",
+    "home hero penguin with educational objects",
+    "mathematics world illustration",
+    "science world illustration",
+    "art and reading world illustration",
+    "exploration world illustration",
+    "teacher penguin and blackboard",
+    "optics prism thumbnail",
+    "orbits/gravity thumbnail",
+    "river meanders topic image",
+    "Venus topic image",
+    "Van Gogh Starry Night painting"
+  ],
+  "observed_topic_content": [
+    {
+      "topic": "Geografía",
+      "title": "¿Por qué los ríos tienen curvas?",
+      "subtitle": "Meandros y erosión fluvial",
+      "text": "El agua fluye más rápido por el borde exterior de cada curva, erosionando la orilla, mientras deposita arena en el lado interior."
+    },
+    {
+      "topic": "Ciencia",
+      "title": "Un planeta donde el día dura más que el año",
+      "subtitle": "Venus, segundo planeta del sistema solar",
+      "text": "Venus tarda más en girar sobre su propio eje (243 días) que en completar una órbita alrededor del Sol (225 días). Distinguish sidereal rotation from solar day when refining this lesson."
+    },
+    {
+      "topic": "Arte",
+      "title": "La noche estrellada",
+      "author": "Vincent van Gogh",
+      "year": 1889
+    }
+  ],
+  "observed_routes": [
+    "01.html",
+    "02.html",
+    "04.html",
+    "05.html",
+    "06.html",
+    "07.html",
+    "08.html",
+    "09b.html",
+    "10.html",
+    "11.html",
+    "13.html",
+    "14.html",
+    "15.html",
+    "18.html",
+    "20.html",
+    "21.html",
+    "22.html",
+    "23.html",
+    "24.html",
+    "tutor.html"
+  ],
+  "assets": [
+    {
+      "contentType": "text/css",
+      "id": "00fa94a66bfd991b",
+      "kind": "stylesheet",
+      "name": "stitch.css",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/stitch.css",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/stitch.css",
+      "bytes": 13690,
+      "sha256": "0f43a2568ce3cac8c854528c7780a13228ec1b5701403e6bd0436c223ffc0623"
+    },
+    {
+      "contentType": "text/css",
+      "id": "9e36eaafde170d56",
+      "kind": "stylesheet",
+      "name": "css2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/google-fonts.css",
+      "url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Fragment+Mono&display=swap",
+      "bytes": 10124,
+      "sha256": "ee78217f29243c27ebd62449ef2bd49316284e5d519a8f5e7f6a0d71454b113b"
+    },
+    {
+      "contentType": "text/css",
+      "id": "92b7bd48bb54cf80",
+      "kind": "stylesheet",
+      "name": "css2",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/material-symbols.css",
+      "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block",
+      "bytes": 694,
+      "sha256": "e61102b9ecb34e80e1d67fd92d8438edcf8aee4dd4424791d647703932ed6043"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "f77dee5bb1abace5",
+      "kind": "image",
+      "name": "exploradores.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/exploradores.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/exploradores.webp",
+      "bytes": 18662,
+      "sha256": "f30481fb28053b3dc944f66fd23e794a86a579c8b6f6e79a4ef9285326cff1a2"
+    },
+    {
+      "contentType": "image/png",
+      "id": "f156d0b865e787c8",
+      "kind": "image",
+      "name": "0954a9c1fbf4.png",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/0954a9c1fbf4.png",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/0954a9c1fbf4.png",
+      "bytes": 389836,
+      "sha256": "0954a9c1fbf4fe9c9ea5ca5d0688e7594acba495e89e736806b2f374b1f28362"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0af8c6a7fe74c361",
+      "kind": "image",
+      "name": "matematicas.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/matematicas.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/matematicas.webp",
+      "bytes": 7284,
+      "sha256": "ac733b6466385e8bad5592a56e36c616027993e891fd100585b2e8e35d55ee86"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4fc9889728f98b73",
+      "kind": "image",
+      "name": "laboratorio-prisma.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/laboratorio-prisma.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/laboratorio-prisma.webp",
+      "bytes": 15406,
+      "sha256": "f34123fb09ad000d46311235fd832d0b6160fe3d013aeb41055ed9d5b808d23d"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "beb0e953225e6e80",
+      "kind": "image",
+      "name": "taller-arte.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/taller-arte.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/taller-arte.webp",
+      "bytes": 10158,
+      "sha256": "3ccef10d1654c20840323a4e797cefef974afc8fd979867b29934cfebdadbd71"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "9592187240d72842",
+      "kind": "image",
+      "name": "exploracion.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/exploracion.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/exploracion.webp",
+      "bytes": 9606,
+      "sha256": "0e9b5a7e8cc1f6654c4ab1f13e7d7c1cf69e53fab7ce9090f0d4b2df0fea3a14"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "bd122bc35ed5f4e2",
+      "kind": "image",
+      "name": "independencia.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/independencia.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/independencia.webp",
+      "bytes": 6106,
+      "sha256": "16cc9acd324f5d48169cbdb7b0082de130cf1fbcf9be34d28a8dcd1fe516d85d"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "049e394c1ad332ef",
+      "kind": "image",
+      "name": "meandros.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/meandros.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/meandros.webp",
+      "bytes": 66632,
+      "sha256": "afa6f49643b33960c8c3cabc36e9ca31ecf7a53e0b7d436689bcd83b4fab3b51"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "da8c06c130517f8c",
+      "kind": "image",
+      "name": "venus.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/venus.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/venus.webp",
+      "bytes": 10520,
+      "sha256": "eb29eb53967e4994fa117d77f8ce58e1e07aa9f074f72e959bd696a57a5936ff"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "b5d48ba9e9e09bd4",
+      "kind": "image",
+      "name": "noche-estrellada.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/noche-estrellada.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/noche-estrellada.webp",
+      "bytes": 384270,
+      "sha256": "b8278360498482b1969ecaab9fbe56dd28b320729bb5d45af5fc7222fb9de1ca"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "1424f2e4b5048e58",
+      "kind": "image",
+      "name": "aula.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/aula.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/aula.webp",
+      "bytes": 21348,
+      "sha256": "0639e8d834a35dc4e3d14851543b0b0894a2326ecfc521547fec6c30122077fe"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "b91c8c56e4813253",
+      "kind": "image",
+      "name": "luz-paisaje.webp",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/luz-paisaje.webp",
+      "url": "https://adelia-uniconhub-hack.handykey32.chatgpt.site/assets/luz-paisaje.webp",
+      "bytes": 32246,
+      "sha256": "4e218237dd736d99385bfa6a7152421b77a1adb2287cfeefa64eac0089136450"
+    },
+    {
+      "contentType": "image/svg+xml",
+      "id": "4e9f504c7313b8d2",
+      "kind": "image",
+      "name": "svg-1",
+      "path": "/Users/josueomar/Documents/Codex/2026-11-26/adelia-un-peque-o-descubrimiento-adelia/work/original-assets/files/onboarding-inline.svg",
+      "url": "inline-svg:4e9f504c7313b8d2",
+      "bytes": 179,
+      "sha256": "b31908b195355ac720e2b8e2fa814ea25281e5d7a2e9b28c48e4909f16df54f8"
+    }
+  ],
+  "palette_verified": {
+    "ink": "#222039",
+    "deep-navy": "#222039",
+    "primary": "#6034BC",
+    "mint": "#88CDB0",
+    "background": "#FAFAF8",
+    "warmcream": "#FFF9F0",
+    "lavender-soft": "#EDE6FF",
+    "mint-soft": "#E0F5EC",
+    "glacial-soft": "#E4F3FE",
+    "honey-soft": "#FFF3D1",
+    "honey": "#FFD36D",
+    "peach-soft": "#FFEDE0",
+    "muted": "#494B50"
+  }
+}

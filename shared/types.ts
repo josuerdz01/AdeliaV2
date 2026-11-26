@@ -1,0 +1,10 @@
+export type Skill = 'fractions' | 'reading' | 'science' | 'logic';
+export type RoutePlan = {welcome:string; strengths:string[]; focus:string[]; nextLesson:string; explanation:string; evidence:string; source:'openai'; model:string};
+export type Profile = {id:string; alias:string; stage:string; interests:string[]; preference:string; readingEnjoyment?:string;readingConfidence?:string;onboarded:boolean; email:string|null; assessment:RoutePlan|null; textScale:number};
+export type Attempt = {id:string; lessonId:string; skill:Skill; correct:boolean; hints:number; explanation:string; createdAt:string; completed:boolean};
+export type Progress = {attempts:Attempt[]; completed:string[]; saved:string[]};
+export type Bootstrap = {profile:Profile; progress:Progress; aiAvailable:boolean; classCode:string|null};
+export type Lesson = {id:string; title:string; category:string; skill:Skill; image:string; color:string; minutes:number; eyebrow:string; description:string; text:string; question:string; options:string[]; correct:number; why:string; hints:string[]};
+export type ClassroomStudent = {id:string; alias:string; completed:string[]; attempts:number; correct:number; hints:number; focus:{skill:Skill; label:string; evidence:string; status:'practice'|'progress'|'none'}[]; lastActivity:string|null};
+export type Classroom = {id:string; name:string; code:string; isDemo:boolean; students:ClassroomStudent[]; summary:{studentCount:number; activeCount:number; completedCount:number; focus:{skill:Skill; label:string; count:number}[]}};
+export type ProjectionState = {code:string; title:string; questionIndex:number; revealed:boolean; phase:'question'|'discussion'|'answer'|'finished'; question:{title:string; options:string[]; image:string; category:string; answer?:number; explanation?:string}; participants:number; total:number; scores:{alias:string; points:number}[]};

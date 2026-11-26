@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@theme {
+ --color-ink:#222039; --color-primary:#6034BC; --color-mint:#88CDB0; --color-cream:#FFF9F0;
+ --font-sans:'Plus Jakarta Sans',sans-serif; --font-display:'Fredoka',sans-serif;
+}
+:root{
+ --ink:#222039;--primary:#6034BC;--primary-container:#7950D6;--on-primary:#fff;--muted:#666473;
+ --background:#FAFAF8;--surface:#fff;--cream:#FFF9F0;--mint:#88CDB0;--mint-soft:#E0F5EC;--deep-mint:#388B75;--success:#135E47;
+ --lavender:#A68AF0;--lavender-soft:#EDE6FF;--blue:#A9D9FA;--blue-soft:#E4F3FE;--honey:#FFD36D;--honey-soft:#FFF3D1;--peach:#FFC49C;--peach-soft:#FFEDE0;--coral:#FF9FA8;--coral-soft:#FFE5E8;--line:#E9E5EF;
+ --font-body:'Plus Jakarta Sans',sans-serif;--font-heading:'Fredoka',sans-serif;--font-mono:'Fragment Mono',monospace;
+ --radius-control:16px;--radius-card:28px;--radius-panel:36px;--radius-pill:999px;--radius-option:32px;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
+ --shadow-card:0 4px 0 rgba(34,32,57,.025),0 12px 32px rgba(34,32,57,.035);--shadow-float:0 12px 36px rgba(34,32,57,.14);--shadow-option:0 1px 2px rgba(34,32,57,.10);--shadow-option-selected:0 4px 7px rgba(96,52,188,.20);
+ --ease:cubic-bezier(.32,.72,0,1);--duration-fast:150ms;--duration:280ms;--text-scale:1;
+}
