@@ -2,6 +2,8 @@
 
 Webapp para explorar, experimentar y explicar. Conserva las imágenes, colores y tipografías del demo de UniconHub, con una implementación React y un backend Node independiente.
 
+Consulta [ESTADO.md](ESTADO.md) para ver lo implementado, los ajustes en curso y los pendientes de la conversación.
+
 ## Ejecutar
 
 Node 24 recomendado; mínimo Node 22.16. pnpm 11.
