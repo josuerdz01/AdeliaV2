@@ -151,7 +151,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 39 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
+- 40 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
 - Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. La explicación vacía se comprobó bajo la regla anterior; la nueva validación la rechaza. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
 - Accesibilidad e interacción revisadas en navegador a 390 px y 1440 px: guardado de apoyos, texto ampliado sin desbordamiento, ruta con IA real, explicación obligatoria, lectura de retroalimentación, foco por teclado, prisma textual, CTA fijos, filtros y ruleta táctil. Preparación del aula y controlador mantienen sus acciones visibles.
@@ -163,3 +163,10 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 - Las cuentas no incluyen todavía recuperación de contraseña ni verificación de correo; son ampliaciones posteriores al alcance solicitado.
 
 Los detalles para ejecutar y desplegar están en [README.md](README.md).
+
+## Incidencia de caché en producción · 26 de noviembre
+
+- Causa reproducida: el proxy de SiteGround devolvía `304` con `x-proxy-cache: HIT` al pedir JavaScript y CSS sin cabeceras condicionales. Con una URL nueva devolvía `200` y el cuerpo completo. El backend, bootstrap y Descubre seguían respondiendo.
+- Corrección: nuevas rutas de archivos compilados para evitar las entradas de caché afectadas; archivos estáticos sin ETag ni Last-Modified y HTML con `Cache-Control: no-store`.
+- Prueba de regresión: peticiones a archivos de producción con validadores antiguos devuelven `200` con contenido; el HTML no se almacena.
+- La comprobación de despliegue debe incluir los cuerpos del JavaScript y CSS y la carga en navegador, además del endpoint de salud.
