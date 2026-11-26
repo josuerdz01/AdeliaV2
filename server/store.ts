@@ -14,7 +14,9 @@ export function openStore(path:string){
  CREATE TABLE IF NOT EXISTS classes(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL REFERENCES users(id),name TEXT NOT NULL,code TEXT NOT NULL UNIQUE,is_demo INTEGER NOT NULL DEFAULT 0);
  CREATE TABLE IF NOT EXISTS enrollments(class_id TEXT NOT NULL REFERENCES classes(id),user_id TEXT NOT NULL REFERENCES users(id),PRIMARY KEY(class_id,user_id));
  CREATE TABLE IF NOT EXISTS projections(code TEXT PRIMARY KEY,owner_id TEXT NOT NULL REFERENCES users(id),class_id TEXT NOT NULL REFERENCES classes(id),state TEXT NOT NULL,updated_at TEXT NOT NULL);
- CREATE TABLE IF NOT EXISTS usage(user_id TEXT NOT NULL,day TEXT NOT NULL,count INTEGER NOT NULL,PRIMARY KEY(user_id,day));`);
+ CREATE TABLE IF NOT EXISTS usage(user_id TEXT NOT NULL,day TEXT NOT NULL,count INTEGER NOT NULL,PRIMARY KEY(user_id,day));
+ CREATE TABLE IF NOT EXISTS discovery_activity(user_id TEXT NOT NULL REFERENCES users(id),lesson_id TEXT NOT NULL,views INTEGER NOT NULL DEFAULT 0,opens INTEGER NOT NULL DEFAULT 0,last_seen TEXT,PRIMARY KEY(user_id,lesson_id));
+ CREATE TABLE IF NOT EXISTS discovery_events(user_id TEXT NOT NULL REFERENCES users(id),batch_id TEXT NOT NULL,lesson_id TEXT NOT NULL,kind TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(user_id,batch_id,lesson_id,kind));`);
  return db;
 }
 export type Store=ReturnType<typeof openStore>;

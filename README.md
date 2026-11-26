@@ -31,7 +31,7 @@ El servidor admite `OPENAI_API_KEY` y `OPENAI_MODEL` desde el entorno. También 
 
 1. Bienvenida → selección de perfil → Conozcámonos mejor (apoyos de accesibilidad y las seis pantallas originales) → dos reactivos y explicación → ruta sugerida.
 2. El análisis combina preferencias declaradas con dos reactivos y una explicación. Es una orientación inicial, no una prueba de dominio general. Si OpenAI falla se muestra el error y se permite explorar sin presentar un análisis simulado.
-3. Descubre tiene desplazamiento vertical con encaje por tema, botones y teclado. Los guardados viven en Mi perfil.
+3. Descubre tiene desplazamiento vertical con encaje por tema, botones y teclado. Selecciona seis tarjetas por tanda según intentos recientes, temas por reforzar, actividades por completar, intereses y señales de exploración. Cada tercer espacio favorece explorar otros temas; un acierto posterior sustituye el error anterior. Al final se puede actualizar la selección. Los guardados viven en Mi perfil.
 4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes. La explicación es obligatoria, escrita o dictada; una explicación breve o imprecisa no elimina el acierto lógico. OpenAI puede revisar el razonamiento por separado y proponer una mejora; si falla, el acierto sigue registrado.
 5. «Un foco, dos estados» conserva la escena 3D y el sonido opcional de V1. Explorar → predecir tres cambios → cambiar la regla de los símbolos. La transferencia se registra en Lógica y reglas.
 6. Mi perfil conserva intentos, lecciones completadas, guardados, tamaño de texto y acceso opcional a la cuenta.
@@ -45,11 +45,19 @@ Baja visión amplía el texto y aumenta el contraste. El modo sin apoyo visual o
 
 La ruta combina las respuestas de los reactivos con preferencias funcionales de presentación. Comienza con reglas o textos breves y escala hacia actividades con más variables; todos los temas siguen disponibles. Completar una actividad actualiza la recomendación al siguiente paso pendiente. Las preferencias no se usan para inferir menor capacidad ni para cambiar aciertos.
 
-El dictado usa `SpeechRecognition` o `webkitSpeechRecognition` cuando el navegador lo admite. Se inicia únicamente al pulsar el micrófono; el texto se puede revisar antes de enviarlo. Algunos navegadores procesan voz mediante un servicio externo. ADELia recibe la transcripción, no el audio. Si el navegador no admite dictado o no se permite el micrófono, se puede escribir o usar el dictado del teclado del sistema. La lectura usa `speechSynthesis` con voz en español disponible en el dispositivo.
+El dictado usa `SpeechRecognition` o `webkitSpeechRecognition` cuando el navegador lo admite. Se inicia únicamente al pulsar el micrófono; el texto se puede revisar antes de enviarlo. Algunos navegadores procesan voz mediante un servicio externo. ADELia recibe la transcripción, no el audio. Si el navegador no admite dictado o no se permite el micrófono, se puede escribir o usar el dictado del teclado del sistema. La lectura usa OpenAI Realtime con `gpt-realtime-2.1-mini` y la voz `marin`, con indicaciones para leer en español de México. El texto se envía al backend y a OpenAI; esta función no captura audio. La interfaz identifica la voz de IA. Si OpenAI no responde o el navegador no puede reproducirla, se intenta la voz del dispositivo y se indica ese cambio. Se puede detener también durante la preparación; cambiar de pantalla cancela la solicitud.
 
-Las explicaciones de los ejercicios son obligatorias y se validan también en el servidor, incluyendo transferencia. Se acepta texto breve; la IA revisa la coherencia por separado. Los CTA de resultados y los pies de las hojas permanecen visibles; los campos conservan al menos 16 px y no se bloquea el zoom manual.
+Las explicaciones de los ejercicios son obligatorias y se validan también en el servidor, incluyendo transferencia. Se acepta texto breve; la IA revisa la coherencia por separado. Las acciones de los ejercicios están integradas debajo de la explicación, sin barra flotante. Los CTA de resultados y los pies de las hojas permanecen visibles; los campos conservan al menos 16 px y no se bloquea el zoom manual.
 
 Queda validar con lectores de pantalla, micrófonos y dispositivos físicos de la presentación. Consulta ESTADO.md para las comprobaciones pendientes.
+
+## Personalización de Descubre
+
+La selección se calcula en el servidor, por sesión de estudiante, sin una llamada a IA. Combina el último intento de cada tema y su habilidad con intereses, guardados, aperturas y tarjetas vistas durante al menos 2.5 segundos con la pestaña visible. Las vistas se deduplican por tanda y no crean intentos, aciertos ni progreso. Los apoyos de accesibilidad no alteran el orden por capacidad.
+
+El catálogo actual tiene ocho temas: actualizar mezcla ese contenido y favorece temas menos vistos; no genera lecciones nuevas ni promete un catálogo infinito. El desplazamiento mantiene el encaje en modo habitual y sin apoyo visual; con texto ampliado, las tarjetas pueden crecer para conservar todo el contenido. La posición activa se mide dentro del feed, evitando mover el resto de la página.
+
+La actividad se guarda en SQLite y se mantiene aislada por usuario. Se conservan contadores por tema y hasta 200 claves de deduplicación por estudiante. La lectura conserva una caché temporal de audio por usuario en el servidor (hasta 24 MB en total), limita concurrencia y solicitudes, y evita repetir la llamada al escuchar el mismo texto. El navegador conserva hasta ocho audios durante la sesión de la página.
 
 ## Datos del aula
 
@@ -83,6 +91,8 @@ En producción, configura las variables en el servicio que ejecuta Node. `ADELIA
 | --- | --- |
 | `OPENAI_API_KEY` | Clave como secreto del backend, sin comillas envolventes ni prefijo `VITE_`. |
 | `OPENAI_MODEL` | `gpt-4.1-mini`, o el modelo compatible configurado en tu proyecto. |
+| `OPENAI_SPEECH_MODEL` | Opcional: `gpt-realtime-2.1-mini`, independiente del modelo de análisis. |
+| `OPENAI_SPEECH_VOICE` | Opcional: `marin`. |
 | `NODE_ENV` | `production`. |
 | `HOST` | `0.0.0.0`. |
 | `PORT` | Puerto asignado por el proveedor; por defecto `4173`. |

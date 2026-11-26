@@ -15,6 +15,7 @@ import {ClassroomPage,ProjectionController,ProjectionScreen} from './pages/class
 import './tokens.css';
 import './styles.css';
 import './accessibility.css';
+import './discovery.css';
 function Root(){const {data,loading,error,refresh}=useApp();if(loading)return <div className="app-loading"><Brand/><LoaderCircle className="spin"/><p>Preparando un pequeño descubrimiento…</p></div>;if(error)return <div className="app-loading"><Brand/><h1>Volvamos a conectar.</h1><p>{error}</p><Button onClick={()=>void refresh()}>Reintentar</Button></div>;return <Navigate to={data?.profile.onboarded?'/inicio':'/bienvenida'} replace/>;}
 function RouteScroll(){const {pathname}=useLocation();React.useLayoutEffect(()=>{window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>{const main=document.querySelector('main');if(main){main.id='main-content';main.tabIndex=-1;}});},[pathname]);return null;}
 function Shell(){return <div className="app-shell"><Outlet/><Navigation/></div>;}

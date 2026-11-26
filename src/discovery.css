@@ -1,0 +1,26 @@
+.discovery-reason{display:flex;align-items:center;gap:6px;color:var(--primary);font-size:.63rem;font-weight:700;margin-bottom:10px;line-height:1.5}
+.discovery-copy .read-aloud-control{margin:2px 0 8px}
+.discovery-copy .read-aloud-button{font-size:.72rem;min-height:36px}
+.discovery-copy .speech-disclosure{font-size:.58rem}
+.discovery-placeholder{flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:32px;color:var(--on-primary);text-align:center}
+.discovery-placeholder h2{font-size:1.7rem}
+.discovery-placeholder p{color:inherit}
+.discovery-end{align-items:center;justify-content:center;padding:20px 12px;background:var(--cream);border-radius:var(--radius-card)}
+.discovery-end-card{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:24px;color:var(--ink);max-width:430px}
+.discovery-end-spark{display:grid;place-items:center;width:86px;height:86px;background:var(--lavender-soft);color:var(--primary);border-radius:30px;transform:rotate(-8deg)}
+.discovery-end-spark svg{transform:rotate(8deg)}
+.discovery-end-card h2{font-size:2rem;line-height:1.15}
+.discovery-end-card p{font-size:.9rem;line-height:1.8}
+.discovery-end-card small{font-size:.72rem;line-height:1.7;color:var(--muted)}
+.discovery-end-card .button{font-size:.8rem;max-width:100%}
+@media(max-width:700px){.discovery-reason{margin-bottom:7px;font-size:.6rem}.discovery-copy h2{margin-top:6px;margin-bottom:8px}.discovery-copy .read-aloud-control{margin:0 0 4px}.discovery-end-card{padding:20px 10px;gap:18px}.discovery-end-card h2{font-size:1.75rem}.discovery-end-card p{font-size:.82rem}.discovery-end-card .button{font-size:.75rem}.discovery-end-spark{width:72px;height:72px;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){.discovery-feed{scroll-behavior:auto}}
+
+/* La tarjeta conserva el encaje; con texto ampliado puede crecer sin recortar contenido. */
+html[data-vision=low-vision] .discovery-slide{height:auto;min-height:100%;scroll-snap-align:start}
+html[data-vision=low-vision] .discovery-card{height:auto;min-height:100%;opacity:1;transform:none}
+html[data-vision=low-vision] .discovery-image{flex:none;height:150px}
+html[data-vision=nonvisual] .ai-orbit-dot.dot-a{transform:translateY(-80px)}
+html[data-vision=nonvisual] .ai-orbit-dot.dot-b{transform:translate(70px,40px)}
+html[data-vision=nonvisual] .ai-orbit-dot.dot-c{transform:translate(-70px,40px)}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}

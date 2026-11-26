@@ -2,9 +2,9 @@ import type {AccessibilityPreferences,LearningStep,LessonId,Profile,Progress} fr
 
 export const DEFAULT_ACCESSIBILITY:AccessibilityPreferences={vision:'standard',dictation:false};
 export const VISION_OPTIONS=[
- {value:'standard',title:'Presentación habitual',description:'Conserva los colores y el tamaño de texto actuales.'},
- {value:'low-vision',title:'Baja visión',description:'Texto más grande, mayor contraste y controles más visibles.'},
- {value:'nonvisual',title:'Uso sin apoyo visual',description:'Para personas ciegas o que usan lector de pantalla: descripciones, teclado y lectura en voz alta.'},
+ {value:'standard',title:'Así está bien para mí',description:'Usar el tamaño de letra y los colores actuales.'},
+ {value:'low-vision',title:'Necesito ver todo más grande',description:'Aumentar las letras y el contraste para ver mejor.'},
+ {value:'nonvisual',title:'Uso un lector de pantalla',description:'Explorar con descripciones, voz y controles de teclado, sin depender de las imágenes.'},
 ] as const;
 const levels:Record<LessonId,1|2|3>={patrones:1,foco:1,rios:1,fracciones:2,venus:2,arte:2,independencia:2,optica:3};
 export function buildLearningPath(accessibility:AccessibilityPreferences,mathCorrect:boolean,readingCorrect:boolean):LearningStep[]{

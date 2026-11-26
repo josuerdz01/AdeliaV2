@@ -9,6 +9,10 @@ import {analyzeOnboarding,onboardingSchema,AiAnalysisError} from './ai';
 import {reviewReasoning} from './reasoning';
 import {accessibilitySchema} from './accessibility';
 import {buildLearningPath} from '../shared/accessibility';
+import {discoveryPage} from '../shared/discovery';
+import type {DiscoveryActivity} from '../shared/discovery';
+import {naturalSpeech,SpeechError} from './speech';
+import type {SpeechConnector} from './speech';
 import {createClassroom,demoClassroom,getClassroom,code} from './classrooms';
 import {LESSONS,lessonById,transferFor} from '../shared/content';
 import type {ProjectionState,Profile} from '../shared/types';
@@ -18,7 +22,7 @@ export function publicProjection(roomCode:string,state:InternalProjection):Proje
  const lesson=lessonById(state.lessonIds[state.index])!;
  return {code:roomCode,title:state.title,questionIndex:state.index,revealed:state.revealed,phase:state.phase,question:{title:lesson.question,options:lesson.options,image:lesson.image,category:lesson.category,...(state.revealed?{answer:lesson.correct,explanation:lesson.why}:{})},participants:state.scores.length,total:state.lessonIds.length,scores:state.scores.map(({alias,points})=>({alias,points}))};
 }
-export function createApplication(options:{dbPath?:string;apiKey?:string;model?:string;fetcher?:typeof fetch;secureCookies?:boolean}={}){
+export function createApplication(options:{dbPath?:string;apiKey?:string;model?:string;speechModel?:string;speechVoice?:string;speechConnector?:SpeechConnector;fetcher?:typeof fetch;secureCookies?:boolean}={}){
  const db=openStore(options.dbPath??'.local/adelia.sqlite');const app=express();const server=createServer(app);const wss=new WebSocketServer({noServer:true,maxPayload:4096});
  const rooms=new Map<string,Set<WebSocket>>();const parseCookie=(req:Request)=>{const value=req.headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith('adelia_session='))?.slice(15);return value??'';};
  const setCookie=(res:Response,token:string)=>res.setHeader('Set-Cookie',`adelia_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=7776000${options.secureCookies?'; Secure':''}`);
@@ -34,6 +38,37 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
   (req as UserRequest).userId=userId;next();
  });
  const route=(fn:(req:UserRequest,res:Response)=>unknown)=>async(req:Request,res:Response,next:NextFunction)=>{try{await fn(req as UserRequest,res);}catch(e){next(e);}};
+ const speechCache=new Map<string,Buffer>(),speaking=new Set<string>();let cachedBytes=0;
+ const speechUsage=new Map<string,{characters:number;requests:number;until:number}>();
+ app.post('/api/speech',route(async(req,res)=>{
+  const {text}=z.object({text:z.string().trim().min(1).max(3500)}).parse(req.body);
+  if(!options.apiKey){res.status(503).json({error:'La voz de OpenAI no está disponible. Puedes usar la voz del dispositivo.'});return;}
+  const cacheKey=hash(`${req.userId}:${options.speechModel}:${options.speechVoice}:${text}`);const cached=speechCache.get(cacheKey);
+  if(cached){res.type('audio/wav').send(cached);return;}
+  const now=Date.now();for(const [key,value]of speechUsage)if(value.until<now)speechUsage.delete(key);
+  const usage=speechUsage.get(req.userId)??{characters:0,requests:0,until:now+300000};
+  if(usage.requests>=30||usage.characters+text.length>20000||speaking.has(req.userId)||speaking.size>=4){res.setHeader('Retry-After','30');res.status(429).json({error:'La voz necesita una pausa breve. Puedes usar la voz del dispositivo.'});return;}
+  usage.requests++;usage.characters+=text.length;speechUsage.set(req.userId,usage);speaking.add(req.userId);
+  const controller=new AbortController();const cancel=()=>controller.abort();res.on('close',cancel);
+  try{
+   const audio=await naturalSpeech(text,options.apiKey,{model:options.speechModel,voice:options.speechVoice,connect:options.speechConnector,signal:controller.signal,userId:req.userId});
+   while(cachedBytes+audio.length>24*1024*1024&&speechCache.size){const oldest=speechCache.keys().next().value!;cachedBytes-=speechCache.get(oldest)!.length;speechCache.delete(oldest);}
+   speechCache.set(cacheKey,audio);cachedBytes+=audio.length;
+   if(!res.destroyed)res.type('audio/wav').send(audio);
+  }catch(error){usage.characters=Math.max(0,usage.characters-text.length);if(!controller.signal.aborted)throw error;}
+  finally{res.off('close',cancel);speaking.delete(req.userId);}
+ }));
+ app.get('/api/discover',route((req,res)=>{
+  const query=z.object({topic:z.string().max(60).default(''),previous:z.string().max(300).default('')}).parse(req.query);
+  const activity=db.prepare('SELECT lesson_id AS lessonId,views,opens,last_seen AS lastSeen FROM discovery_activity WHERE user_id=?').all(req.userId) as DiscoveryActivity[];
+  res.json(discoveryPage(getProfile(db,req.userId),getProgress(db,req.userId),activity,randomUUID(),query.topic,query.previous.split(',').filter(Boolean)));
+ }));
+ app.post('/api/discover/events',route((req,res)=>{
+  const data=z.object({batchId:z.uuid(),lessonId:z.string().refine(id=>!!lessonById(id)),kind:z.enum(['view','open'])}).parse(req.body);const time=new Date().toISOString();
+  const inserted=db.prepare('INSERT OR IGNORE INTO discovery_events VALUES (?,?,?,?,?)').run(req.userId,data.batchId,data.lessonId,data.kind,time);
+  if(inserted.changes){db.prepare('INSERT INTO discovery_activity VALUES (?,?,?,?,?) ON CONFLICT(user_id,lesson_id) DO UPDATE SET views=views+excluded.views,opens=opens+excluded.opens,last_seen=excluded.last_seen').run(req.userId,data.lessonId,data.kind==='view'?1:0,data.kind==='open'?1:0,time);db.prepare('DELETE FROM discovery_events WHERE user_id=? AND rowid NOT IN (SELECT rowid FROM discovery_events WHERE user_id=? ORDER BY rowid DESC LIMIT 200)').run(req.userId,req.userId);}
+  res.status(204).end();
+ }));
  app.get('/api/bootstrap',route((req,res)=>{const enrollment=db.prepare('SELECT c.code FROM classes c JOIN enrollments e ON e.class_id=c.id WHERE e.user_id=? AND c.is_demo=0 LIMIT 1').get(req.userId) as {code:string}|undefined;res.json({profile:getProfile(db,req.userId),progress:getProgress(db,req.userId),aiAvailable:!!options.apiKey,classCode:enrollment?.code??null});}));
  app.patch('/api/profile',route((req,res)=>{const data=z.object({alias:z.string().trim().min(1).max(35).optional(),textScale:z.number().min(0.9).max(1.6).optional(),accessibility:accessibilitySchema.optional()}).parse(req.body);const p={...getProfile(db,req.userId),...data};if(data.accessibility&&p.assessment?.observed){const learningPath=buildLearningPath(p.accessibility,p.assessment.observed.mathCorrect,p.assessment.observed.readingCorrect);p.assessment={...p.assessment,learningPath,nextLesson:learningPath[0].lessonId,explanation:learningPath[0].support};}updateProfile(db,p);res.json(p);}));
  app.post('/api/onboarding',route(async(req,res)=>{
@@ -78,6 +113,6 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
  }));
  server.on('upgrade',(request,socket,head)=>{const match=request.url?.match(/^\/ws\/projection\/([A-Z0-9]{6})$/i);if(!match){if(request.url?.startsWith('/ws/projection/'))socket.destroy();return;}const origin=request.headers.origin;if(origin&&new URL(origin).host!==request.headers.host){socket.destroy();return;}const row=projectionRow(match[1]);if(!row){socket.destroy();return;}wss.handleUpgrade(request,socket,head,ws=>{const set=rooms.get(row.code)??new Set<WebSocket>();set.add(ws);rooms.set(row.code,set);ws.send(JSON.stringify(publicProjection(row.code,JSON.parse(row.state))));ws.on('close',()=>{set.delete(ws);if(!set.size)rooms.delete(row.code);});ws.on('error',()=>ws.close());});});
  app.use('/api',(_req,res)=>res.status(404).json({error:'Esta operación no existe.'}));
- app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof AiAnalysisError){console.warn('[adelia:ai]',{code:error.code,...error.diagnostics});res.status(error.status).json({error:error.message,code:error.code});return;}if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El texto es demasiado largo.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
+ app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof SpeechError){res.status(error.status).json({error:error.message});return;}if(error instanceof AiAnalysisError){console.warn('[adelia:ai]',{code:error.code,...error.diagnostics});res.status(error.status).json({error:error.message,code:error.code});return;}if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El texto es demasiado largo.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
  return {app,server,db,wss,close:async()=>{for(const set of rooms.values())for(const ws of set)ws.terminate();await new Promise<void>(resolve=>wss.close(()=>resolve()));await new Promise<void>(resolve=>server.listening?server.close(()=>resolve()):resolve());db.close();}};
 }

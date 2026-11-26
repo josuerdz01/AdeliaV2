@@ -8,7 +8,6 @@ import {LessonFeedback} from '../components/lesson-feedback';
 import {AiLoader} from '../components/ai-loader';
 import {Modal} from '../components/modal';
 import {ReadAloud} from '../components/read-aloud';
-import {ActionDock} from '../components/action-dock';
 import {VoiceTextarea} from '../components/voice-textarea';
 import {useApp} from '../lib/app-context';
 import {api,post} from '../lib/api';
@@ -30,7 +29,7 @@ export function LessonPage(){
  function transfer(){setPhase('transfer');setResult(null);setShowFeedback(false);setHints(0);setAnswer(null);setExplanation('');requestAnimationFrame(()=>{questionHeading.current?.focus({preventScroll:true});document.getElementById('lesson-question')?.scrollIntoView({behavior:scrollBehavior(),block:'start'});});}
  function closeFeedback(){setShowFeedback(false);if(!result?.correct)setResult(null);requestAnimationFrame(()=>{const target=result?.correct?successSummary.current:answerButton.current;target?.focus({preventScroll:true});});}
  function revealHint(){setHints(h=>Math.min(lesson!.hints.length,h+1));}
- return <main className={`page lesson-page lesson-${id} ${answer!==null||result?.correct?'has-action-dock':''}`}>
+ return <main className={`page lesson-page lesson-${id}`}>
   <BackHeader title={lesson.category} to="/laboratorios"><button className="icon-button" aria-label="Guardar en mi perfil" onClick={()=>void save()}><Bookmark size={20} fill={data?.progress.saved.includes(id)?'currentColor':'none'}/></button></BackHeader>
   <header className="lesson-heading"><div className="tag-list"><span className={`tag tone-${lesson.color}`}>{lesson.eyebrow}</span><span className="tag"><Clock size={14}/>{lesson.minutes} min</span></div><h1>{lesson.title}</h1><p>{lesson.description}</p></header>
   <div className="lesson-layout"><div className="lesson-experiment">
@@ -40,12 +39,12 @@ export function LessonPage(){
    <div className="choice-list">{exercise.options.map((option,i)=><button key={option} ref={answer===i?answerButton:undefined} className={answer===i?`selected ${result?.correct?'answer-correct':''}`:''} disabled={busy||!!result?.correct} onClick={()=>{setAnswer(i);setResult(null);}}><span><b className="option-letter">{String.fromCharCode(65+i)}</b>{option}</span><span className="choice-radio">{answer===i&&<Check size={14}/>}</span></button>)}</div>
    <VoiceTextarea label="¿Cómo llegaste a esa idea?" required rows={3} disabled={busy||!!result?.correct} placeholder="Relacioné… Me di cuenta de que…" value={explanation} onChange={setExplanation} dictation={data?.profile.accessibility?.dictation} onListeningChange={setDictating}/>
    <small className="muted explanation-note">El acierto depende de tu respuesta. Escribe o dicta una explicación, aunque sea breve, para poder comprobar tu idea.</small>
-   {!result?.correct&&answer===null&&phase==='practice'&&<div className="lesson-submit"><Button variant="secondary" disabled={busy||hints>=lesson.hints.length} onClick={revealHint}><Lightbulb size={18}/>Necesito una pista</Button></div>}
    {hints>0&&<div className="hint-list">{lesson.hints.slice(0,hints).map((hint,i)=><div className={`lesson-hint ${i===hints-1?'is-new':''}`} key={hint} ref={i===hints-1?newestHint:undefined} tabIndex={-1} role="region" aria-label={`Pista ${i+1}`}><MascotNote tone={i===hints-1?'honey':'mint'}><strong>Pista {i+1}</strong>{hint}</MascotNote></div>)}<ReadAloud label="Escuchar mis pistas" text={lesson.hints.slice(0,hints).map((hint,i)=>`Pista ${i+1}. ${hint}`).join(' ')}/>{!result?.correct&&hints<lesson.hints.length&&<button className="quiet-button next-hint" disabled={busy} onClick={revealHint}>Ver la siguiente pista<ChevronRight size={17}/></button>}</div>}
    {error&&<div className="inline-error" role="alert">{error}</div>}
    {result?.correct&&<div className="lesson-success-summary" ref={successSummary} tabIndex={-1} role="region" aria-label="Tu respuesta correcta"><span><Check size={19}/><strong>¡Respuesta correcta!</strong></span><p>{result.reasoning?.status==='developing'?'Acertaste. Te dejamos una idea para afinar tu explicación.':result.completed?'Este descubrimiento ya cuenta en tu avance.':'Ya puedes llevar tu idea a un reto nuevo.'}</p></div>}
+   <div className="lesson-submit" role="group" aria-label="Acciones del ejercicio">{result?.correct?<><button className="button button-secondary" onClick={()=>setShowFeedback(true)}>Ver mi descubrimiento</button>{!result.completed&&transferExercise?<Button onClick={transfer}>Probar con un reto nuevo<ChevronRight size={18}/></Button>:<Link className="button button-primary" to="/inicio">Continuar mi ruta<ChevronRight size={18}/></Link>}</>:<><Button disabled={answer===null||!explanation.trim()||dictating} busy={busy} onClick={()=>void submit()}>Comprobar mi idea<Check size={17}/></Button>{phase==='practice'&&<Button variant="secondary" disabled={busy||hints>=lesson.hints.length} onClick={revealHint}><Lightbulb size={18}/>Necesito una pista</Button>}</>}</div>
   </section></div>
-  {(answer!==null||result?.correct)&&<ActionDock withNavigation>{result?.correct?<><button className="button button-secondary" onClick={()=>setShowFeedback(true)}>Ver mi descubrimiento</button>{!result.completed&&transferExercise?<Button onClick={transfer}>Probar con un reto nuevo<ChevronRight size={18}/></Button>:<Link className="button button-primary" to="/inicio">Continuar mi ruta<ChevronRight size={18}/></Link>}</>:<><Button disabled={!explanation.trim()||dictating} busy={busy} onClick={()=>void submit()}>Comprobar mi idea<Check size={17}/></Button>{phase==='practice'&&<Button variant="secondary" disabled={busy||hints>=lesson.hints.length} onClick={revealHint}><Lightbulb size={18}/>Necesito una pista</Button>}</>}</ActionDock>}
+
   {busy&&data?.aiAvailable?<Modal title="Mirando tu idea" variant="sheet" dismissible={false} onClose={()=>{}}><AiLoader mode="reasoning"/></Modal>:showFeedback&&result&&<LessonFeedback result={result} hasTransfer={!!transferExercise} onTransfer={transfer} onClose={closeFeedback}/>}
  </main>;
 }

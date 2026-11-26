@@ -91,13 +91,37 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 
 ## Ajustes de interacción solicitados
 
-- [x] Mantener las acciones del cuestionario, sus resultados, los ejercicios, los resultados de la ruleta y los cambios de accesibilidad del perfil en la parte inferior visible.
+- [x] Mantener las acciones del cuestionario, sus resultados, los resultados de la ruleta y los cambios de accesibilidad del perfil en la parte inferior visible.
+- [x] Por la indicación más reciente, integrar los CTA de los ejercicios debajo de su explicación y resultado, sin barra flotante.
 - [x] Separar el contenido desplazable y el pie de acciones de las hojas de retroalimentación, inicio de sesión y preparación del aula. Mantener visible el pie del controlador docente.
 - [x] Transición del indicador entre iniciar sesión y crear cuenta, con aparición gradual del campo de apodo y respeto a movimiento reducido.
 - [x] Permitir girar la ruleta al tocarla, además del botón; activación con teclado y bloqueo durante el giro.
 - [x] Filtros de Laboratorio de ideas en una sola fila con desplazamiento horizontal.
 - [x] Campos de entrada con un mínimo de 16 px para evitar el zoom automático al enfocar, conservando el zoom manual.
 - [ ] Confirmar el comportamiento de foco, teclado virtual y zoom en un iPhone/Safari físico.
+
+## Escucha natural, accesibilidad y Descubre personalizado
+
+- [x] Hacer más sutil «Escuchar»: control de texto e icono, sin borde dominante, conservando foco y acción de detener.
+- [x] Simplificar la pregunta de accesibilidad, añadir su icono y usar opciones que describen apoyos con lenguaje cotidiano.
+- [x] Unificar las opciones seleccionadas con el resto del cuestionario: fondo morado, texto blanco e indicador de selección.
+- [x] Integrar lectura natural con OpenAI Realtime, voz Marin y español de México, reutilizando la API autorizada desde el backend. Identificar la voz de IA y ofrecer voz del dispositivo si falla.
+- [x] Cancelar la lectura al detenerla o cambiar de pantalla; reutilizar audio por usuario y limitar las solicitudes y memoria.
+- [x] Personalizar las tarjetas por intentos, errores/aciertos recientes, refuerzo por habilidad, actividades por terminar, intereses, guardados y exploración.
+- [x] Reservar espacios para curiosidad, variar materias y reducir la repetición reciente. Un acierto posterior reemplaza el peso del error anterior.
+- [x] Registrar vistas con la pestaña visible y aperturas, deduplicadas y aisladas por estudiante; estas señales no cambian el progreso académico.
+- [x] Añadir actualización al final del feed, con una nueva selección del catálogo actual de ocho temas.
+
+## Correcciones de interacción solicitadas después de la revisión
+
+- [x] Conservar el encaje y el desplazamiento del feed en el modo sin apoyo visual; evitar que sus tarjetas queden recortadas por un contenedor sin desplazamiento.
+- [x] Medir la tarjeta activa por su posición dentro del feed para admitir texto ampliado; limitar la navegación al contenedor del feed y volver al inicio al actualizar.
+- [x] Sustituir la reducción global a `.01ms` por la detención de animaciones en el modo sin apoyo visual, evitando ciclos acelerados. El loader normal conserva su órbita de cuatro segundos.
+- [x] Reconstruir los rayos del prisma al cambiar de presentación y proteger el tamaño inicial del lienzo.
+- [x] Colocar las acciones de práctica, transferencia y continuación dentro de la tarjeta del ejercicio, sin CTA flotante.
+- [x] Comprobar fracciones (partición y once doceavos), foco (cambio de estado), prisma (materiales y reinicio), retroalimentación real con IA y paso al reto nuevo.
+- [ ] Probar deslizamiento táctil y audio natural en iPhone/Safari y Android físicos.
+- [ ] Ajustar la mezcla del feed con observaciones de estudiantes y ampliar el catálogo si se desea más variedad; la actualización actual no genera temas nuevos.
 
 ## Pendientes de lo solicitado
 
@@ -127,11 +151,12 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 32 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
+- 39 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
 - Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. La explicación vacía se comprobó bajo la regla anterior; la nueva validación la rechaza. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
 - Accesibilidad e interacción revisadas en navegador a 390 px y 1440 px: guardado de apoyos, texto ampliado sin desbordamiento, ruta con IA real, explicación obligatoria, lectura de retroalimentación, foco por teclado, prisma textual, CTA fijos, filtros y ruleta táctil. Preparación del aula y controlador mantienen sus acciones visibles.
 - Producción: rutas reales con IA para baja visión y uso sin apoyo visual aprobadas; secuencias de ocho actividades con complejidad progresiva y rechazo de explicación vacía.
+- Nueva verificación local: lectura real con OpenAI Realtime (WAV de 4.3 segundos generado en 2.2 segundos), reproducción y detención en navegador, opciones moradas con texto blanco, feed en móvil y escritorio sin desbordamiento, actualización de tarjetas, navegación por teclado sin apoyo visual y CTA de ejercicios en posición estática. Pruebas nuevas de ranking, sustitución del error por acierto, variedad, aislamiento, deduplicación, voz, cancelación y caché.
 - La revisión de la última retroalimentación no sustituye la comparación visual completa de todas las pantallas con el demo original, que sigue pendiente.
 - El backend persiste datos localmente en SQLite. Un despliegue necesita un volumen persistente.
 - El manifiesto web está incluido. No está implementado el funcionamiento completo sin conexión ni se ha verificado la instalación en todos los dispositivos.
