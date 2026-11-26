@@ -88,7 +88,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 - [x] Añadir códigos de error y registros de diagnóstico sin claves ni respuestas del estudiante.
 - [x] Verificar seis análisis reales consecutivos en local, distintas combinaciones de aciertos y el recorrido completo del cuestionario en navegador.
 - [x] Confirmar el mismo fallo en producción: una llamada exitosa y otra rechazada en `focus.0`. La clave del servicio funciona.
-- [ ] Aplicar esta corrección al backend de producción y repetir la verificación allí.
+- [x] Aplicar esta corrección al backend de producción mediante el despliegue automático desde GitHub y repetir la verificación: seis análisis reales consecutivos con `200`, entre dos y cuatro segundos, y cuestionario completo con resultado visible en navegador. Corrección publicada en `0615fd7`.
 
 ## Recomendaciones para la final
 
