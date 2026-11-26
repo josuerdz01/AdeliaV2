@@ -91,8 +91,8 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 
 ## Ajustes de interacción solicitados
 
-- [x] Mantener las acciones del cuestionario, sus resultados, los ejercicios y los resultados de la ruleta en la parte inferior visible.
-- [x] Separar el contenido desplazable y el pie de acciones de las hojas de retroalimentación e inicio de sesión.
+- [x] Mantener las acciones del cuestionario, sus resultados, los ejercicios, los resultados de la ruleta y los cambios de accesibilidad del perfil en la parte inferior visible.
+- [x] Separar el contenido desplazable y el pie de acciones de las hojas de retroalimentación, inicio de sesión y preparación del aula. Mantener visible el pie del controlador docente.
 - [x] Transición del indicador entre iniciar sesión y crear cuenta, con aparición gradual del campo de apodo y respeto a movimiento reducido.
 - [x] Permitir girar la ruleta al tocarla, además del botón; activación con teclado y bloqueo durante el giro.
 - [x] Filtros de Laboratorio de ideas en una sola fila con desplazamiento horizontal.
@@ -130,6 +130,8 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 - 32 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
 - Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. La explicación vacía se comprobó bajo la regla anterior; la nueva validación la rechaza. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
+- Accesibilidad e interacción revisadas en navegador a 390 px y 1440 px: guardado de apoyos, texto ampliado sin desbordamiento, ruta con IA real, explicación obligatoria, lectura de retroalimentación, foco por teclado, prisma textual, CTA fijos, filtros y ruleta táctil. Preparación del aula y controlador mantienen sus acciones visibles.
+- Producción: rutas reales con IA para baja visión y uso sin apoyo visual aprobadas; secuencias de ocho actividades con complejidad progresiva y rechazo de explicación vacía.
 - La revisión de la última retroalimentación no sustituye la comparación visual completa de todas las pantallas con el demo original, que sigue pendiente.
 - El backend persiste datos localmente en SQLite. Un despliegue necesita un volumen persistente.
 - El manifiesto web está incluido. No está implementado el funcionamiento completo sin conexión ni se ha verificado la instalación en todos los dispositivos.

@@ -84,6 +84,9 @@ html[data-vision=low-vision] .reference-quiz>footer{width:min(720px,100%)}
 .reference-result>.action-dock{flex-wrap:wrap;max-width:560px}
 .reference-result>.action-dock>.button{flex-basis:100%}
 .action-dock .reference-text-link{font-size:.8rem;margin:0;min-height:36px;align-content:center}
+.profile-page:has(.accessibility-panel[open] .action-dock){padding-bottom:290px}
+.controller-page{padding-bottom:180px}
+.controller-footer{position:fixed;z-index:40;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1100px,calc(100% - 32px));background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-float);padding:12px;gap:10px}
 .auth-tabs{position:relative;isolation:isolate;overflow:hidden}
 .auth-tab-pill{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 15px)/2);border-radius:var(--radius-pill);background:var(--surface);box-shadow:0 2px 5px #22203912;transition:transform var(--duration) var(--ease)}
 .auth-tabs[data-mode=register] .auth-tab-pill{transform:translateX(calc(100% + 5px))}
@@ -97,6 +100,6 @@ button.roulette-stage:disabled{opacity:1;cursor:wait}
 button.roulette-stage:focus-visible{outline-offset:10px}
 .filter-tabs{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-block:8px}
 .filter-tabs>button{flex:0 0 auto;white-space:nowrap;min-height:44px}
-@media(max-width:760px){.action-dock{gap:8px;padding:10px;border-radius:22px;align-items:stretch}.action-dock>.button{padding:12px;font-size:.8rem;line-height:1.5}.action-dock.with-navigation{bottom:calc(96px + env(safe-area-inset-bottom))}.modal-footer{padding-inline:20px}.learning-path{padding:20px}.learning-path li{gap:10px}.accessibility-option{padding:15px;gap:12px}.reference-result{padding-bottom:210px}}
+@media(max-width:760px){.action-dock{gap:8px;padding:10px;border-radius:22px;align-items:stretch}.action-dock>.button{padding:12px;font-size:.8rem;line-height:1.5}.action-dock.with-navigation{bottom:calc(96px + env(safe-area-inset-bottom))}.modal-footer{padding-inline:20px}.learning-path{padding:20px}.learning-path li{gap:10px}.accessibility-option{padding:15px;gap:12px}.reference-result{padding-bottom:210px}.controller-footer>.button,.controller-footer>.quiet-button{flex:1;min-width:0;font-size:.75rem;padding:10px;line-height:1.4}}
 @media(max-width:420px){html[data-vision=low-vision] .action-dock{flex-direction:column}.page.has-action-dock{padding-bottom:330px}}
 @media(prefers-reduced-motion:reduce){.auth-tab-pill,.auth-alias-reveal{transition:none}}
