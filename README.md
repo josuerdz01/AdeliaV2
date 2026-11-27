@@ -153,3 +153,9 @@ Labs muestra el catálogo completo. La búsqueda en `shared/lab-search.ts` combi
 La ruleta incluye las diez categorías con emojis. Elige una categoría y luego uno de sus ejercicios al azar, alinea el resultado con el indicador y muestra la tarjeta reutilizada del catálogo. `ActionDock` comprueba si la navegación está visible: las acciones flotan sobre ella; sin navegación quedan pegadas al borde inferior a todo lo ancho. El paso final del perfil usa una ilustración SVG, temas con emojis y tarjetas de preferencias. Descubre reduce el espacio de información y coloca el guardado sobre la imagen, conservando el texto completo, las fuentes y los ejercicios relacionados.
 
 Verificación de esta ampliación: 59 pruebas automatizadas, compilación de cliente y servidor, y revisión renderizada a 390 y 1440 px. Se probaron los controles de las diez actividades nuevas, prisma, foco, fracciones, búsqueda por IA, resultado de ruleta, perfil visual y CTA móvil. Los proveedores de IA se verificaron con los dobles de la suite; esta ampliación no ejecutó llamadas reales nuevas a OpenAI.
+
+## Identidad de la guía y ventanas del perfil
+
+Usar siempre el pingüino aprobado con birrete y moño, sin cabello. La referencia compartida está en `src/lib/brand.ts`; no reutilizar `penguin_tutor_avatar.png`, la variante anterior con cabello. La marca y los iconos de instalación ya usan la identidad aprobada.
+
+Biblioteca y Accesibilidad y voz se abren desde Mi perfil en las hojas modales de la app. La biblioteca conserva pestañas para completadas y guardados, incluidas las curiosidades. Los cambios de accesibilidad se guardan explícitamente; cancelar o cerrar descarta el borrador local. El buscador de Labs muestra el foco en el contenedor completo.

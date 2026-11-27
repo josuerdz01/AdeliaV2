@@ -206,7 +206,7 @@ Las notificaciones implementadas son internas de la app. Los datos precargados d
 ## Icono de app y accesibilidad
 
 - [x] Usar PersonStanding de Lucide junto al encabezado de accesibilidad y en las opciones de apoyo.
-- [x] Usar el icono adjunto en la marca de la app; conservar el avatar con lentes para el tutor.
+- [x] Usar el icono adjunto en la marca de la app. Actualización posterior: toda la guía usa el pingüino aprobado con birrete, sin cabello.
 - [x] Favicon ICO con 16/32/48 px y alternativas PNG; iconos Apple Touch 120/152/167/180 px; iconos de manifest 192/512 px y variante maskable con margen seguro.
 - [x] Conservar una sola fila de controles en los encabezados; retirar los controles que habían quedado dentro de MascotNote.
 - [x] Compilación y revisión visual a 390 y 1440 px. Dimensiones PNG, entradas ICO y referencias de HTML/manifest válidas.
@@ -257,3 +257,13 @@ La ampliación conserva la ruta inicial curada de ocho pasos. No se atribuye una
 - [x] Mostrar las ilustraciones completas, con fondo tomado de sus bordes para acompañar los cambios de proporción.
 - [x] Registrar procedencia, correspondencia, dimensiones y hashes en public/assets/discovery-images.json.
 - [x] Verificar 48 imágenes únicas, cero provisionales y cero archivos ausentes. Compilación y 59 pruebas aprobadas. Revisión renderizada a 390 y 1440 px, sin imágenes rotas ni errores de consola.
+
+## Perfil en modales e identidad de la guía
+
+- [x] Foco del buscador de Labs sobre el contenedor completo, sin marco interior duplicado y conservando la señal de foco para teclado.
+- [x] Biblioteca en la hoja modal compartida: completadas, guardados y enlaces a cada ejercicio o curiosidad.
+- [x] Accesibilidad y voz en hoja modal, con acciones visibles para guardar o cancelar. Cancelar descarta el borrador y guardar persiste las preferencias.
+- [x] Sustituir todas las apariciones del avatar con cabello por el pingüino aprobado con birrete y moño; centralizar la referencia en src/lib/brand.ts y documentar que la variante anterior no debe reutilizarse.
+- [x] Restituir el foco al control que abrió un modal, también al cerrarlo con Escape.
+- [x] Identificar ocho portadas de Labs que aún usan SVG: foco, balanza, sombras, brújula, tiros, ritmo, robot y puentes.
+- [x] Revisión renderizada a 390 y 1440 px, apertura y cierre, pestañas de biblioteca y cancelación/guardado de apoyos en base local de prueba. Compilación, TypeScript y 59 pruebas aprobadas.

@@ -1,3 +1,4 @@
+import {MASCOT_AVATAR} from '../lib/brand';
 import type {CSSProperties} from 'react';
 import {Link} from 'react-router-dom';
 import {Check,ChevronRight,Lightbulb} from 'lucide-react';
@@ -15,7 +16,7 @@ export function LessonFeedback({result,hasTransfer,onTransfer,onClose}:{result:A
  return <Modal footer={actions} title={result.correct?'Un pequeño descubrimiento':'Sigamos descubriendo'} variant="sheet" onClose={onClose}>
   <div className={`discovery-feedback ${result.correct?'is-correct':'is-retry'}`}>
    {result.correct&&<div className="discovery-confetti" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i} style={{'--piece':i,'--turn':`${(i%2?1:-1)*(90+i*23)}deg`} as CSSProperties}/>)}</div>}
-   <div className="discovery-mascot"><img src="/assets/penguin_tutor_avatar.png" alt=""/><span>{result.correct?<AnimatedIcon name="checkCircle" size={27}/>:<Lightbulb size={25}/>}</span></div>
+   <div className="discovery-mascot"><img src={MASCOT_AVATAR} alt=""/><span>{result.correct?<AnimatedIcon name="checkCircle" size={27}/>:<Lightbulb size={25}/>}</span></div>
    <span className="discovery-outcome">{result.correct?<><Check size={16}/>¡Respuesta correcta!</>:'Cada intento te acerca'}</span>
    <h3>{title}</h3>
    <p>{result.feedback}</p><ReadAloud label="Escuchar esta retroalimentación" text={`${result.correct?'Respuesta correcta.':'Cada intento te acerca.'} ${title} ${result.feedback} ${result.reasoning?.feedback??''}`}/>
