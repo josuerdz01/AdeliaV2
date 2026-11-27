@@ -81,7 +81,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 - [x] Guardar los apoyos desde ese primer paso, conservarlos al recargar y permitir cambiarlos desde Mi perfil, sin exigir un diagnóstico.
 - [x] Baja visión: texto ampliado, mayor contraste, controles y estados de foco visibles; conservar el zoom manual.
 - [x] Uso sin apoyo visual: controles por teclado, descripciones textuales del foco y del prisma, representación de fracciones con etiquetas y lectura en voz alta.
-- [x] Dictado en explicaciones del cuestionario y de los ejercicios, con inicio/detención, revisión del texto, aviso de permisos/compatibilidad y escritura alternativa. No se graba ni envía audio al backend de ADELia.
+- [x] Dictado en explicaciones del cuestionario y de los ejercicios, con inicio/detención, revisión del texto, aviso de permisos/compatibilidad y escritura alternativa. Actualizado: se graba solo al pulsar el micrófono y se transcribe con OpenAI; se procesa en memoria, sin guardarlo en disco de ADELia.
 - [x] Tomar los apoyos funcionales y los aciertos observados en cuenta en OpenAI y en una secuencia de aprendizaje progresiva. Los apoyos no cambian el acierto ni excluyen temas.
 - [x] Mostrar la secuencia y recomendar el siguiente descubrimiento pendiente conforme se completan actividades.
 - [x] Hacer obligatoria «¿Cómo llegaste a esa idea?» en interfaz y servidor, también en el reto de transferencia. Un texto breve o impreciso no elimina un acierto lógico.
@@ -151,7 +151,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 45 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
+- 49 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
 - Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. La explicación vacía se comprobó bajo la regla anterior; la nueva validación la rechaza. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
 - Accesibilidad e interacción revisadas en navegador a 390 px y 1440 px: guardado de apoyos, texto ampliado sin desbordamiento, ruta con IA real, explicación obligatoria, lectura de retroalimentación, foco por teclado, prisma textual, CTA fijos, filtros y ruleta táctil. Preparación del aula y controlador mantienen sus acciones visibles.
@@ -181,7 +181,7 @@ Los detalles para ejecutar y desplegar están en [README.md](README.md).
 - [x] Formularios de cuenta, unión y creación de grupo con valores precargados. Operaciones de presentación aisladas por sesión y propietario.
 - [x] Eliminar de la interfaz los avisos de que el grupo es una demostración; conservar su clasificación interna.
 - [x] Reporte visual del alumno: aciertos, completadas, días activos, pistas, semana, habilidades, exploración y últimos intentos. Agrupación por día de México.
-- [x] Descubre con 16 datos curiosos, separados de los títulos del catálogo, y etiquetas que abren ejercicios relacionados.
+- [x] Descubre con 17 datos curiosos, separados de los títulos del catálogo, y etiquetas que abren ejercicios relacionados.
 - [x] Voz como opción explícita del formulario inicial; altavoz fijo en el encabezado, sin botones entre el contenido. Voz y dictado independientes.
 - [x] Preparación asíncrona de audios de secciones y próximas preguntas, caché en navegador y caché persistente del servidor. Prueba de reutilización después de reiniciar sin una nueva llamada a OpenAI.
 - [x] Diagnóstico y tutor con GPT-6 Luna sin razonamiento adicional, salidas estructuradas y modelos configurables por separado.
@@ -190,3 +190,15 @@ Los detalles para ejecutar y desplegar están en [README.md](README.md).
 - [ ] Validar voz precargada y almacenamiento en iPhone/Safari y Android físicos. Un texto nuevo aún puede requerir preparación; no se promete retardo cero.
 
 Las notificaciones implementadas son internas de la app. Los datos precargados del Aula son ficticios y las métricas de la presentación no acreditan impacto educativo.
+
+## Header, imágenes y dictado · última revisión
+
+- [x] Eliminar el avatar repetido en Inicio y Descubre y alinear marca, altavoz opcional y campana dentro del mismo header.
+- [x] Reutilizar la hoja modal de la app para notificaciones. Mostrar tres recientes, con ejemplos iniciales de bienvenida, punto de partida y curiosidades, y lectura persistente.
+- [x] Reemplazar recursos visuales con los 20 adjuntos: bienvenida, inicio, roles, mundos, guía, aula, ejercicios y curiosidades. Optimizar el conjunto de 27.2 MB a 5.9 MB.
+- [x] Dictado con grabación explícita y transcripción de OpenAI, sin depender del servicio de reconocimiento del navegador. Admisión de audio MP4/Safari y WebM/Ogg, límite de un minuto, permisos claros y revisión del texto.
+- [x] Reintentar una transcripción fallida conservando el audio en memoria; cancelar micrófono/petición al salir. El reconocimiento alternativo conserva las frases provisionales y sale de estados de espera/error.
+- [x] Compilación y 49 pruebas aprobadas, incluidas preferencias/sesión, formatos, tamaño, cancelación antes del permiso y durante la grabación, reintento, cancelación de respuesta y texto sin duplicados.
+- [x] Transcripción real de audio sintético: frase en español recuperada completa con HTTP 200 en 0.58 segundos. No se capturó el micrófono del usuario.
+- [x] Revisión renderizada a 390 y 1440 px: una marca en el header, imágenes cargadas, modal habitual, feed y actualización sin desbordamiento horizontal.
+- [ ] Mantener la prueba pendiente con micrófonos físicos de Safari/iPhone y Chrome/Android; los formatos y el ciclo de grabación se probaron con dobles, la API con audio sintético.

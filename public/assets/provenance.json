@@ -351,5 +351,167 @@
     "honey": "#FFD36D",
     "peach-soft": "#FFEDE0",
     "muted": "#494B50"
-  }
+  },
+  "userProvidedAssets": [
+    {
+      "name": "art_hero_3d.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "art_hero_3d.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 203828,
+      "sha256": "152836b48c88cce7c1b64c291adaae94a5cf935e9077a1d42801408092e6c4bd"
+    },
+    {
+      "name": "discover_sky_blue_3d.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "discover_sky_blue_3d.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 303722,
+      "sha256": "aa914054e34eab82f096c7f5438d117f02dea9b6455c78fc0c66c92bf220709c"
+    },
+    {
+      "name": "discovery_cinema_camera.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "discovery_cinema_camera.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 307920,
+      "sha256": "0df689ec11529eeb32607725d8a70f288306e30b1870f5437d3c34fc81111892"
+    },
+    {
+      "name": "discovery_football_stadium.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "discovery_football_stadium.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 397574,
+      "sha256": "5eb82c2f6c4a2666a68eb2728d0cf190a412473fab09c15ce10fb41df957ad9b"
+    },
+    {
+      "name": "discovery_independence_1810.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "discovery_independence_1810.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 465545,
+      "sha256": "18d60c080c8ada1def54d0b4d3fdd8411a6421ff1f4cb2d95ab5ad012b5f56f2"
+    },
+    {
+      "name": "discovery_math_fibonacci.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "discovery_math_fibonacci.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 316433,
+      "sha256": "b3f3fafff94f9a236684ed8043a6993a4a983468e82458e25e73cd5e9f0704c9"
+    },
+    {
+      "name": "discovery_venus_3d.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "discovery_venus_3d.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 98605,
+      "sha256": "9eaeb26e1bd14aeb47eb7221cc28853fa017a11a6f691d8f6027806c750580ac"
+    },
+    {
+      "name": "lab_optics_preview.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "lab_optics_preview.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 164971,
+      "sha256": "462ff78a2d16c042acf45e3371d2535f812821b2163ad4194936e80b1620e815"
+    },
+    {
+      "name": "lab_orbits_preview.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "lab_orbits_preview.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 188099,
+      "sha256": "45a2490c5d26599289b3ffcf84e0a44fcb6ab5fc097df75f830cc27b80f96abe"
+    },
+    {
+      "name": "penguin_home_hero.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "penguin_home_hero.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 199340,
+      "sha256": "ed72e205b90ac980c7ee6a54509f5805bf0d8ebdb687fa7f5adb1dfff8df0e65"
+    },
+    {
+      "name": "penguin_login_hero.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "penguin_login_hero.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 189093,
+      "sha256": "dcd3b3b830682a38cf2438a345b6e43b0b6e4951a63365f3a8a7679c713dfc3c"
+    },
+    {
+      "name": "penguin_onboarding_curious.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "penguin_onboarding_curious.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 270560,
+      "sha256": "e8e74b7d64257192cee2898b6d5b5738c9f37b8828b69ff7aaf7c22f74987df4"
+    },
+    {
+      "name": "penguin_teacher_role.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "penguin_teacher_role.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 219971,
+      "sha256": "847aa22e9b4a9ef7c5a0f5d6ccd7a5ff5d2569c112b45c9266bed211ed2b1d6a"
+    },
+    {
+      "name": "subject_explore_3d.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "subject_explore_3d.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 251490,
+      "sha256": "c6f06ac50c32e08b7a5c49f3914b8635e60bacf38a82f527815e2c93f0ad8b6f"
+    },
+    {
+      "name": "subject_math_3d.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "subject_math_3d.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 195952,
+      "sha256": "a06a6c2a395058220c182c0cd10cd5c1baec46ffd551fea813e22a39f4ce1abf"
+    },
+    {
+      "name": "subject_reading_3d.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "subject_reading_3d.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 282621,
+      "sha256": "88191f7a68ef40679412b73a9a58c2f2de9314252d6a4488411eef0005727cfd"
+    },
+    {
+      "name": "subject_science_3d.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "subject_science_3d.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 168632,
+      "sha256": "e394678eb399834f8471e2bd720a5debf54cb7d021580c4890e14bb6386a8251"
+    },
+    {
+      "name": "artwork_starry_night.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "artwork_starry_night.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 751548,
+      "sha256": "4ece767801e4d06d183a1ec879868eab091bb7115d054cd253e01a086c816294"
+    },
+    {
+      "name": "discovery_river_meanders.jpeg",
+      "source": "user-provided attachment",
+      "originalFile": "discovery_river_meanders.jpeg",
+      "contentType": "image/jpeg",
+      "bytes": 725774,
+      "sha256": "c921e53d17caa3fea6b6c7629e33d9e190b79f8a5ef24df442e5947c5b2459ff"
+    },
+    {
+      "name": "penguin_tutor_avatar.png",
+      "source": "user-provided attachment",
+      "originalFile": "penguin_tutor_avatar.png",
+      "contentType": "image/png",
+      "bytes": 447564,
+      "sha256": "296e0088cba4b1b0563fa78415a8795a3ac5cbc98ee2f31a3cd4c2b74c5a634c"
+    }
+  ]
 }

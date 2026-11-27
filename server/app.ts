@@ -1,7 +1,8 @@
 import express from 'express';
 import {existsSync,readFileSync,writeFileSync,mkdirSync,readdirSync,statSync,unlinkSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
-import {notify} from './notifications';
+import {notify,seedNotifications} from './notifications';
+import {audioFormats,transcribeAudio,TranscriptionError} from './transcription';
 import {PRESENTATION} from '../shared/presentation';
 import type {Request,Response,NextFunction} from 'express';
 import {createServer} from 'node:http';
@@ -42,6 +43,21 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
   (req as UserRequest).userId=userId;next();
  });
  const route=(fn:(req:UserRequest,res:Response)=>unknown)=>async(req:Request,res:Response,next:NextFunction)=>{try{await fn(req as UserRequest,res);}catch(e){next(e);}};
+ const transcribing=new Set<string>(),transcriptionUsage=new Map<string,{count:number;until:number}>();
+ app.post('/api/transcription',express.raw({type:()=>true,limit:'6mb'}),route(async(req,res)=>{
+  if(!getProfile(db,req.userId).accessibility.dictation){res.status(403).json({error:'Activa responder hablando en tus preferencias.'});return;}
+  if(!options.apiKey){res.status(503).json({error:'El dictado con OpenAI no está disponible ahora.'});return;}
+  const type=(req.headers['content-type']??'').split(';')[0].trim().toLowerCase();
+  if(!audioFormats[type]||!Buffer.isBuffer(req.body)){res.status(415).json({error:'Este formato de audio no es compatible.'});return;}
+  const now=Date.now();for(const [key,value]of transcriptionUsage)if(value.until<now)transcriptionUsage.delete(key);
+  const usage=transcriptionUsage.get(req.userId)??{count:0,until:now+300000};
+  if(usage.count>=20||transcribing.has(req.userId)||transcribing.size>=4){res.setHeader('Retry-After','30');res.status(429).json({error:'Espera un momento antes de volver a dictar.'});return;}
+  usage.count++;transcriptionUsage.set(req.userId,usage);transcribing.add(req.userId);
+  const controller=new AbortController(),cancel=()=>controller.abort();res.on('close',cancel);
+  try{const text=await transcribeAudio(req.body,type,options.apiKey,{fetcher:options.fetcher,signal:controller.signal});if(!res.destroyed)res.json({text});}
+  catch(error){if(!controller.signal.aborted)throw error;}
+  finally{res.off('close',cancel);transcribing.delete(req.userId);}
+ }));
  const speechCache=new Map<string,Buffer>(),speaking=new Set<string>();let cachedBytes=0;
  const speechDirectory=options.dbPath===':memory:'?null:resolve(dirname(options.dbPath??'.local/adelia.sqlite'),'speech-cache');
  const speechUsage=new Map<string,{characters:number;requests:number;until:number}>();
@@ -79,8 +95,8 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
   res.status(204).end();
  }));
  app.get('/api/notifications',route((req,res)=>{
-  if(!db.prepare('SELECT id FROM notifications WHERE user_id=? LIMIT 1').get(req.userId))notify(db,req.userId,'Una nueva pregunta te espera','Explora los datos curiosos y encuentra tu siguiente descubrimiento.','/descubre');
-  const rows=db.prepare('SELECT id,title,body,href,is_read AS read,created_at AS createdAt FROM notifications WHERE user_id=? ORDER BY rowid DESC LIMIT 40').all(req.userId) as Record<string,unknown>[];
+  seedNotifications(db,req.userId);
+  const rows=db.prepare('SELECT id,title,body,href,is_read AS read,created_at AS createdAt FROM notifications WHERE user_id=? ORDER BY rowid DESC LIMIT 3').all(req.userId) as Record<string,unknown>[];
   res.json({notifications:rows.map(row=>({...row,read:!!row.read}))});
  }));
  app.patch('/api/notifications/read',route((req,res)=>{const {id}=z.object({id:z.string().optional()}).parse(req.body);if(id)db.prepare('UPDATE notifications SET is_read=1 WHERE id=? AND user_id=?').run(id,req.userId);else db.prepare('UPDATE notifications SET is_read=1 WHERE user_id=?').run(req.userId);res.status(204).end();}));
@@ -144,6 +160,6 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
  }));
  server.on('upgrade',(request,socket,head)=>{const match=request.url?.match(/^\/ws\/projection\/([A-Z0-9]{6})$/i);if(!match){if(request.url?.startsWith('/ws/projection/'))socket.destroy();return;}const origin=request.headers.origin;if(origin&&new URL(origin).host!==request.headers.host){socket.destroy();return;}const row=projectionRow(match[1]);if(!row){socket.destroy();return;}wss.handleUpgrade(request,socket,head,ws=>{const set=rooms.get(row.code)??new Set<WebSocket>();set.add(ws);rooms.set(row.code,set);ws.send(JSON.stringify(publicProjection(row.code,JSON.parse(row.state))));ws.on('close',()=>{set.delete(ws);if(!set.size)rooms.delete(row.code);});ws.on('error',()=>ws.close());});});
  app.use('/api',(_req,res)=>res.status(404).json({error:'Esta operación no existe.'}));
- app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof SpeechError){res.status(error.status).json({error:error.message});return;}if(error instanceof AiAnalysisError){console.warn('[adelia:ai]',{code:error.code,...error.diagnostics});res.status(error.status).json({error:error.message,code:error.code});return;}if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El texto es demasiado largo.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
+ app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof SpeechError||error instanceof TranscriptionError){res.status(error.status).json({error:error.message});return;}if(error instanceof AiAnalysisError){console.warn('[adelia:ai]',{code:error.code,...error.diagnostics});res.status(error.status).json({error:error.message,code:error.code});return;}if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El contenido excede el tamaño permitido.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
  return {app,server,db,wss,close:async()=>{for(const set of rooms.values())for(const ws of set)ws.terminate();await new Promise<void>(resolve=>wss.close(()=>resolve()));await new Promise<void>(resolve=>server.listening?server.close(()=>resolve()):resolve());db.close();}};
 }
