@@ -241,3 +241,10 @@ Las notificaciones implementadas son internas de la app. Los datos precargados d
 - [x] 59 pruebas aprobadas, compilación y revisión visual a 390 y 1440 px. Prueba funcional de las diez actividades nuevas y regresión de foco, prisma, fracciones, ruleta y onboarding.
 
 La ampliación conserva la ruta inicial curada de ocho pasos. No se atribuye una evaluación nueva de dominio a las actividades añadidas ni se afirma haber probado llamadas reales nuevas a OpenAI en esta revisión.
+
+## Resultado compacto de la ruleta
+
+- [x] Tarjeta horizontal de dos columnas: imagen a la izquierda y categoría, título y duración a la derecha.
+- [x] Reducir espacios y retirar la descripción repetida del resultado. La ficha completa sigue disponible al abrir el ejercicio.
+- [x] Reutilizar una variante de LessonCard y conservar las CTA sobre la navegación.
+- [x] Compilación aprobada y revisión renderizada a 390, 486 y 1440 px, sin desbordamiento horizontal.
