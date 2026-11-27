@@ -1,0 +1,4 @@
+import {Link} from 'react-router-dom';
+import {BookOpen,LayoutDashboard,Monitor,UsersRound} from 'lucide-react';
+const items=[{label:'Resumen',Icon:LayoutDashboard},{label:'Alumnos',Icon:UsersRound},{label:'Lecciones completadas',short:'Lecciones',Icon:BookOpen},{label:'Proyección',Icon:Monitor}];
+export function TeacherNavigation({active}:{active:string}){const index=Math.max(0,items.findIndex(item=>item.label===active));return <nav className="main-nav teacher-navigation" aria-label="Navegación del profesor"><span className="nav-pill" style={{transform:`translateX(${index*100}%)`}} aria-hidden="true"/>{items.map(({label,short,Icon})=><Link to={`/aula?seccion=${encodeURIComponent(label)}`} key={label} aria-current={active===label?'page':undefined}><Icon size={21}/><span>{short??label}</span></Link>)}</nav>;}

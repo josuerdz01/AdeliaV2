@@ -15,7 +15,7 @@ pnpm dev
 
 La app abre en `http://127.0.0.1:4173`. Empieza en el onboarding, sin pedir una cuenta. El inicio de sesión y el registro solo están disponibles en Mi perfil.
 
-El servidor admite `OPENAI_API_KEY` y `OPENAI_MODEL` desde el entorno. También lee un archivo local ignorado `.env.local`, o la ruta indicada por `ADELIA_ENV_FILE`, para reutilizar una configuración existente sin copiar la clave. La clave nunca llega al frontend. `.env.example` documenta las variables sin credenciales.
+El servidor admite `OPENAI_API_KEY`, `OPENAI_DIAGNOSTIC_MODEL` y `OPENAI_TUTOR_MODEL` desde el entorno. También lee un archivo local ignorado `.env.local`, o la ruta indicada por `ADELIA_ENV_FILE`, para reutilizar una configuración existente sin copiar la clave. La clave nunca llega al frontend. `.env.example` documenta las variables sin credenciales.
 
 ## Stack y estructura
 
@@ -31,21 +31,21 @@ El servidor admite `OPENAI_API_KEY` y `OPENAI_MODEL` desde el entorno. También 
 
 1. Bienvenida → selección de perfil → Conozcámonos mejor (apoyos de accesibilidad y las seis pantallas originales) → dos reactivos y explicación → ruta sugerida.
 2. El análisis combina preferencias declaradas con dos reactivos y una explicación. Es una orientación inicial, no una prueba de dominio general. Si OpenAI falla se muestra el error y se permite explorar sin presentar un análisis simulado.
-3. Descubre tiene desplazamiento vertical con encaje por tema, botones y teclado. Selecciona seis tarjetas por tanda según intentos recientes, temas por reforzar, actividades por completar, intereses y señales de exploración. Cada tercer espacio favorece explorar otros temas; un acierto posterior sustituye el error anterior. Al final se puede actualizar la selección. Los guardados viven en Mi perfil.
+3. Descubre muestra datos curiosos independientes del catálogo, con etiquetas para abrir ejercicios relacionados. Conserva el desplazamiento vertical con encaje por tema, botones y teclado. Selecciona seis tarjetas por tanda según intentos recientes, temas por reforzar, actividades por completar, intereses y señales de exploración. Cada tercer espacio favorece explorar otros temas; un acierto posterior sustituye el error anterior. Al final se puede actualizar la selección. Los guardados viven en Mi perfil.
 4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes. La explicación es obligatoria, escrita o dictada; una explicación breve o imprecisa no elimina el acierto lógico. OpenAI puede revisar el razonamiento por separado y proponer una mejora; si falla, el acierto sigue registrado.
 5. «Un foco, dos estados» conserva la escena 3D y el sonido opcional de V1. Explorar → predecir tres cambios → cambiar la regla de los símbolos. La transferencia se registra en Lógica y reglas.
-6. Mi perfil conserva intentos, lecciones completadas, guardados, tamaño de texto y acceso opcional a la cuenta.
+6. Mi perfil conserva intentos, lecciones completadas, guardados, tamaño de texto y acceso opcional a la cuenta. Revisar el punto de partida vuelve a la primera tarjeta de bienvenida. El acceso destacado a ADELia Aula está al principio del perfil.
 7. ADELia Aula permite crear grupos, consultar señales por alumno y por grupo, revisar lecciones completadas y dirigir proyecciones.
 
 ## Accesibilidad y voz
 
-El primer paso del cuestionario del estudiante permite elegir presentación habitual, baja visión o uso sin apoyo visual, y activar el dictado. Los apoyos se guardan antes de continuar y se pueden editar en Mi perfil. Los perfiles anteriores reciben valores por defecto sin perder sus datos.
+El primer paso del cuestionario permite elegir presentación habitual, baja visión o uso sin apoyo visual, activar el dictado y solicitar la lectura. Dictar y escuchar son preferencias independientes. La voz está desactivada por defecto y su API exige la preferencia guardada. Los apoyos se guardan antes de continuar y se pueden editar en Mi perfil. Los perfiles anteriores reciben valores por defecto sin perder sus datos.
 
-Baja visión amplía el texto y aumenta el contraste. El modo sin apoyo visual ofrece descripciones y controles por teclado para el foco y el prisma, sin depender del lienzo 3D. Fracciones mantiene etiquetas y una lectura de su estado. Los ejercicios, las pistas, el cuestionario y las tarjetas de retroalimentación tienen lectura en voz alta con inicio y detención; no requiere activar un perfil de discapacidad.
+Baja visión amplía el texto y aumenta el contraste. El modo sin apoyo visual ofrece descripciones y controles por teclado para el foco y el prisma, sin depender del lienzo 3D. Fracciones mantiene etiquetas y una lectura de su estado. Los ejercicios, las pistas, el cuestionario y la retroalimentación registran sus textos para el altavoz del encabezado. Solo se prepara y muestra la voz si se eligió escuchar; no requiere un perfil de discapacidad.
 
 La ruta combina las respuestas de los reactivos con preferencias funcionales de presentación. Comienza con reglas o textos breves y escala hacia actividades con más variables; todos los temas siguen disponibles. Completar una actividad actualiza la recomendación al siguiente paso pendiente. Las preferencias no se usan para inferir menor capacidad ni para cambiar aciertos.
 
-El dictado usa `SpeechRecognition` o `webkitSpeechRecognition` cuando el navegador lo admite. Se inicia únicamente al pulsar el micrófono; el texto se puede revisar antes de enviarlo. Algunos navegadores procesan voz mediante un servicio externo. ADELia recibe la transcripción, no el audio. Si el navegador no admite dictado o no se permite el micrófono, se puede escribir o usar el dictado del teclado del sistema. La lectura usa OpenAI Realtime con `gpt-realtime-2.1-mini` y la voz `marin`, con indicaciones para leer en español de México. El texto se envía al backend y a OpenAI; esta función no captura audio. La interfaz identifica la voz de IA. Si OpenAI no responde o el navegador no puede reproducirla, se intenta la voz del dispositivo y se indica ese cambio. Se puede detener también durante la preparación; cambiar de pantalla cancela la solicitud.
+El dictado usa `SpeechRecognition` o `webkitSpeechRecognition` cuando el navegador lo admite. Se inicia únicamente al pulsar el micrófono; el texto se puede revisar antes de enviarlo. Algunos navegadores procesan voz mediante un servicio externo. ADELia recibe la transcripción, no el audio. Si el navegador no admite dictado o no se permite el micrófono, se puede escribir o usar el dictado del teclado del sistema. La lectura usa OpenAI Realtime con `gpt-realtime-2.1-mini` y la voz `marin`, con indicaciones para leer en español de México. El texto se envía al backend y a OpenAI; esta función no captura audio. El control está fijo y discreto en el encabezado; dentro de una ventana se ubica en su propio encabezado. No se muestran botones de escucha entre el contenido. La interfaz identifica la voz de IA. Si OpenAI no responde o el navegador no puede reproducirla, se intenta la voz del dispositivo y se indica ese cambio. Se puede detener también durante la preparación. Cambiar de pantalla detiene la reproducción; la preparación en segundo plano conserva el audio para futuras lecturas. Desactivar la voz cancela la cola y las solicitudes.
 
 Las explicaciones de los ejercicios son obligatorias y se validan también en el servidor, incluyendo transferencia. Se acepta texto breve; la IA revisa la coherencia por separado. Las acciones de los ejercicios están integradas debajo de la explicación, sin barra flotante. Los CTA de resultados y los pies de las hojas permanecen visibles; los campos conservan al menos 16 px y no se bloquea el zoom manual.
 
@@ -57,11 +57,11 @@ La selección se calcula en el servidor, por sesión de estudiante, sin una llam
 
 El catálogo actual tiene ocho temas: actualizar mezcla ese contenido y favorece temas menos vistos; no genera lecciones nuevas ni promete un catálogo infinito. El desplazamiento mantiene el encaje en modo habitual y sin apoyo visual; con texto ampliado, las tarjetas pueden crecer para conservar todo el contenido. La posición activa se mide dentro del feed, evitando mover el resto de la página.
 
-La actividad se guarda en SQLite y se mantiene aislada por usuario. Se conservan contadores por tema y hasta 200 claves de deduplicación por estudiante. La lectura conserva una caché temporal de audio por usuario en el servidor (hasta 24 MB en total), limita concurrencia y solicitudes, y evita repetir la llamada al escuchar el mismo texto. El navegador conserva hasta ocho audios durante la sesión de la página.
+Hay 16 datos curiosos, dos por tema, con relaciones a ejercicios existentes. La actividad se guarda en SQLite y se mantiene aislada por usuario. Se conservan contadores por tema y hasta 200 claves de deduplicación por estudiante. La lectura conserva una caché temporal de audio por usuario en el servidor (hasta 24 MB en total), limita concurrencia y solicitudes, y evita repetir la llamada al escuchar el mismo texto. El navegador conserva hasta 24 audios en memoria y hasta 40 en CacheStorage, por perfil. El servidor conserva audio por usuario en `speech-cache` junto al archivo SQLite, con un máximo de 128 MB en disco y 24 MB en memoria. La cola prepara las secciones y las dos próximas preguntas del formulario sin reproducirlas. La primera generación de un texto nuevo sigue dependiendo de la red; la precarga no garantiza latencia cero.
 
 ## Datos del aula
 
-El grupo de demostración está identificado y contiene alumnos ficticios. Los grupos creados por el usuario comienzan vacíos. Los estudiantes se unen mediante un código desde Mi perfil, y solo el propietario puede consultar los datos de ese grupo.
+La presentación precarga alumnos ficticios y actividad para recorrer el panel. La interfaz omite las etiquetas y avisos de demostración solicitados; el backend conserva la clasificación interna y el aislamiento por propietario. La creación de grupo de la interfaz usa `/presentation/group` y precarga sus miembros. `/classrooms` conserva la creación de grupos vacíos. Los estudiantes se unen mediante un código desde Mi perfil, y solo el propietario puede consultar los datos de ese grupo.
 
 La señal «Reforzar» se deriva del último intento de una habilidad: respuesta incorrecta o dos o más pistas. «En progreso» describe una observación; no certifica dominio. La explicación se registra y puede recibir una observación con IA que no altera el acierto ni los indicadores del grupo. Los puntos de participación del proyector no alteran el avance individual.
 
@@ -90,7 +90,8 @@ En producción, configura las variables en el servicio que ejecuta Node. `ADELIA
 | Variable | Configuración de producción |
 | --- | --- |
 | `OPENAI_API_KEY` | Clave como secreto del backend, sin comillas envolventes ni prefijo `VITE_`. |
-| `OPENAI_MODEL` | `gpt-4.1-mini`, o el modelo compatible configurado en tu proyecto. |
+| `OPENAI_DIAGNOSTIC_MODEL` | Por defecto `gpt-6-luna`, con razonamiento `none` y salida estructurada. |
+| `OPENAI_TUTOR_MODEL` | Por defecto `gpt-6-luna`, independiente del diagnóstico. |
 | `OPENAI_SPEECH_MODEL` | Opcional: `gpt-realtime-2.1-mini`, independiente del modelo de análisis. |
 | `OPENAI_SPEECH_VOICE` | Opcional: `marin`. |
 | `NODE_ENV` | `production`. |
@@ -114,3 +115,15 @@ Los assets se recuperaron del sitio de referencia suministrado por el usuario. `
 ## Para el pitch
 
 Mostrar un solo recorrido: error de fracciones → piezas del mismo tamaño → explicación → reto nuevo → evidencia para el profesor → discusión proyectada. Separar ejemplos de actividad real y no atribuir impacto educativo medido a una demostración de producto.
+
+## Presentación: cuenta, grupos y notificaciones
+
+Los formularios de cuenta y grupo traen valores de presentación desde `shared/presentation.ts`. Sus rutas `/api/presentation/*` operan sobre la sesión actual: no permiten acceder a la cuenta ni a los grupos de otra persona. El acceso conserva el progreso y usa una dirección `adelia.example` propia de esa sesión. Los endpoints de autenticación convencional siguen disponibles si se cambian los valores del formulario.
+
+El centro de notificaciones vive dentro de la app, con estado leído persistente y aislado por usuario. Incluye ruta preparada, retos correctos, cuenta y grupo; repetir un intento con el mismo identificador no duplica su aviso. No solicita permisos del sistema ni envía notificaciones push.
+
+El menú docente incluye resumen, alumnos, lecciones y proyección. El reporte de cada alumno muestra días con intentos, actividad de los últimos siete días, aciertos por habilidad, pistas y pasos recientes, además de vistas y aperturas desde Descubre. Los días se agrupan en la zona `America/Mexico_City`. No se calcula tiempo de uso ni dominio a partir de vistas.
+
+## Comparación de latencia de IA
+
+En una comparación local con las mismas entradas, `gpt-4.1-mini` tardó 3.34 s en diagnóstico y 1.42 s en revisión; `gpt-6-luna` tardó 2.56 s y 1.34 s. Se validaron después cuatro combinaciones de aciertos en diagnóstico (2.40–3.40 s) y tres explicaciones de tutor, incluidas una no relacionada y dos coherentes (0.89–1.82 s). Todas cumplieron el resultado esperado y el contrato. Es una muestra de comprobación, no una garantía de latencia o calidad general. El acierto continúa calculándose de forma determinista; el modelo redacta la orientación y revisa la explicación.

@@ -37,7 +37,7 @@ test('las rutas con apoyo visual o no visual crecen en complejidad y mantienen t
 
 test('los apoyos se guardan antes del análisis, guían la ruta y se pueden actualizar sin perder progreso',async()=>{
  const f=await fixture();try{
-  const supports={vision:'nonvisual',dictation:true};
+  const supports={vision:'nonvisual',dictation:true,readAloud:true};
   assert.equal((await f.request('/profile',{accessibility:supports},'PATCH')).status,200);
   assert.deepEqual((await f.request('/bootstrap')).data.profile.accessibility,supports);
   const analysis=await f.request('/onboarding',input);assert.equal(analysis.status,200);

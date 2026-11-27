@@ -85,7 +85,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 - [x] Tomar los apoyos funcionales y los aciertos observados en cuenta en OpenAI y en una secuencia de aprendizaje progresiva. Los apoyos no cambian el acierto ni excluyen temas.
 - [x] Mostrar la secuencia y recomendar el siguiente descubrimiento pendiente conforme se completan actividades.
 - [x] Hacer obligatoria «¿Cómo llegaste a esa idea?» en interfaz y servidor, también en el reto de transferencia. Un texto breve o impreciso no elimina un acierto lógico.
-- [x] Lectura en voz alta para todos en «Probemos otra manera de verlo», «Tu idea está tomando forma» y descubrimiento completado, con control para detenerla.
+- [x] Lectura en «Probemos otra manera de verlo», «Tu idea está tomando forma» y descubrimiento completado. Por la solicitud más reciente, se activa con «Quiero escuchar el contenido» y se controla solo desde el encabezado.
 - [ ] Validar con VoiceOver y NVDA y con estudiantes que utilicen estos apoyos; no se afirma una auditoría completa de accesibilidad.
 - [ ] Probar dictado con voz y micrófono reales en los navegadores de la presentación. La integración y el tratamiento de transcripciones se han comprobado sin capturar audio del usuario.
 
@@ -151,7 +151,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 40 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
+- 45 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
 - Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. La explicación vacía se comprobó bajo la regla anterior; la nueva validación la rechaza. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
 - Accesibilidad e interacción revisadas en navegador a 390 px y 1440 px: guardado de apoyos, texto ampliado sin desbordamiento, ruta con IA real, explicación obligatoria, lectura de retroalimentación, foco por teclado, prisma textual, CTA fijos, filtros y ruleta táctil. Preparación del aula y controlador mantienen sus acciones visibles.
@@ -170,3 +170,23 @@ Los detalles para ejecutar y desplegar están en [README.md](README.md).
 - Corrección: nuevas rutas de archivos compilados para evitar las entradas de caché afectadas; archivos estáticos sin ETag ni Last-Modified y HTML con `Cache-Control: no-store`.
 - Prueba de regresión: peticiones a archivos de producción con validadores antiguos devuelven `200` con contenido; el HTML no se almacena.
 - La comprobación de despliegue debe incluir los cuerpos del JavaScript y CSS y la carga en navegador, además del endpoint de salud.
+
+## Flujos de presentación, Aula y voz opcional
+
+- [x] Centro de notificaciones dentro de Adelia, con contador, lectura persistente y enlaces a la actividad.
+- [x] Quitar «Volver a elegir perfil» e «Ir a Inicio» del cuestionario y sus resultados.
+- [x] Revisar el punto de partida desde la primera tarjeta de bienvenida, conservando el avance.
+- [x] Menú docente de resumen, alumnos, lecciones y proyección, con navegación hasta el contenido elegido.
+- [x] Acceso llamativo a ADELia Aula al principio de Mi perfil y regreso destacado a la vista alumno desde el Aula.
+- [x] Formularios de cuenta, unión y creación de grupo con valores precargados. Operaciones de presentación aisladas por sesión y propietario.
+- [x] Eliminar de la interfaz los avisos de que el grupo es una demostración; conservar su clasificación interna.
+- [x] Reporte visual del alumno: aciertos, completadas, días activos, pistas, semana, habilidades, exploración y últimos intentos. Agrupación por día de México.
+- [x] Descubre con 16 datos curiosos, separados de los títulos del catálogo, y etiquetas que abren ejercicios relacionados.
+- [x] Voz como opción explícita del formulario inicial; altavoz fijo en el encabezado, sin botones entre el contenido. Voz y dictado independientes.
+- [x] Preparación asíncrona de audios de secciones y próximas preguntas, caché en navegador y caché persistente del servidor. Prueba de reutilización después de reiniciar sin una nueva llamada a OpenAI.
+- [x] Diagnóstico y tutor con GPT-6 Luna sin razonamiento adicional, salidas estructuradas y modelos configurables por separado.
+- [x] Comparación real con el modelo anterior y siete casos reales adicionales de validación; el acierto no depende del modelo.
+- [x] Revisión móvil y escritorio de perfil, notificaciones, cuenta, unión, bienvenida, voz, feed, aula, reporte de alumno, creación de grupo y preparación de proyección.
+- [ ] Validar voz precargada y almacenamiento en iPhone/Safari y Android físicos. Un texto nuevo aún puede requerir preparación; no se promete retardo cero.
+
+Las notificaciones implementadas son internas de la app. Los datos precargados del Aula son ficticios y las métricas de la presentación no acreditan impacto educativo.
