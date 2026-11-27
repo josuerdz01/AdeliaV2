@@ -224,7 +224,7 @@ Las notificaciones implementadas son internas de la app. Los datos precargados d
 - [x] Actividad por ítem sin contar la precarga como vista ni convertirla en intentos o aciertos.
 - [x] 53 pruebas automatizadas aprobadas.
 - [x] Revisión en navegador a 390 y 1440 px: carga de varios lotes hasta la tarjeta 78, continuidad de una vuelta a otra, máximo de 72 nodos, ancla conservada y reapertura de un guardado. Sin errores de consola.
-- [ ] Sustituir las imágenes provisionales de los 48 ítems nuevos cuando el usuario entregue las fotos oficiales.
+- [x] Sustituir las imágenes provisionales de los 48 ítems nuevos por las ilustraciones adjuntas del usuario.
 
 ## Catálogo por categorías y ajustes de experiencia
 
@@ -248,3 +248,12 @@ La ampliación conserva la ruta inicial curada de ocho pasos. No se atribuye una
 - [x] Reducir espacios y retirar la descripción repetida del resultado. La ficha completa sigue disponible al abrir el ejercicio.
 - [x] Reutilizar una variante de LessonCard y conservar las CTA sobre la navegación.
 - [x] Compilación aprobada y revisión renderizada a 390, 486 y 1440 px, sin desbordamiento horizontal.
+
+## Ilustraciones definitivas de Descubre y categorías
+
+- [x] Asignar las 48 imágenes numeradas a sus tarjetas por ID estable, sin cambiar textos, fuentes, guardados ni actividad.
+- [x] Actualizar las cuatro ilustraciones de categorías en Inicio, catálogo y ejercicios que las reutilizan.
+- [x] Optimizar los 52 originales de 70.4 MB a 3.6 MB en WebP, conservando la resolución y composición. Usar nombres con hash para evitar versiones antiguas en caché.
+- [x] Mostrar las ilustraciones completas, con fondo tomado de sus bordes para acompañar los cambios de proporción.
+- [x] Registrar procedencia, correspondencia, dimensiones y hashes en public/assets/discovery-images.json.
+- [x] Verificar 48 imágenes únicas, cero provisionales y cero archivos ausentes. Compilación y 59 pruebas aprobadas. Revisión renderizada a 390 y 1440 px, sin imágenes rotas ni errores de consola.

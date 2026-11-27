@@ -524,8 +524,19 @@
   "discoveryPlaceholder": {
     "name": "discovery-placeholder.jpeg",
     "source": "temporary copy of user-provided subject_explore_3d.jpeg",
-    "usage": "shared placeholder for the 48 new daily-life discoveries; official photos pending",
+    "usage": "Fallback only for future items without assigned artwork; none of the current 48 daily discoveries uses it.",
     "bytes": 251490,
     "sha256": "c6f06ac50c32e08b7a5c49f3914b8635e60bacf38a82f527815e2c93f0ad8b6f"
+  },
+  "dailyDiscoveryArtwork": {
+    "source": "user-provided attachments",
+    "count": 48,
+    "manifest": "discovery-images.json",
+    "processing": "WebP encoding at original resolution; no crop or content changes"
+  },
+  "subjectArtworkUpdate": {
+    "source": "user-provided attachments",
+    "count": 4,
+    "manifest": "discovery-images.json"
   }
 }

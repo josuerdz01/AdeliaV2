@@ -4,13 +4,15 @@ Actualizado: 26 de noviembre de 2026.
 
 El banco contiene 65 ítems: 17 curiosidades anteriores y 48 de vida cotidiana. Cada ítem tiene ID estable, título, explicación, categoría, ejercicio de referencia e imagen. Los nuevos conservan también nombre y enlace de su fuente primaria y fecha de consulta. Su contenido está en `shared/daily-facts.ts`; el catálogo completo y la búsqueda por ID, en `shared/facts.ts`.
 
-## Fotos oficiales
+## Imágenes de las tarjetas
 
-Los 48 ítems nuevos usan `public/assets/discovery-placeholder.jpeg`, una copia provisional de la ilustración de exploración adjunta por el usuario. Para asignar una foto oficial:
+Los 48 ítems de vida cotidiana tienen una ilustración propia, recibida del usuario y vinculada a su ID estable en `DISCOVERY_IMAGES`. Las versiones WebP conservan la resolución y composición de los originales. `public/assets/discovery-images.json` registra el número de la lista, tarjeta, archivo de origen, dimensiones y hashes. Las cuatro imágenes adjuntas de categorías también sustituyen sus referencias en Inicio y el catálogo.
+
+Las ilustraciones se muestran completas dentro del espacio de imagen para conservar comparaciones y diagramas. El fondo se aproxima al color de sus bordes para acompañar los márgenes cuando cambia la proporción del contenedor. La imagen provisional queda como alternativa para futuras tarjetas sin imagen asignada. Para sustituir una ilustración:
 
 1. Añadir el archivo optimizado a `public/assets`.
-2. Añadir una entrada en `DISCOVERY_IMAGES` de `shared/daily-facts.ts`, usando el ID existente y el nombre del archivo. Por ejemplo: `'daily-vaso-frio': 'discovery-vaso-frio.jpeg'`.
-3. Mantener el ID para conservar guardados y actividad. Los ítems sin entrada siguen usando la imagen provisional.
+2. Añadir una entrada en `DISCOVERY_IMAGES` de `shared/daily-facts.ts`, usando el ID existente y el nombre del archivo. Por ejemplo: `'daily-vaso-frio': 'discovery-vaso-frio-nueva.webp'`.
+3. Mantener el ID para conservar guardados y actividad. Solo los ítems futuros que no tengan entrada usarán la imagen provisional.
 
 ## Continuidad y selección
 

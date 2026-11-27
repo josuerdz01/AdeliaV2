@@ -1,6 +1,6 @@
 import {lessonById} from './content';
 import {DAILY_FACTS} from './daily-facts';
-export type DiscoveryFact={id:string;lessonId:string;category:string;title:string;body:string;related:string[];image:string;source?:{name:string;url:string;checkedAt:string}};
+export type DiscoveryFact={id:string;lessonId:string;category:string;title:string;body:string;related:string[];image:string;imageBackground?:string;source?:{name:string;url:string;checkedAt:string}};
 export const FACTS:Record<string,{title:string;body:string;related:string[];image?:string}[]>={
  fracciones:[{image:'discovery_football_stadium.jpeg',title:'El tiempo también se puede repartir en la cancha.',body:'Si divides una actividad de 60 minutos en cuatro partes iguales, cada parte dura 15 minutos. Las fracciones también ayudan a planear entrenamientos y descansos.',related:['fracciones','patrones']},{title:'La pizza puede cambiar de cortes sin cambiar de tamaño.',body:'Tres de cuatro porciones ocupan lo mismo que nueve de doce, si todas las porciones de cada pizza son iguales. Cambia la partición, la cantidad permanece.',related:['fracciones']}],
  rios:[{title:'Un río puede dibujar curvas mientras avanza.',body:'En una curva, el agua erosiona la orilla exterior y deposita materiales en la interior. Con el tiempo, el cauce va cambiando de forma.',related:['rios']},{title:'El paisaje guarda pistas del movimiento del agua.',body:'Los sedimentos que transporta un río pueden quedarse en otro lugar. Erosionar, transportar y depositar forman parte de la misma historia.',related:['rios','optica']}],

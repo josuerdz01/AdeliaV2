@@ -21,3 +21,7 @@ html[data-vision=nonvisual] .ai-orbit-dot.dot-c{transform:translate(-70px,40px)}
 .discovery-load-more{min-height:160px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--lavender);font-size:.75rem;line-height:1.7}.discovery-load-more p{color:inherit}.discovery-load-more .button{font-size:.8rem}
 .feed-position{color:var(--mint);font-size:.75rem;font-variant-numeric:tabular-nums;min-width:24px;text-align:center}.discover-refresh{width:40px;height:40px;background:transparent;color:white;box-shadow:none}.discover-refresh:hover{background:#343048}.discover-header .header-actions{gap:8px}
 @media(max-width:760px){.feed-position{display:none}.discovery-source{font-size:.56rem;margin-top:5px}.discover-header .header-actions{gap:4px}}
+
+/* Las ilustraciones incluyen comparaciones: conservar la composición completa. */
+.discovery-image.is-illustration>img{object-fit:contain}
+.is-active .discovery-image.is-illustration>img{transform:none}

@@ -10,8 +10,8 @@ import {appendDiscoveries} from '../src/lib/discovery-stream';
 import type {DiscoveryStream} from '../src/lib/discovery-stream';
 import type {DiscoveryPage} from '../shared/discovery';
 async function fixture(){const f=createApplication({dbPath:':memory:'});await new Promise<void>(r=>f.server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${(f.server.address() as AddressInfo).port}/api`;async function client(){const initial=await fetch(base+'/bootstrap'),cookie=initial.headers.get('set-cookie')!.split(';')[0],data=await initial.json();return {id:data.profile.id,async call(path:string,body?:unknown,method=body?'POST':'GET'){const r=await fetch(base+path,{method,headers:{cookie,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return {status:r.status,data:r.status===204?null:await r.json()};}};}return {...f,client};}
-test('el banco tiene 65 curiosidades independientes, 48 nuevas con una sola imagen y fuentes consultables',()=>{
- assert.equal(DISCOVERY_FACTS.length,65);assert.equal(DAILY_FACTS.length,48);assert.equal(new Set(DISCOVERY_FACTS.map(f=>f.id)).size,65);assert.equal(new Set(DISCOVERY_FACTS.map(f=>f.title)).size,65);assert.deepEqual([...new Set(DAILY_FACTS.map(f=>f.image))],[DISCOVERY_PLACEHOLDER]);
+test('el banco tiene 65 curiosidades independientes, 48 nuevas con imágenes propias y fuentes consultables',()=>{
+ assert.equal(DISCOVERY_FACTS.length,65);assert.equal(DAILY_FACTS.length,48);assert.equal(new Set(DISCOVERY_FACTS.map(f=>f.id)).size,65);assert.equal(new Set(DISCOVERY_FACTS.map(f=>f.title)).size,65);assert.equal(new Set(DAILY_FACTS.map(f=>f.image)).size,48);assert.ok(DAILY_FACTS.every(f=>f.image!==DISCOVERY_PLACEHOLDER));
  for(const fact of DISCOVERY_FACTS){assert.ok(existsSync(resolve('public/assets',fact.image)));assert.ok(fact.related.every(id=>!!DISCOVERY_FACTS.find(f=>f.lessonId===id)));if(fact.id.startsWith('daily-'))assert.ok(fact.source?.url.startsWith('https://'));}
 });
 test('los cursores son privados e idempotentes, recorren el banco sin duplicados y continúan en una nueva vuelta',async()=>{
