@@ -513,5 +513,12 @@
       "bytes": 447564,
       "sha256": "296e0088cba4b1b0563fa78415a8795a3ac5cbc98ee2f31a3cd4c2b74c5a634c"
     }
-  ]
+  ],
+  "appIcon": {
+    "source": "user-provided attachment",
+    "originalFile": "codex-clipboard-0c95a3cc-9a31-4a54-9b87-3783ef93563d.png",
+    "originalSha256": "590f20b214f3143a8ef87c77ed9a5490e738bbcded0feb2063c7664958ef8a2b",
+    "master": "/icons/adelia-app-icon.png",
+    "processing": "White padding to a square; resized PNG derivatives and multi-size ICO. Original artwork preserved."
+  }
 }

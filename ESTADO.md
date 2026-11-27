@@ -202,3 +202,12 @@ Las notificaciones implementadas son internas de la app. Los datos precargados d
 - [x] Transcripción real de audio sintético: frase en español recuperada completa con HTTP 200 en 0.58 segundos. No se capturó el micrófono del usuario.
 - [x] Revisión renderizada a 390 y 1440 px: una marca en el header, imágenes cargadas, modal habitual, feed y actualización sin desbordamiento horizontal.
 - [ ] Mantener la prueba pendiente con micrófonos físicos de Safari/iPhone y Chrome/Android; los formatos y el ciclo de grabación se probaron con dobles, la API con audio sintético.
+
+## Icono de app y accesibilidad
+
+- [x] Usar PersonStanding de Lucide junto al encabezado de accesibilidad y en las opciones de apoyo.
+- [x] Usar el icono adjunto en la marca de la app; conservar el avatar con lentes para el tutor.
+- [x] Favicon ICO con 16/32/48 px y alternativas PNG; iconos Apple Touch 120/152/167/180 px; iconos de manifest 192/512 px y variante maskable con margen seguro.
+- [x] Conservar una sola fila de controles en los encabezados; retirar los controles que habían quedado dentro de MascotNote.
+- [x] Compilación y revisión visual a 390 y 1440 px. Dimensiones PNG, entradas ICO y referencias de HTML/manifest válidas.
+- [ ] Comprobar el icono al añadir a pantalla de inicio en un iPhone y Android físicos; recursos y referencias se verifican en web.
