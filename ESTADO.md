@@ -267,3 +267,11 @@ La ampliación conserva la ruta inicial curada de ocho pasos. No se atribuye una
 - [x] Restituir el foco al control que abrió un modal, también al cerrarlo con Escape.
 - [x] Identificar ocho portadas de Labs que aún usan SVG: foco, balanza, sombras, brújula, tiros, ritmo, robot y puentes.
 - [x] Revisión renderizada a 390 y 1440 px, apertura y cierre, pestañas de biblioteca y cancelación/guardado de apoyos en base local de prueba. Compilación, TypeScript y 59 pruebas aprobadas.
+
+## Ocho portadas definitivas de Labs
+
+- [x] Asignar los ocho adjuntos a foco, balanza, sombras, brújula, tiros, ritmo, robot y puentes desde el catálogo compartido.
+- [x] Convertir a WebP a resolución original, con nombres con hash. Reducción de 11.4 MB a 647 KB (94.3%).
+- [x] Registrar procedencia y correspondencia en public/assets/lab-images.json y provenance.json.
+- [x] Verificar las ocho imágenes cargadas y cero portadas SVG en Labs; comprobar que el resto del contenido del catálogo se conserva exactamente.
+- [x] Compilación y TypeScript aprobados. Revisión renderizada a 390 y 1440 px y resultado horizontal de ruleta con la nueva portada del puente, sin errores de consola.

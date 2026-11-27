@@ -159,3 +159,7 @@ Verificación de esta ampliación: 59 pruebas automatizadas, compilación de cli
 Usar siempre el pingüino aprobado con birrete y moño, sin cabello. La referencia compartida está en `src/lib/brand.ts`; no reutilizar `penguin_tutor_avatar.png`, la variante anterior con cabello. La marca y los iconos de instalación ya usan la identidad aprobada.
 
 Biblioteca y Accesibilidad y voz se abren desde Mi perfil en las hojas modales de la app. La biblioteca conserva pestañas para completadas y guardados, incluidas las curiosidades. Los cambios de accesibilidad se guardan explícitamente; cancelar o cerrar descarta el borrador local. El buscador de Labs muestra el foco en el contenedor completo.
+
+## Portadas definitivas de Labs
+
+Las ocho portadas que usaban SVG (foco, balanza, sombras, brújula, tiros, ritmo, robot y puentes) usan ahora los adjuntos del usuario en WebP. Las referencias viven en el catálogo compartido y se reutilizan en Labs, ruleta y biblioteca. `public/assets/lab-images.json` registra la correspondencia por ID, archivos originales, dimensiones y hashes. Las imágenes conservan su resolución y composición; el conjunto pasa de 11.4 MB a 647 KB.

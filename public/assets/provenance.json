@@ -538,5 +538,11 @@
     "source": "user-provided attachments",
     "count": 4,
     "manifest": "discovery-images.json"
+  },
+  "labArtworkUpdate": {
+    "source": "user-provided attachments",
+    "count": 8,
+    "manifest": "lab-images.json",
+    "processing": "WebP encoding at original resolution; no crop or content changes"
   }
 }
