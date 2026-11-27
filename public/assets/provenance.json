@@ -520,5 +520,12 @@
     "originalSha256": "590f20b214f3143a8ef87c77ed9a5490e738bbcded0feb2063c7664958ef8a2b",
     "master": "/icons/adelia-app-icon.png",
     "processing": "White padding to a square; resized PNG derivatives and multi-size ICO. Original artwork preserved."
+  },
+  "discoveryPlaceholder": {
+    "name": "discovery-placeholder.jpeg",
+    "source": "temporary copy of user-provided subject_explore_3d.jpeg",
+    "usage": "shared placeholder for the 48 new daily-life discoveries; official photos pending",
+    "bytes": 251490,
+    "sha256": "c6f06ac50c32e08b7a5c49f3914b8635e60bacf38a82f527815e2c93f0ad8b6f"
   }
 }

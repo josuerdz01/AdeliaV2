@@ -151,7 +151,7 @@ Esta lista reúne las solicitudes de la conversación. Una casilla marcada signi
 ## Verificación realizada y límites
 
 - Compilación de frontend y backend y comprobación de TypeScript aprobadas.
-- 49 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
+- 53 pruebas automatizadas aprobadas: sesiones, progreso, transferencia, aislamiento docente, cuentas, proyección, OpenAI y cálculos de los laboratorios. Incluyen explicación obligatoria, conservación del acierto con texto breve, preferencias de accesibilidad, perfiles anteriores, progresión de rutas, dictado sin duplicados, límites de salida de IA y recuperación tras fallos.
 - Revisión en navegador de onboarding, análisis real con OpenAI, feed, fracciones, foco 3D, óptica, perfil, modal inferior, aula y proyección.
 - Última retroalimentación revisada en móvil y escritorio: pista nueva enfocada y visible, reintento en hoja flotante, celebración con confeti, transferencia y avance en Mi perfil. La explicación vacía se comprobó bajo la regla anterior; la nueva validación la rechaza. OpenAI distinguió una explicación imprecisa de fracciones y una secuencia breve correcta del foco (`0,1,0,1`) sin alterar los aciertos.
 - Accesibilidad e interacción revisadas en navegador a 390 px y 1440 px: guardado de apoyos, texto ampliado sin desbordamiento, ruta con IA real, explicación obligatoria, lectura de retroalimentación, foco por teclado, prisma textual, CTA fijos, filtros y ruleta táctil. Preparación del aula y controlador mantienen sus acciones visibles.
@@ -211,3 +211,17 @@ Las notificaciones implementadas son internas de la app. Los datos precargados d
 - [x] Conservar una sola fila de controles en los encabezados; retirar los controles que habían quedado dentro de MascotNote.
 - [x] Compilación y revisión visual a 390 y 1440 px. Dimensiones PNG, entradas ICO y referencias de HTML/manifest válidas.
 - [ ] Comprobar el icono al añadir a pantalla de inicio en un iPhone y Android físicos; recursos y referencias se verifican en web.
+
+## Descubre continuo y banco ampliado
+
+- [x] Pasar de una selección con final/actualización a scroll infinito asíncrono, con precarga de lotes de seis cuando quedan tres tarjetas.
+- [x] Identidad por curiosidad: 65 ítems independientes, 48 nuevos, con categorías cotidianas y fuentes primarias visibles.
+- [x] Una sola imagen provisional para los 48 nuevos; mapa por ID para sustituir cada foto oficial después.
+- [x] Mantener personalización, variedad y refuerzo; recorrer el banco completo antes de iniciar otra vuelta.
+- [x] Cursores estables, privados y con caducidad; reintentos sin duplicar resultados y recuperación de una selección caducada.
+- [x] Ventana acotada a 72 tarjetas, conservando ancla y numeración al retirar las antiguas. Preparación de voz limitada a la tarjeta activa y sus vecinas.
+- [x] Guardar cada curiosidad por separado y volver a ella desde Mi perfil; conservar ejercicios guardados y progreso anterior.
+- [x] Actividad por ítem sin contar la precarga como vista ni convertirla en intentos o aciertos.
+- [x] 53 pruebas automatizadas aprobadas.
+- [x] Revisión en navegador a 390 y 1440 px: carga de varios lotes hasta la tarjeta 78, continuidad de una vuelta a otra, máximo de 72 nodos, ancla conservada y reapertura de un guardado. Sin errores de consola.
+- [ ] Sustituir las imágenes provisionales de los 48 ítems nuevos cuando el usuario entregue las fotos oficiales.

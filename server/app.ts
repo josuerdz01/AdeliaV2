@@ -14,8 +14,8 @@ import {analyzeOnboarding,onboardingSchema,AiAnalysisError} from './ai';
 import {reviewReasoning} from './reasoning';
 import {accessibilitySchema} from './accessibility';
 import {buildLearningPath} from '../shared/accessibility';
-import {discoveryPage} from '../shared/discovery';
-import type {DiscoveryActivity} from '../shared/discovery';
+import {nextDiscoveries,FeedExpired} from './discovery-feed';
+import {factById} from '../shared/facts';
 import {naturalSpeech,SpeechError} from './speech';
 import type {SpeechConnector} from './speech';
 import {createClassroom,demoClassroom,getClassroom,code} from './classrooms';
@@ -84,14 +84,21 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
   finally{res.off('close',cancel);speaking.delete(req.userId);}
  }));
  app.get('/api/discover',route((req,res)=>{
-  const query=z.object({topic:z.string().max(60).default(''),previous:z.string().max(300).default('')}).parse(req.query);
-  const activity=db.prepare('SELECT lesson_id AS lessonId,views,opens,last_seen AS lastSeen FROM discovery_activity WHERE user_id=?').all(req.userId) as DiscoveryActivity[];
-  res.json(discoveryPage(getProfile(db,req.userId),getProgress(db,req.userId),activity,randomUUID(),query.topic,query.previous.split(',').filter(Boolean)));
+  const query=z.object({topic:z.string().max(60).default(''),item:z.string().max(80).default(''),cursor:z.string().regex(/^[a-f0-9-]{36}\.\d{1,5}$/i).or(z.literal('')).default('')}).parse(req.query);
+  res.json(nextDiscoveries(db,req.userId,query));
  }));
  app.post('/api/discover/events',route((req,res)=>{
-  const data=z.object({batchId:z.uuid(),lessonId:z.string().refine(id=>!!lessonById(id)),kind:z.enum(['view','open'])}).parse(req.body);const time=new Date().toISOString();
-  const inserted=db.prepare('INSERT OR IGNORE INTO discovery_events VALUES (?,?,?,?,?)').run(req.userId,data.batchId,data.lessonId,data.kind,time);
-  if(inserted.changes){db.prepare('INSERT INTO discovery_activity VALUES (?,?,?,?,?) ON CONFLICT(user_id,lesson_id) DO UPDATE SET views=views+excluded.views,opens=opens+excluded.opens,last_seen=excluded.last_seen').run(req.userId,data.lessonId,data.kind==='view'?1:0,data.kind==='open'?1:0,time);db.prepare('DELETE FROM discovery_events WHERE user_id=? AND rowid NOT IN (SELECT rowid FROM discovery_events WHERE user_id=? ORDER BY rowid DESC LIMIT 200)').run(req.userId,req.userId);}
+  const data=z.object({batchId:z.uuid(),factId:z.string().refine(id=>!!factById(id)).optional(),lessonId:z.string().refine(id=>!!lessonById(id)),kind:z.enum(['view','open'])}).parse(req.body);const time=new Date().toISOString();let countLesson=false;
+  if(data.factId){
+   const fact=factById(data.factId)!;if(fact.lessonId!==data.lessonId){res.status(400).json({error:'Esta curiosidad pertenece a otro tema.'});return;}
+   const feed=db.prepare('SELECT cards FROM discovery_feeds WHERE id=? AND user_id=?').get(data.batchId,req.userId) as {cards:string}|undefined;
+   if(!feed||!(JSON.parse(feed.cards) as {factId:string}[]).some(c=>c.factId===data.factId)){res.status(400).json({error:'Esta curiosidad no pertenece a tu selección.'});return;}
+   const inserted=db.prepare('INSERT OR IGNORE INTO discovery_fact_events VALUES (?,?,?,?,?)').run(req.userId,data.batchId,data.factId,data.kind,time);
+   countLesson=!!inserted.changes;if(inserted.changes)db.prepare('INSERT INTO discovery_fact_activity VALUES (?,?,?,?,?,?) ON CONFLICT(user_id,fact_id) DO UPDATE SET views=views+excluded.views,opens=opens+excluded.opens,last_seen=excluded.last_seen').run(req.userId,data.factId,data.lessonId,data.kind==='view'?1:0,data.kind==='open'?1:0,time);
+   db.prepare('DELETE FROM discovery_fact_events WHERE user_id=? AND rowid NOT IN (SELECT rowid FROM discovery_fact_events WHERE user_id=? ORDER BY rowid DESC LIMIT 2000)').run(req.userId,req.userId);
+  }
+  else{const inserted=db.prepare('INSERT OR IGNORE INTO discovery_events VALUES (?,?,?,?,?)').run(req.userId,data.batchId,data.lessonId,data.kind,time);countLesson=!!inserted.changes;db.prepare('DELETE FROM discovery_events WHERE user_id=? AND rowid NOT IN (SELECT rowid FROM discovery_events WHERE user_id=? ORDER BY rowid DESC LIMIT 200)').run(req.userId,req.userId);}
+  if(countLesson)db.prepare('INSERT INTO discovery_activity VALUES (?,?,?,?,?) ON CONFLICT(user_id,lesson_id) DO UPDATE SET views=views+excluded.views,opens=opens+excluded.opens,last_seen=excluded.last_seen').run(req.userId,data.lessonId,data.kind==='view'?1:0,data.kind==='open'?1:0,time);
   res.status(204).end();
  }));
  app.get('/api/notifications',route((req,res)=>{
@@ -136,7 +143,7 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
   const reasoning=correct?await reviewReasoning(exercise,data.explanation,options.apiKey,options.tutorModel??options.model,options.fetcher):null;
   res.json({correct,completed,reasoning,feedback:correct?exercise.why:'Revisa qué representa cada opción. Puedes pedir una pista y volver a intentarlo.',progress:getProgress(db,req.userId)});
  }));
- app.put('/api/saved/:lessonId',route((req,res)=>{if(!lessonById(String(req.params.lessonId))){res.status(404).json({error:'No encontramos esa lección.'});return;}const saved=z.boolean().parse(req.body.saved);if(saved)db.prepare('INSERT OR IGNORE INTO saved VALUES (?,?)').run(req.userId,String(req.params.lessonId));else db.prepare('DELETE FROM saved WHERE user_id=? AND lesson_id=?').run(req.userId,String(req.params.lessonId));res.json({progress:getProgress(db,req.userId)});}));
+ app.put('/api/saved/:lessonId',route((req,res)=>{if(!lessonById(String(req.params.lessonId))&&!factById(String(req.params.lessonId))){res.status(404).json({error:'No encontramos esa lección.'});return;}const saved=z.boolean().parse(req.body.saved);if(saved)db.prepare('INSERT OR IGNORE INTO saved VALUES (?,?)').run(req.userId,String(req.params.lessonId));else db.prepare('DELETE FROM saved WHERE user_id=? AND lesson_id=?').run(req.userId,String(req.params.lessonId));res.json({progress:getProgress(db,req.userId)});}));
  app.post('/api/auth/register',route((req,res)=>{const data=z.object({email:z.email().max(200),password:z.string().min(10).max(200),alias:z.string().trim().min(1).max(35)}).parse(req.body);const email=data.email.toLowerCase();if(db.prepare('SELECT id FROM users WHERE email=?').get(email)){res.status(409).json({error:'Ya existe una cuenta con ese correo. Puedes iniciar sesión.'});return;}const salt=randomBytes(16).toString('hex');const password=`${salt}:${scryptSync(data.password,salt,64).toString('hex')}`;db.prepare('UPDATE users SET email=?,password_hash=?,alias=? WHERE id=?').run(email,password,data.alias,req.userId);res.json({profile:getProfile(db,req.userId)});}));
  app.post('/api/auth/login',route((req,res)=>{const data=z.object({email:z.email().max(200),password:z.string().min(1).max(200)}).parse(req.body);const row=db.prepare('SELECT id,password_hash FROM users WHERE email=?').get(data.email.toLowerCase()) as {id:string;password_hash:string}|undefined;const salt=row?.password_hash?.split(':')[0]??'invalid-account-salt';const computed=scryptSync(data.password,salt,64);const expected=Buffer.from(row?.password_hash?.split(':')[1]??'00'.repeat(64),'hex');if(!row||expected.length!==computed.length||!timingSafeEqual(expected,computed)){res.status(401).json({error:'Revisa el correo y la contraseña.'});return;}db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(parseCookie(req)));setCookie(res,newSession(db,row.id));res.json({profile:getProfile(db,row.id),progress:getProgress(db,row.id)});}));
  app.post('/api/auth/logout',route((req,res)=>{db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(parseCookie(req)));const profile=createUser(db);setCookie(res,newSession(db,profile.id));res.json({profile,progress:getProgress(db,profile.id)});}));
@@ -160,6 +167,6 @@ export function createApplication(options:{dbPath?:string;apiKey?:string;model?:
  }));
  server.on('upgrade',(request,socket,head)=>{const match=request.url?.match(/^\/ws\/projection\/([A-Z0-9]{6})$/i);if(!match){if(request.url?.startsWith('/ws/projection/'))socket.destroy();return;}const origin=request.headers.origin;if(origin&&new URL(origin).host!==request.headers.host){socket.destroy();return;}const row=projectionRow(match[1]);if(!row){socket.destroy();return;}wss.handleUpgrade(request,socket,head,ws=>{const set=rooms.get(row.code)??new Set<WebSocket>();set.add(ws);rooms.set(row.code,set);ws.send(JSON.stringify(publicProjection(row.code,JSON.parse(row.state))));ws.on('close',()=>{set.delete(ws);if(!set.size)rooms.delete(row.code);});ws.on('error',()=>ws.close());});});
  app.use('/api',(_req,res)=>res.status(404).json({error:'Esta operación no existe.'}));
- app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof SpeechError||error instanceof TranscriptionError){res.status(error.status).json({error:error.message});return;}if(error instanceof AiAnalysisError){console.warn('[adelia:ai]',{code:error.code,...error.diagnostics});res.status(error.status).json({error:error.message,code:error.code});return;}if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El contenido excede el tamaño permitido.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
+ app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(error instanceof FeedExpired){res.status(410).json({error:error.message,code:'FEED_EXPIRED'});return;}if(error instanceof SpeechError||error instanceof TranscriptionError){res.status(error.status).json({error:error.message});return;}if(error instanceof AiAnalysisError){console.warn('[adelia:ai]',{code:error.code,...error.diagnostics});res.status(error.status).json({error:error.message,code:error.code});return;}if(error instanceof z.ZodError){res.status(400).json({error:'Revisa los datos antes de continuar.',fields:error.issues.map(i=>i.path.join('.'))});return;}if((error as {type?:string}).type==='entity.too.large'){res.status(413).json({error:'El contenido excede el tamaño permitido.'});return;}const e=error as Error&{status?:number};res.status(e.status??500).json({error:e.status||e.message?.includes('OpenAI')?e.message:'No pudimos completar la operación. Intenta de nuevo.'});});
  return {app,server,db,wss,close:async()=>{for(const set of rooms.values())for(const ws of set)ws.terminate();await new Promise<void>(resolve=>wss.close(()=>resolve()));await new Promise<void>(resolve=>server.listening?server.close(()=>resolve()):resolve());db.close();}};
 }

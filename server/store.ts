@@ -18,6 +18,10 @@ export function openStore(path:string){
  CREATE TABLE IF NOT EXISTS notifications(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),title TEXT NOT NULL,body TEXT NOT NULL,href TEXT NOT NULL,is_read INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS discovery_activity(user_id TEXT NOT NULL REFERENCES users(id),lesson_id TEXT NOT NULL,views INTEGER NOT NULL DEFAULT 0,opens INTEGER NOT NULL DEFAULT 0,last_seen TEXT,PRIMARY KEY(user_id,lesson_id));
  CREATE TABLE IF NOT EXISTS discovery_events(user_id TEXT NOT NULL REFERENCES users(id),batch_id TEXT NOT NULL,lesson_id TEXT NOT NULL,kind TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(user_id,batch_id,lesson_id,kind));`);
+ db.exec(`CREATE TABLE IF NOT EXISTS discovery_feeds(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),topic TEXT NOT NULL,cycle INTEGER NOT NULL,cards TEXT NOT NULL,next_id TEXT,created_at TEXT NOT NULL);
+ CREATE INDEX IF NOT EXISTS discovery_feeds_user ON discovery_feeds(user_id,created_at);
+ CREATE TABLE IF NOT EXISTS discovery_fact_activity(user_id TEXT NOT NULL REFERENCES users(id),fact_id TEXT NOT NULL,lesson_id TEXT NOT NULL,views INTEGER NOT NULL DEFAULT 0,opens INTEGER NOT NULL DEFAULT 0,last_seen TEXT,PRIMARY KEY(user_id,fact_id));
+ CREATE TABLE IF NOT EXISTS discovery_fact_events(user_id TEXT NOT NULL REFERENCES users(id),batch_id TEXT NOT NULL,fact_id TEXT NOT NULL,kind TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(user_id,batch_id,fact_id,kind));`);
  return db;
 }
 export type Store=ReturnType<typeof openStore>;

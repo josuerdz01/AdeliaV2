@@ -1,3 +1,6 @@
+import {lessonById} from './content';
+import {DAILY_FACTS} from './daily-facts';
+export type DiscoveryFact={id:string;lessonId:string;category:string;title:string;body:string;related:string[];image:string;source?:{name:string;url:string;checkedAt:string}};
 export const FACTS:Record<string,{title:string;body:string;related:string[];image?:string}[]>={
  fracciones:[{image:'discovery_football_stadium.jpeg',title:'El tiempo también se puede repartir en la cancha.',body:'Si divides una actividad de 60 minutos en cuatro partes iguales, cada parte dura 15 minutos. Las fracciones también ayudan a planear entrenamientos y descansos.',related:['fracciones','patrones']},{title:'La pizza puede cambiar de cortes sin cambiar de tamaño.',body:'Tres de cuatro porciones ocupan lo mismo que nueve de doce, si todas las porciones de cada pizza son iguales. Cambia la partición, la cantidad permanece.',related:['fracciones']}],
  rios:[{title:'Un río puede dibujar curvas mientras avanza.',body:'En una curva, el agua erosiona la orilla exterior y deposita materiales en la interior. Con el tiempo, el cauce va cambiando de forma.',related:['rios']},{title:'El paisaje guarda pistas del movimiento del agua.',body:'Los sedimentos que transporta un río pueden quedarse en otro lugar. Erosionar, transportar y depositar forman parte de la misma historia.',related:['rios','optica']}],
@@ -9,3 +12,7 @@ export const FACTS:Record<string,{title:string;body:string;related:string[];imag
  foco:[{title:'Dos cambios pueden llevarte al mismo lugar.',body:'Si cada toque invierte un foco entre apagado y encendido, dos toques lo devuelven al estado inicial. La idea funciona aunque empieces con la luz encendida.',related:['foco','patrones']},{title:'El cero no siempre significa apagado.',body:'Podemos acordar que 0 represente encendido y 1 apagado. El foco sigue siendo el mismo: cambia la regla con la que interpretamos los símbolos.',related:['foco']}],
 };
 export function factFor(lessonId:string,batchId:string){const facts=FACTS[lessonId]??FACTS.patrones;let n=0;for(const c of batchId)n+=c.charCodeAt(0);return facts[n%facts.length];}
+
+export const DISCOVERY_FACTS:DiscoveryFact[]=[...Object.entries(FACTS).flatMap(([lessonId,facts])=>{const lesson=lessonById(lessonId)!;return facts.map((fact,index)=>({...fact,id:`curiosity-${lessonId}-${index+1}`,lessonId,category:lesson.category,image:fact.image??lesson.image}));}),...DAILY_FACTS];
+const FACT_INDEX=new Map(DISCOVERY_FACTS.map(fact=>[fact.id,fact]));
+export const factById=(id:string)=>FACT_INDEX.get(id);
