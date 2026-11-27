@@ -2,7 +2,7 @@ import {MASCOT_AVATAR} from '../lib/brand';
 import {UtilityHeader} from '../components/utility-header';
 import {useEffect,useRef,useState} from 'react';
 import {Link,useNavigate,useSearchParams} from 'react-router-dom';
-import {Check,ChevronRight,Clock,FlaskConical,GraduationCap,Lightbulb,Monitor,RotateCw,Search,Sparkles,X} from 'lucide-react';
+import {Check,ChevronRight,Clock,FlaskConical,Lightbulb,RotateCw,Search,Sparkles,X} from 'lucide-react';
 import {Brand,Button,MascotNote,SectionTitle,TextLink} from '../components/ui';
 import {useApp} from '../lib/app-context';
 import {LESSONS,lessonById} from '../../shared/content';

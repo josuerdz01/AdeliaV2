@@ -2,7 +2,7 @@ import {MASCOT_AVATAR} from '../lib/brand';
 import {UtilityHeader} from '../components/utility-header';
 import {useEffect,useId,useState} from 'react';
 import {Link,useNavigate,useParams,useSearchParams} from 'react-router-dom';
-import {ArrowLeft,ArrowUpRight,BookOpen,Check,CheckCheck,ChevronLeft,ChevronRight,Copy,Eye,EyeOff,GraduationCap,LayoutDashboard,Maximize2,MessageCircle,Monitor,Play,Plus,RefreshCw,Sparkles,Target,UsersRound,Wifi,WifiOff} from 'lucide-react';
+import {ArrowLeft,ArrowUpRight,Check,CheckCheck,ChevronLeft,ChevronRight,Copy,GraduationCap,Maximize2,MessageCircle,Monitor,Play,Plus,RefreshCw,Sparkles,Target,UsersRound} from 'lucide-react';
 import {api,post} from '../lib/api';
 import {useApp} from '../lib/app-context';
 import {useProjection} from '../lib/use-projection';
@@ -13,7 +13,7 @@ import {PRESENTATION} from '../../shared/presentation';
 import {Modal} from '../components/modal';
 import {AnimatedIcon} from '../components/animated-icon';
 import {ProjectionFractions} from '../components/fractions-lab';
-import {LESSONS,lessonById} from '../../shared/content';
+import {LESSONS} from '../../shared/content';
 import type {Classroom,ClassroomStudent,ProjectionState} from '../../shared/types';
 type GroupOption={id:string;name:string;is_demo:number;code:string};
 export function ClassroomPage(){

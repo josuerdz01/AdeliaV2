@@ -19,7 +19,7 @@ import {factById} from '../shared/facts';
 import {naturalSpeech,SpeechError} from './speech';
 import type {SpeechConnector} from './speech';
 import {createClassroom,demoClassroom,getClassroom,code} from './classrooms';
-import {LESSONS,lessonById,transferFor} from '../shared/content';
+import {lessonById,transferFor} from '../shared/content';
 import type {ProjectionState,Profile} from '../shared/types';
 type UserRequest=Request&{userId:string};
 type InternalProjection={lessonIds:string[];index:number;revealed:boolean;phase:ProjectionState['phase'];title:string;scores:{id:string;alias:string;points:number}[];actions:string[]};

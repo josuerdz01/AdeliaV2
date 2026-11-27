@@ -1,6 +1,6 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
-import {X} from 'lucide-react';
+
 import {useSpeech} from '../lib/speech-context';
 import {HeaderSpeaker} from './header-speaker';
 import {AnimatedIcon} from './animated-icon';

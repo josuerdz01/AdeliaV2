@@ -1,4 +1,4 @@
-import {createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
+import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {useLocation} from 'react-router-dom';
 import {spokenText} from './speech';
@@ -44,6 +44,7 @@ export function SpeechProvider({children}:{children:ReactNode}){
   if(!AudioEngine){deviceVoice();return;}try{if(!context.current||context.current.state==='closed')context.current=new AudioEngine();}catch{deviceVoice();return;}
   const engine=context.current,resumed=engine.resume();void(async()=>{try{await resumed;const bytes=await load(input,true);const buffer=await engine.decodeAudioData(bytes.slice(0));if(token!==generation.current)return;const node=engine.createBufferSource();node.buffer=buffer;node.connect(engine.destination);player.current=node;setLoading(false);node.onended=()=>{node.disconnect();if(token===generation.current){player.current=null;setActive(null);}};node.start();}catch{deviceVoice();}})();
  },[enabled,AudioEngine,native,stop,load]);
- return <Context value={{enabled,available,active,loading,source,error,say,stop,register,preload,current}}>{children}</Context>;
+ const value=useMemo(()=>({enabled,available,active,loading,source,error,say,stop,register,preload,current}),[enabled,available,active,loading,source,error,say,stop,register,preload,current]);
+ return <Context value={value}>{children}</Context>;
 }
 export function useSpeech(){const state=useContext(Context);if(!state)throw new Error('Falta SpeechProvider');return state;}

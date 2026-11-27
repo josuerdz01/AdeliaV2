@@ -6,14 +6,6 @@ main:focus{outline:none}
 h1[tabindex]:focus-visible,h2[tabindex]:focus-visible,[role=region][tabindex]:focus-visible{outline:3px solid var(--primary);outline-offset:6px;border-radius:8px}
 .speech-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 16px;border:1px solid var(--primary);border-radius:var(--radius-pill);background:var(--surface);color:var(--primary);font-size:.85rem;font-weight:700;line-height:1.5;text-align:left}
 .speech-button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
-.read-aloud-control{display:inline-grid;gap:6px;max-width:100%;margin:6px 0 12px}
-.read-aloud-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.speech-button.read-aloud-button{min-height:40px;padding:8px 6px;gap:7px;border-color:transparent;border-radius:12px;background:transparent;color:var(--muted);font-size:.78rem;font-weight:600}
-.read-aloud-button:hover,.speech-button.read-aloud-button[aria-pressed=true]{background:var(--lavender-soft);color:var(--primary)}
-.read-aloud-button svg{flex-shrink:0}
-.speech-disclosure{font-size:.62rem;font-weight:500;color:var(--muted)}
-.read-aloud-control small{color:var(--muted)}
-.reference-quiz-main>.read-aloud-control{margin:0 0 16px}
 .voice-field{display:grid;gap:9px;margin-top:20px}
 .voice-field .field-label{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0}
 .required-label{font-size:.72rem;color:var(--primary);font-weight:600}
@@ -40,11 +32,6 @@ h1[tabindex]:focus-visible,h2[tabindex]:focus-visible,[role=region][tabindex]:fo
 .dictation-preference>svg{width:20px;height:20px;flex-shrink:0}
 .dictation-preference .dictation-check{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1.5px solid currentColor;border-radius:6px}
 .accessibility-choice-note{font-size:.78rem;line-height:1.7}
-.accessibility-panel{margin-top:20px;padding:20px}
-.accessibility-panel>summary{font-size:1rem;font-weight:700;cursor:pointer;min-height:44px;align-content:center}
-.accessibility-panel[open]>summary{margin-bottom:16px}
-.accessibility-panel .accessibility-option{padding:12px;border-radius:18px}
-.accessibility-panel .button{width:100%;margin-top:18px;font-size:.85rem}
 .learning-path{margin:28px 0}
 .learning-path>h2{font-size:1.5rem}
 .learning-path>p{font-size:.85rem;margin-top:8px}
@@ -59,8 +46,6 @@ h1[tabindex]:focus-visible,h2[tabindex]:focus-visible,[role=region][tabindex]:fo
 .learning-path summary{min-height:44px;align-content:center;cursor:pointer;color:var(--primary);font-weight:700;font-size:.85rem}
 .nonvisual-experiment{padding:28px;display:grid;gap:14px;background:var(--blue-soft);border-radius:24px;color:var(--ink)}
 .nonvisual-experiment p{color:var(--ink);font-size:1rem;line-height:1.8}
-.bulb-lab>.read-aloud-control{margin:12px 16px}
-.fractions-lab>.read-aloud-control{margin-top:18px}
 .experiment-description{font-size:.85rem;line-height:1.7;margin-bottom:20px}
 html[data-vision=nonvisual] .bulb-scene-wrap{height:auto;min-height:0}
 html[data-vision=nonvisual] .bulb-readout{position:static;margin:16px;width:max-content}
@@ -95,8 +80,6 @@ html[data-vision=low-vision] .main-nav{border-radius:26px}
 html[data-vision=low-vision] .reference-quiz>footer{width:min(720px,100%)}
 .reference-result>.action-dock{flex-wrap:wrap;max-width:560px}
 .reference-result>.action-dock>.button{flex-basis:100%}
-.action-dock .reference-text-link{font-size:.8rem;margin:0;min-height:36px;align-content:center}
-.profile-page:has(.accessibility-panel[open] .action-dock){padding-bottom:290px}
 .controller-page{padding-bottom:180px}
 .controller-footer{position:fixed;z-index:40;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1100px,calc(100% - 32px));background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-float);padding:12px;gap:10px}
 .auth-tabs{position:relative;isolation:isolate;overflow:hidden}

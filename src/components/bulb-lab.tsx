@@ -1,5 +1,5 @@
 import {lazy,Suspense,useState} from 'react';
-import {ArrowRight,Lightbulb,RotateCcw,Volume2,VolumeX} from 'lucide-react';
+import {ArrowRight,Lightbulb,RotateCcw} from 'lucide-react';
 import {AnimatedIcon} from './animated-icon';
 import {Button,MascotNote} from './ui';
 import {playSound,unlockAudio} from '../lib/bulb-audio';

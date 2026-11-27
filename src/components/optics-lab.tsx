@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {Move,RotateCcw} from 'lucide-react';
 import {tracePrism} from '../../shared/optics';
-import {Button,MascotNote} from './ui';
+import {MascotNote} from './ui';
 import {ReadAloud} from './read-aloud';
 import {useApp} from '../lib/app-context';
 export function OpticsLab(){

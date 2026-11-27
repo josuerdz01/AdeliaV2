@@ -275,3 +275,14 @@ La ampliación conserva la ruta inicial curada de ocho pasos. No se atribuye una
 - [x] Registrar procedencia y correspondencia en public/assets/lab-images.json y provenance.json.
 - [x] Verificar las ocho imágenes cargadas y cero portadas SVG en Labs; comprobar que el resto del contenido del catálogo se conserva exactamente.
 - [x] Compilación y TypeScript aprobados. Revisión renderizada a 390 y 1440 px y resultado horizontal de ruleta con la nueva portada del puente, sin errores de consola.
+
+## Optimización y parpadeo entre pestañas
+
+- [x] Reproducir la entrada de toda la página desde opacidad cero; eliminar esa animación global y su transformación temporal, conservando las animaciones de controles.
+- [x] Unificar scroll y preparación de main-content en un solo efecto previo al pintado; retirar los controles de carga duplicados de la ruta raíz.
+- [x] Conservar las notificaciones entre pantallas y actualizar al abrir la campana o cambiar actividad/perfil. Cancelar consultas obsoletas y mantener aislamiento por usuario.
+- [x] Estabilizar valores y acciones de los contextos de aplicación y voz; liberar la promesa de bootstrap tras completarse.
+- [x] Retirar 19 importaciones sin uso y 130 selectores obsoletos, unos 8.5 KB de estilos. CSS compilado: 128.26 a 119.74 KB; gzip: 25.25 a 23.76 KB.
+- [x] Activar noUnusedLocals y noUnusedParameters como comprobaciones permanentes de TypeScript.
+- [x] Compilación y 59 pruebas aprobadas. Veinte cambios consecutivos entre las cinco pestañas, a 390 y 1440 px, con opacidad uno, sin animación global ni desbordamiento horizontal en móvil.
+- [x] Medir una consulta inicial de notificaciones durante esos veinte cambios y otra al abrir la campana. Verificar lectura persistente, biblioteca, accesibilidad, bienvenida, selección de perfil, cuestionario, Aula y detalle del alumno. Sin errores de consola.

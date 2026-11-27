@@ -4,7 +4,7 @@ import {createApplication} from '../server/app';
 import {createUser} from '../server/store';
 import {discoveryPage} from '../shared/discovery';
 import {lessonById} from '../shared/content';
-import {DISCOVERY_FACTS,factById} from '../shared/facts';
+import {factById} from '../shared/facts';
 import type {Attempt,Progress} from '../shared/types';
 import type {AddressInfo} from 'node:net';
 

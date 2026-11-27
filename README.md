@@ -163,3 +163,11 @@ Biblioteca y Accesibilidad y voz se abren desde Mi perfil en las hojas modales d
 ## Portadas definitivas de Labs
 
 Las ocho portadas que usaban SVG (foco, balanza, sombras, brújula, tiros, ritmo, robot y puentes) usan ahora los adjuntos del usuario en WebP. Las referencias viven en el catálogo compartido y se reutilizan en Labs, ruleta y biblioteca. `public/assets/lab-images.json` registra la correspondencia por ID, archivos originales, dimensiones y hashes. Las imágenes conservan su resolución y composición; el conjunto pasa de 11.4 MB a 647 KB.
+
+## Navegación estable y limpieza de código
+
+Las pantallas principales aparecen directamente al cambiar de pestaña. La transición del indicador de navegación y las animaciones de controles permanecen independientes del contenedor de la página, para no ocultar el contenido ni transformar el marco de las acciones fijas. El scroll y el destino del enlace para saltar al contenido se preparan juntos antes de pintar cada ruta.
+
+Las notificaciones pertenecen a la sesión mediante `NotificationsProvider`: se conservan al navegar y se actualizan con la actividad, al cambiar de perfil y al abrir la campana. Las peticiones anteriores se cancelan y el estado de otra cuenta no se muestra. Los contextos de aplicación y voz mantienen referencias estables para evitar renders provocados únicamente por una notificación temporal o un cambio de ruta.
+
+TypeScript comprueba `noUnusedLocals` y `noUnusedParameters` durante `pnpm check` y `pnpm build`. Se retiraron 19 importaciones sin uso, el manejo duplicado del scroll y 130 selectores obsoletos de versiones anteriores de onboarding, voz, perfil y Aula. Las clases construidas dinámicamente conservan sus reglas.

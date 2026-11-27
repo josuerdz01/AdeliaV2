@@ -1,7 +1,4 @@
 .discovery-reason{display:flex;align-items:center;gap:6px;color:var(--primary);font-size:.63rem;font-weight:700;margin-bottom:10px;line-height:1.5}
-.discovery-copy .read-aloud-control{margin:2px 0 8px}
-.discovery-copy .read-aloud-button{font-size:.72rem;min-height:36px}
-.discovery-copy .speech-disclosure{font-size:.58rem}
 .discovery-placeholder{flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:32px;color:var(--on-primary);text-align:center}
 .discovery-placeholder h2{font-size:1.7rem}
 .discovery-placeholder p{color:inherit}
