@@ -225,3 +225,19 @@ Las notificaciones implementadas son internas de la app. Los datos precargados d
 - [x] 53 pruebas automatizadas aprobadas.
 - [x] Revisión en navegador a 390 y 1440 px: carga de varios lotes hasta la tarjeta 78, continuidad de una vuelta a otra, máximo de 72 nodos, ancla conservada y reapertura de un guardado. Sin errores de consola.
 - [ ] Sustituir las imágenes provisionales de los 48 ítems nuevos cuando el usuario entregue las fotos oficiales.
+
+## Catálogo por categorías y ajustes de experiencia
+
+- [x] Diez ejercicios interactivos nuevos: balanza, sombras, línea del tiempo, colores, brújula, tiros, ritmo, robot, pistas de lectura y puente con dos llaves. Total: 18.
+- [x] Añadir Lógica a intereses y permitir guardar las diez categorías juntas.
+- [x] Reutilizar validación, explicación, pistas, guardados, retroalimentación y progreso en los ejercicios nuevos.
+- [x] Simplificar el lenguaje de los ejercicios existentes y definir los términos necesarios para aprender. Añadir la normal punteada al prisma.
+- [x] Controles junto a la representación en actividades nuevas, prisma, fracciones y foco; detalles después de los controles.
+- [x] Perfil de explorador con ruta SVG, guía, intereses y preferencias visuales.
+- [x] Ruleta de diez categorías con emojis y tarjeta del ejercicio elegido.
+- [x] CTA flotante solo con navegación visible; barra de borde inferior a todo lo ancho en los demás casos, incluido Comenzar mi aventura.
+- [x] Búsqueda local en Labs por nombre, texto, tema y categoría, con sinónimos, tolerancia a errores y sugerencias relacionadas. IA e inteligencia artificial recomiendan el robot; no se usa un proveedor remoto en el buscador.
+- [x] Tarjetas de Descubre más compactas, con más espacio para la imagen, texto completo y guardado sobre la foto.
+- [x] 59 pruebas aprobadas, compilación y revisión visual a 390 y 1440 px. Prueba funcional de las diez actividades nuevas y regresión de foco, prisma, fracciones, ruleta y onboarding.
+
+La ampliación conserva la ruta inicial curada de ocho pasos. No se atribuye una evaluación nueva de dominio a las actividades añadidas ni se afirma haber probado llamadas reales nuevas a OpenAI en esta revisión.

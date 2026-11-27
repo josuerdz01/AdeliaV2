@@ -1,6 +1,6 @@
 export type Skill = 'fractions' | 'reading' | 'science' | 'logic';
 export type AccessibilityPreferences={vision:'standard'|'low-vision'|'nonvisual';dictation:boolean;readAloud?:boolean};
-export type LessonId='fracciones'|'rios'|'venus'|'arte'|'optica'|'independencia'|'patrones'|'foco';
+export type LessonId='fracciones'|'rios'|'venus'|'arte'|'optica'|'independencia'|'patrones'|'foco'|'balanza'|'sombras'|'linea-tiempo'|'colores'|'brujula'|'tiros'|'ritmo'|'robot'|'pistas-lectura'|'puentes';
 export type LearningStep={lessonId:LessonId;level:1|2|3;support:string};
 export type RoutePlan = {welcome:string; strengths:string[]; focus:string[]; nextLesson:string; explanation:string; evidence:string; source:'openai'; model:string;learningPath?:LearningStep[];observed?:{mathCorrect:boolean;readingCorrect:boolean}};
 export type Profile = {id:string; alias:string; stage:string; interests:string[]; preference:string; readingEnjoyment?:string;readingConfidence?:string;onboarded:boolean; email:string|null; assessment:RoutePlan|null; textScale:number;accessibility:AccessibilityPreferences};
