@@ -54,3 +54,47 @@ html[data-vision=low-vision] .discover-page .discovery-image{min-height:0;height
 .profile-modal-actions{display:flex;gap:10px}
 .profile-modal-actions>.button{flex:1;min-width:0}
 @media(max-width:760px){.profile-dialog-link{padding:18px;gap:12px}.profile-library .library-item>img{width:64px;height:72px;flex-shrink:0}.profile-library .library-item{gap:10px}.profile-modal-actions>.button{font-size:.85rem;padding:12px}}
+
+/* Fracciones · barras de chocolate */
+.choco-lab{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--radius-card);background:var(--lavender-soft)}
+.choco-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.choco-predict{background:var(--surface);border-radius:20px;padding:12px}
+.choco-predict p{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--ink)}
+.choco-predict>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choco-predict button,.choco-cuts button,.choco-move{min-height:44px;border:2px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.choco-predict button[aria-pressed=true],.choco-cuts button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.choco-predict button:disabled{cursor:default}
+.choco-predict button:disabled:not([aria-pressed=true]){opacity:.45}
+.choco-stage{position:relative;border-radius:22px;overflow:hidden;background:#ECE6FD}
+.choco-scene,.choco-flat{height:300px;width:100%;display:block}
+.choco-chip{position:absolute;top:10px;right:10px;z-index:6;padding:6px 12px;border-radius:14px;background:var(--surface);font-family:var(--font-heading);font-weight:600;color:var(--ink);pointer-events:none}
+.choco-label{display:inline-block;white-space:nowrap;padding:3px 9px;border-radius:var(--radius-pill);background:#ffffffeb;color:var(--ink);font-size:.7rem;font-weight:700;box-shadow:var(--shadow-option)}
+.choco-controls{display:flex;flex-direction:column;gap:10px}
+.choco-row{background:var(--surface);border-radius:20px;padding:12px;border-left:0}
+.choco-row>strong{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.85rem;color:var(--ink)}
+.choco-row>strong::before{content:'';width:16px;height:16px;border-radius:5px;background:#7A4A2E}
+.choco-row-b>strong::before{background:#DB6F8C}
+.choco-cuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.choco-cuts button{padding:0;border-radius:14px}
+.choco-move{width:100%;border-color:var(--primary);color:var(--primary)}
+.choco-move:disabled{opacity:.4;cursor:default;border-color:var(--line);color:var(--muted)}
+.choco-message{margin:0;padding:12px 14px;border-radius:18px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem;min-height:3.2em}
+.choco-message.tone-retry{background:var(--honey-soft)}
+.choco-message.tone-good{background:var(--mint-soft);color:var(--success)}
+
+/* Sube y baja: misma familia visual que el foco */
+.seesaw-lab{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:30px;background:var(--blue-soft);overflow:hidden}
+.seesaw-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seesaw-stage{position:relative;border-radius:22px;overflow:hidden;background:#eff6f9}
+.seesaw-scene,.seesaw-flat{height:300px;width:100%;display:block}
+.seesaw-readout{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);pointer-events:none}
+.seesaw-readout strong{font-family:var(--font-heading);font-size:1.5rem;color:var(--primary);line-height:1}
+.seesaw-readout span{font-weight:700;font-size:.8rem;color:var(--ink)}
+.seesaw-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seesaw-side{background:var(--surface);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.seesaw-side>strong{font-size:.8rem;color:var(--ink)}
+.seesaw-side button{min-height:44px;border:2px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-weight:700;font-size:.8rem;cursor:pointer}
+.seesaw-side button:disabled{opacity:.4;cursor:default}
+.seesaw-message{margin:0;padding:12px 14px;border-radius:18px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem;min-height:3.2em}
+.seesaw-message.tone-retry{background:var(--honey-soft)}
+.seesaw-message.tone-good{background:var(--mint-soft);color:var(--success)}
