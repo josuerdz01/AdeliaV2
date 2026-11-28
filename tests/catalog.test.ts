@@ -22,7 +22,8 @@ test('la búsqueda encuentra títulos, categorías y temas sin depender de tilde
  assert.deepEqual(searchLabs('tecnologia').lessons.map(l=>l.id),['robot']);
  assert.ok(searchLabs('arcoiris').lessons.some(l=>l.id==='optica'));
  assert.deepEqual(searchLabs('','Lectura').lessons.map(l=>l.id),['pistas-lectura']);
- assert.equal(searchLabs('','Todos').lessons.length,18);
+ assert.equal(searchLabs('','Todos').lessons.length,13);
+ assert.ok(!searchLabs('','Todos').lessons.some(l=>['rios','venus','arte','independencia','patrones'].includes(l.id)));
 });
 test('las sugerencias conectan sinónimos, IA y errores de escritura sin inventar coincidencias',()=>{
  for(const q of ['ia','inteligencia artificial','programacion']){

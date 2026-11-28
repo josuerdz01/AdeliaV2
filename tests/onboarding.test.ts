@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import type {AddressInfo} from 'node:net';
 import {createApplication} from '../server/app';
 import {analyzeOnboarding,AiAnalysisError} from '../server/ai';
+import {CATEGORIES} from '../shared/activities';
+import {TOPIC_DIAGNOSTICS} from '../shared/diagnostics';
+import {lessonById} from '../shared/content';
 
 const answers={alias:'Prueba de análisis',stage:'Secundaria' as const,interests:['Ciencia','Matemáticas'],preference:'Con experimentos visuales',readingConfidence:'A veces necesito releer',mathAnswer:1,readingAnswer:1,reasoning:'Comparé las partes iguales y relacioné las ideas del texto.'};
 const plan={welcome:'Vamos a descubrir.',strengths:['Relacionaste las ideas de este texto.'],focus:['Comprueba tu procedimiento en un reto nuevo.'],nextLesson:'fracciones',explanation:'Explora las piezas de una misma unidad.',evidence:'Acertaste dos reactivos; falta comprobar estas ideas en otro contexto.'};
@@ -14,8 +17,8 @@ async function fixture(fetcher:typeof fetch){
  const base=`http://127.0.0.1:${(app.server.address() as AddressInfo).port}/api`;
  const bootstrap=await fetch(`${base}/bootstrap`);
  const cookie=bootstrap.headers.get('set-cookie')!.split(';')[0];
- async function request(path:string,body?:unknown){
-  const response=await fetch(`${base}${path}`,{method:body?'POST':'GET',headers:{Cookie:cookie,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+ async function request(path:string,body?:unknown,method=body?'POST':'GET'){
+  const response=await fetch(`${base}${path}`,{method,headers:{Cookie:cookie,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
   return {status:response.status,data:await response.json()};
  }
  return {...app,request};
@@ -109,4 +112,63 @@ test('una respuesta incompleta, rechazada o mal formada nunca se confunde con un
   {response:{status:'completed',output:[]},code:'AI_INCOMPLETE_RESPONSE'},
  ];
  for(const c of cases)await assert.rejects(()=>analyzeOnboarding(answers,'test-key',undefined,async()=>new Response(JSON.stringify(c.response))),error=>error instanceof AiAnalysisError&&error.status===502&&error.code===c.code);
+});
+
+test('cada materia evalúa sus propias preguntas y recomienda una actividad de ese tema',async()=>{
+ const {mathAnswer,readingAnswer,...preferences}=answers;
+ for(const topic of CATEGORIES){
+  const questions=TOPIC_DIAGNOSTICS[topic].questions;
+  const input={...preferences,interests:[topic],diagnostic:{topic,answers:questions.map(question=>question.correct) as [number,number]}};
+  const route=await analyzeOnboarding(input,'test-key',undefined,async(_url,request)=>{
+   const sent=JSON.parse(JSON.parse(String(request?.body)).input);
+   assert.equal(sent.evidence.topic,topic);
+   assert.equal(sent.evidence.mathQuestion,undefined);
+   assert.equal(sent.evidence.readingQuestion,undefined);
+   assert.deepEqual(sent.evidence.questions.map((question:{question:string})=>question.question),questions.map(question=>question.question));
+   assert.ok(sent.evidence.questions.every((question:{correct:boolean})=>question.correct));
+   return generated();
+  });
+  assert.deepEqual(route.observed,{diagnostic:{topic,correct:[true,true]}});
+  assert.deepEqual(route.strengths,questions.map(question=>question.strength));
+  assert.ok(TOPIC_DIAGNOSTICS[topic].lessons.some(id=>id===route.nextLesson));
+  assert.ok(lessonById(route.nextLesson));
+ }
+});
+
+test('los errores de una materia no se convierten en dificultades de otra',async()=>{
+ const {mathAnswer,readingAnswer,...preferences}=answers;
+ const topic='Ciencia' as const;
+ const route=await analyzeOnboarding({...preferences,interests:[topic],diagnostic:{topic,answers:[0,0]}},'test-key',undefined,async()=>generated());
+ assert.deepEqual(route.observed,{diagnostic:{topic,correct:[false,false]}});
+ assert.deepEqual(route.strengths,[]);
+ assert.equal(lessonById(route.nextLesson)?.category,topic);
+});
+
+test('la API rechaza evaluaciones ajenas a los intereses, incompletas o ambiguas antes de consultar IA',async()=>{
+ let calls=0;const f=await fixture(async()=>{calls++;return generated();});
+ const {mathAnswer,readingAnswer,...preferences}=answers;
+ try{
+  for(const diagnostic of [{topic:'Historia',answers:[0,1]},{topic:'Matemáticas',answers:[1]},{topic:'Desconocido',answers:[0,1]},{topic:'Matemáticas',answers:[1,4]}])assert.equal((await f.request('/onboarding',{...preferences,interests:['Matemáticas'],diagnostic})).status,400);
+  assert.equal((await f.request('/onboarding',{...answers,diagnostic:{topic:'Matemáticas',answers:[1,1]}})).status,400);
+  assert.equal(calls,0);
+ }finally{await f.close();}
+});
+
+test('cambiar los apoyos conserva la materia evaluada y el avance',async()=>{
+ const f=await fixture(async()=>generated());
+ const {mathAnswer,readingAnswer,...preferences}=answers;
+ try{
+  const analysis=await f.request('/onboarding',{...preferences,interests:['Tecnología'],diagnostic:{topic:'Tecnología',answers:[0,2]}});
+  assert.equal(analysis.status,200);
+  assert.equal(analysis.data.assessment.nextLesson,'robot');
+  const bootstrap=await f.request('/bootstrap');
+  assert.equal(bootstrap.data.profile.assessment.observed.diagnostic.topic,'Tecnología');
+  await f.request('/attempts',{lessonId:'robot',answer:0,explanation:'Seguí dos pasos a la derecha y uno hacia arriba.',hints:0,clientId:'topic-keeps-progress'});
+  const response=await f.request('/profile',{accessibility:{vision:'nonvisual',dictation:true,readAloud:false}},'PATCH');
+  assert.equal(response.status,200);
+  assert.equal(response.data.assessment.nextLesson,'robot');
+  assert.deepEqual(response.data.assessment.observed,analysis.data.assessment.observed);
+  assert.ok(response.data.assessment.learningPath[0].support.includes('teclado'));
+  assert.deepEqual((await f.request('/bootstrap')).data.progress.completed,['robot']);
+ }finally{await f.close();}
 });
