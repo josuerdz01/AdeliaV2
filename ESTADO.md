@@ -316,3 +316,15 @@ La comprobación de IA usó respuestas simuladas y no ejecutó solicitudes reale
 - [x] Tres comprobaciones reales con OpenAI: ruta inicial, razonamiento incorrecto con minilección y razonamiento correcto desde el endpoint de la app.
 - [x] 66 pruebas automatizadas y compilación de cliente/servidor aprobadas.
 - [x] Revisión renderizada y funcional a 390 y 1440 px: gesto táctil, arrastre, teclado, accesibilidad, simulador, conservación de texto, respuestas abiertas, trece Labs y minilección ante error. Sin errores de JavaScript ni desbordamiento horizontal. Comprobadas navegación atrás, recarga y persistencia de la vista móvil.
+
+
+## Alcance escolar y experiencia inmersiva · 28 de noviembre
+
+- [x] Actualizar `main` con los cambios anteriores antes de iniciar esta revisión.
+- [x] Limitar etapas a Primaria, Secundaria y Preparatoria, y materias a Matemáticas, Español y Ciencias en los recorridos de estudiantes y profesores. Adaptar categorías de perfiles anteriores sin perder su orientación.
+- [x] Ocultar el paso de lectura con voz y dictado en el cuestionario, conservándolo en Mi perfil. Contador continuo de nueve pasos.
+- [x] Mostrar formatos reales con cantidades disponibles y priorizar la elección en la ruta de la materia.
+- [x] Diagnóstico de dieciocho preguntas compartidas entre cliente y servidor: situación → pregunta → opciones, con dos preguntas por etapa y materia.
+- [x] Trece laboratorios inmersivos con controles en primer plano, explicación debajo y reto después; conservar el estado al recorrer estas secciones y al salir de pantalla completa.
+- [x] 70 pruebas automatizadas aprobadas y comprobación real con OpenAI de un diagnóstico de Primaria y Español.
+- [x] Revisión funcional de los trece laboratorios a 390 y 1440 px, sin errores de JavaScript ni desbordamiento horizontal. Comprobados controles, representación seleccionada en fracciones, escena 3D, pantalla completa, explicación debajo y regreso conservando el estado.

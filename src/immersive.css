@@ -1,0 +1,81 @@
+/* El experimento ocupa la primera pantalla. La explicación y el reto continúan debajo. */
+body:has(.immersive-lesson) .main-nav{display:none}
+.immersive-lesson{width:100%;padding:0 0 48px}
+.immersive-lab{--lab-tint:var(--lavender-soft);min-height:100svh;display:flex;flex-direction:column;gap:24px;padding:24px clamp(20px,4vw,64px);background:radial-gradient(ellipse at 50% 38%,#ffffffb0,transparent 70%),var(--lab-tint)}
+.immersive-lab.tone-blue{--lab-tint:var(--blue-soft)}
+.immersive-lab.tone-mint{--lab-tint:var(--mint-soft)}
+.immersive-lab.tone-honey{--lab-tint:var(--honey-soft)}
+.immersive-lab.tone-peach{--lab-tint:var(--peach-soft)}
+.immersive-lab:fullscreen{height:100dvh;overflow-y:auto}
+.immersive-top{width:100%;max-width:1400px;margin:0 auto}
+.immersive-top .back-header{margin:0}
+.immersive-top .icon-button,.immersive-top .eyebrow-pill{background:var(--surface)}
+.immersive-intro{width:100%;max-width:1280px;margin:0 auto;display:grid;gap:12px}
+.immersive-intro h1{font-size:clamp(1.8rem,3.2vw,3.1rem);max-width:1000px}
+.immersive-intro p{max-width:850px;color:var(--ink);font-size:1rem;line-height:1.7}
+.immersive-workspace{flex:1;display:grid;align-content:center;width:100%;max-width:1280px;margin:0 auto;min-width:0}
+.immersive-guide{width:100%;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.immersive-guide>span{display:flex;align-items:center;gap:12px;max-width:650px;font-size:.85rem;line-height:1.7;color:var(--muted)}
+.immersive-guide .button{flex-shrink:0;background:var(--surface);font-size:.85rem}
+.immersive-workspace .discovery-lab,.immersive-workspace .fractions-lab,.immersive-workspace .bulb-lab,.immersive-workspace .optics-lab{padding:0;background:transparent;border:0;border-radius:0;overflow:visible}
+.immersive-workspace .lab-workbench,.immersive-workspace .optics-workbench,.immersive-workspace .bulb-workbench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:24px;align-items:stretch}
+.immersive-workspace .lab-live-stage{min-height:350px;padding:32px;background:#ffffff90;border-radius:32px}
+.immersive-workspace .lab-live-stage>svg{max-height:390px;min-height:250px}
+.immersive-workspace .lab-live-controls,.immersive-workspace .optics-controls,.immersive-workspace .bulb-lab-controls{display:grid;align-content:center;gap:20px;padding:28px;background:var(--surface);border-radius:32px}
+.immersive-workspace .lab-live-controls .range-label{margin:0}
+.immersive-workspace .lab-live-description{font-size:.85rem;line-height:1.7;margin:16px 4px 0}
+.immersive-workspace .explore-map{width:min(100%,360px)}
+.immersive-workspace .explore-map>span{font-size:2.2rem;min-height:74px}
+.immersive-workspace .lab-learn-more,.immersive-workspace .bulb-lab>.mascot-note,.immersive-workspace .optics-explanation>.mascot-note{display:none}
+.immersive-workspace .bulb-scene-wrap{height:clamp(300px,43svh,520px);margin:0;border-radius:32px}
+.immersive-workspace .bulb-lab-toolbar{margin-bottom:14px}
+.immersive-workspace .bulb-history{width:100%;display:grid;gap:12px}
+.immersive-workspace .optics-stage{height:clamp(320px,43svh,520px);border-radius:32px}
+.immersive-workspace .optics-explanation{padding:14px 4px 0}
+.immersive-workspace .experiment-description{margin:0}
+.immersive-workspace .fractions-lab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:24px;align-items:center}
+.immersive-workspace .fraction-lab-header{grid-column:1/-1}
+.immersive-workspace .fraction-workbench{background:#ffffff90;padding:28px;border-radius:32px}
+.immersive-workspace .fractions-lab>.mascot-note,.immersive-workspace .fraction-combine{padding:28px;background:var(--surface);border-radius:32px;grid-column:2;grid-row:2}
+.immersive-workspace .fraction-bar-block svg{max-height:76px}
+.lesson-information{width:100%;max-width:1200px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.75fr);gap:64px;margin:0 auto;padding:72px 32px;scroll-margin-top:20px}
+.lesson-information>div{display:grid;align-content:start;gap:18px}
+.lesson-information h2{font-size:clamp(1.6rem,2.4vw,2.25rem)}
+.lesson-information p{font-size:1rem;line-height:1.9;color:var(--ink)}
+.lesson-information>aside{display:grid;align-content:start;gap:16px;padding:28px;background:var(--mint-soft);border-radius:var(--radius-card)}
+.lesson-information>aside p{font-size:.9rem}
+.lesson-information>aside button{justify-self:start;font-size:.8rem}
+.immersive-challenge{width:100%;max-width:850px;margin:0 auto;padding:0 28px 40px}
+.immersive-challenge .lesson-question{scroll-margin-top:24px}
+.learning-format-description{display:block;font-weight:400;font-size:.8rem;line-height:1.7;margin-top:8px}
+.reference-option.is-selected .learning-format-description{color:var(--on-primary)}
+.roulette-wheel{background:conic-gradient(var(--lavender-soft) 0deg 120deg,var(--mint-soft) 120deg 240deg,var(--peach-soft) 240deg 360deg)}
+@media(min-width:980px){.immersive-top .back-header{padding-right:50px}.worlds-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.world-card h3{font-size:1.05rem}}
+@media(max-width:760px){
+ .immersive-lab{padding:18px 16px 24px;gap:22px}
+ .immersive-top .back-header{gap:8px;flex-wrap:nowrap}
+ .immersive-top .header-actions{gap:4px}
+ .immersive-top .eyebrow-pill{font-size:.72rem;padding:8px 10px}
+ .immersive-top .icon-button{width:36px;height:36px}
+ .immersive-intro h1{font-size:1.9rem}
+ .immersive-intro p{font-size:.9rem}
+ .immersive-workspace .lab-workbench,.immersive-workspace .optics-workbench,.immersive-workspace .bulb-workbench,.immersive-workspace .fractions-lab{grid-template-columns:minmax(0,1fr);gap:14px}
+ .immersive-workspace .lab-live-stage{min-height:240px;padding:20px;border-radius:28px}
+ .immersive-workspace .lab-live-stage>svg{min-height:180px;max-height:280px}
+ .immersive-workspace .lab-live-controls,.immersive-workspace .optics-controls,.immersive-workspace .bulb-lab-controls{padding:22px;gap:16px;border-radius:28px}
+ .immersive-workspace .bulb-scene-wrap,.immersive-workspace .optics-stage{height:310px;border-radius:28px}
+ .immersive-workspace .fraction-workbench{padding:22px}
+ .immersive-workspace .fractions-lab>.mascot-note,.immersive-workspace .fraction-combine{grid-column:1;grid-row:auto;padding:22px}
+ .immersive-guide{flex-direction:column;align-items:stretch;gap:16px}
+ .immersive-guide>span{font-size:.78rem}
+ .immersive-guide .button{width:100%}
+ .lesson-information{padding:40px 20px;grid-template-columns:minmax(0,1fr);gap:24px}
+ .lesson-information>aside{padding:24px}
+ .immersive-challenge{padding:0 16px 24px}
+}
+html[data-vision=nonvisual] .immersive-lab{min-height:auto}
+html[data-vision=nonvisual] .immersive-workspace .bulb-scene-wrap,html[data-vision=nonvisual] .immersive-workspace .optics-stage{height:auto}
+.immersive-workspace .balance-scene{max-width:560px}
+@media(max-width:760px){.immersive-top .back-header{flex-wrap:wrap}}
+.immersive-workspace .combine-grid>button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.immersive-workspace .combine-grid>button.mint[aria-pressed=true]{background:var(--deep-mint);border-color:var(--deep-mint)}

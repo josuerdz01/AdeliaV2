@@ -13,6 +13,6 @@ export const FACTS:Record<string,{title:string;body:string;related:string[];imag
 };
 export function factFor(lessonId:string,batchId:string){const facts=FACTS[lessonId]??FACTS.patrones;let n=0;for(const c of batchId)n+=c.charCodeAt(0);return facts[n%facts.length];}
 
-export const DISCOVERY_FACTS:DiscoveryFact[]=[...Object.entries(FACTS).flatMap(([lessonId,facts])=>{const lesson=lessonById(lessonId)!;return facts.map((fact,index)=>({...fact,id:`curiosity-${lessonId}-${index+1}`,lessonId,category:lesson.category,image:fact.image??lesson.image}));}),...DAILY_FACTS];
+export const DISCOVERY_FACTS:DiscoveryFact[]=[...Object.entries(FACTS).flatMap(([lessonId,facts])=>{const lesson=lessonById(lessonId)!;return facts.map((fact,index)=>({...fact,id:`curiosity-${lessonId}-${index+1}`,lessonId,category:lesson.category,image:fact.image??lesson.image}));}),...DAILY_FACTS.map(fact=>({...fact,category:lessonById(fact.lessonId)!.category}))];
 const FACT_INDEX=new Map(DISCOVERY_FACTS.map(fact=>[fact.id,fact]));
 export const factById=(id:string)=>FACT_INDEX.get(id);

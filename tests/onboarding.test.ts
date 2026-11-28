@@ -4,10 +4,12 @@ import type {AddressInfo} from 'node:net';
 import {createApplication} from '../server/app';
 import {analyzeOnboarding,AiAnalysisError} from '../server/ai';
 import {CATEGORIES} from '../shared/activities';
-import {TOPIC_DIAGNOSTICS} from '../shared/diagnostics';
+import {TOPIC_DIAGNOSTICS,getDiagnostic} from '../shared/diagnostics';
+import {SCHOOL_STAGES,LEARNING_FORMATS} from '../shared/school';
+import {isInteractiveLesson} from '../shared/activities';
 import {lessonById} from '../shared/content';
 
-const answers={alias:'Prueba de análisis',stage:'Secundaria' as const,interests:['Ciencia','Matemáticas'],preference:'Con experimentos visuales',readingConfidence:'A veces necesito releer',mathAnswer:1,readingAnswer:1,reasoning:'Comparé las partes iguales y relacioné las ideas del texto.'};
+const answers={alias:'Prueba de análisis',stage:'Secundaria' as const,interests:['Ciencias','Matemáticas'],preference:'Con experimentos visuales',readingConfidence:'A veces necesito releer',mathAnswer:1,readingAnswer:1,reasoning:'Comparé las partes iguales y relacioné las ideas del texto.'};
 const plan={welcome:'Vamos a descubrir.',strengths:['Relacionaste las ideas de este texto.'],focus:['Comprueba tu procedimiento en un reto nuevo.'],nextLesson:'fracciones',explanation:'Explora las piezas de una misma unidad.',evidence:'Acertaste dos reactivos; falta comprobar estas ideas en otro contexto.'};
 const generated=(value:unknown=plan)=>new Response(JSON.stringify({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify(value)}]}]}));
 
@@ -137,7 +139,7 @@ test('cada materia evalúa sus propias preguntas y recomienda una actividad de e
 
 test('los errores de una materia no se convierten en dificultades de otra',async()=>{
  const {mathAnswer,readingAnswer,...preferences}=answers;
- const topic='Ciencia' as const;
+ const topic='Ciencias' as const;
  const route=await analyzeOnboarding({...preferences,interests:[topic],diagnostic:{topic,answers:[0,0]}},'test-key',undefined,async()=>generated());
  assert.deepEqual(route.observed,{diagnostic:{topic,correct:[false,false]}});
  assert.deepEqual(route.strengths,[]);
@@ -158,17 +160,55 @@ test('cambiar los apoyos conserva la materia evaluada y el avance',async()=>{
  const f=await fixture(async()=>generated());
  const {mathAnswer,readingAnswer,...preferences}=answers;
  try{
-  const analysis=await f.request('/onboarding',{...preferences,interests:['Tecnología'],diagnostic:{topic:'Tecnología',answers:[0,2]}});
+  const analysis=await f.request('/onboarding',{...preferences,interests:['Español'],diagnostic:{topic:'Español',answers:[0,2]}});
   assert.equal(analysis.status,200);
-  assert.equal(analysis.data.assessment.nextLesson,'robot');
+  assert.equal(analysis.data.assessment.nextLesson,'rios');
   const bootstrap=await f.request('/bootstrap');
-  assert.equal(bootstrap.data.profile.assessment.observed.diagnostic.topic,'Tecnología');
+  assert.equal(bootstrap.data.profile.assessment.observed.diagnostic.topic,'Español');
   await f.request('/attempts',{lessonId:'robot',answer:0,explanation:'Seguí dos pasos a la derecha y uno hacia arriba.',hints:0,clientId:'topic-keeps-progress'});
   const response=await f.request('/profile',{accessibility:{vision:'nonvisual',dictation:true,readAloud:false}},'PATCH');
   assert.equal(response.status,200);
-  assert.equal(response.data.assessment.nextLesson,'robot');
+  assert.equal(response.data.assessment.nextLesson,'rios');
   assert.deepEqual(response.data.assessment.observed,analysis.data.assessment.observed);
   assert.ok(response.data.assessment.learningPath[0].support.includes('teclado'));
   assert.deepEqual((await f.request('/bootstrap')).data.progress.completed,['robot']);
+ }finally{await f.close();}
+});
+
+test('el servidor evalúa las preguntas de la etapa elegida en las tres materias',async()=>{
+ const f=await fixture(async()=>generated());const {mathAnswer,readingAnswer,...preferences}=answers;
+ try{
+  for(const stage of SCHOOL_STAGES)for(const topic of CATEGORIES){
+   const questions=getDiagnostic(topic,stage).questions;
+   const response=await f.request('/onboarding',{...preferences,stage,interests:[topic],diagnostic:{topic,answers:questions.map(question=>question.correct)}});
+   assert.equal(response.status,200,`${stage}: ${topic}`);
+   assert.deepEqual(response.data.assessment.observed.diagnostic.correct,[true,true]);
+   assert.deepEqual(response.data.assessment.strengths,questions.map(question=>question.strength));
+  }
+  const sameAnswers=await f.request('/onboarding',{...preferences,stage:'Secundaria',interests:['Matemáticas'],diagnostic:{topic:'Matemáticas',answers:[1,2]}});
+  assert.deepEqual(sameAnswers.data.assessment.observed.diagnostic.correct,[true,false]);
+ }finally{await f.close();}
+});
+
+test('la ruta empieza por una actividad disponible de la materia y el formato elegidos',async()=>{
+ const {mathAnswer,readingAnswer,...preferences}=answers;
+ for(const topic of CATEGORIES)for(const format of LEARNING_FORMATS.slice(0,2)){
+  const questions=getDiagnostic(topic,'Secundaria').questions;
+  const route=await analyzeOnboarding({...preferences,interests:[topic],preference:format.label,diagnostic:{topic,answers:questions.map(question=>question.correct) as [number,number]}},'test-key',undefined,async()=>generated());
+  assert.equal(lessonById(route.nextLesson)?.category,topic);
+  assert.equal(isInteractiveLesson(route.nextLesson),format.interactive);
+ }
+});
+
+test('las etapas y materias fuera del alcance se rechazan antes del análisis',async()=>{
+ let calls=0;const f=await fixture(async()=>{calls++;return generated();});
+ try{
+  for(const stage of ['Universidad','Aprendizaje independiente']){
+   assert.equal((await f.request('/onboarding',{...answers,stage})).status,400);
+   assert.equal((await f.request('/onboarding/skip',{alias:'Prueba',stage,interests:['Matemáticas']})).status,400);
+  }
+  assert.equal((await f.request('/onboarding',{...answers,interests:['Historia']})).status,400);
+  assert.equal((await f.request('/onboarding/skip',{alias:'Prueba',stage:'Primaria',interests:['Historia']})).status,400);
+  assert.equal(calls,0);
  }finally{await f.close();}
 });

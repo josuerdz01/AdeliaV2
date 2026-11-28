@@ -8,7 +8,7 @@ import {searchLabs} from '../shared/lab-search';
 import {bridgeIsOpen,mixPaints,moveOnMap,PARK_GOAL,ROBOT_GOAL,runRobot} from '../shared/activity-models';
 import {createApplication} from '../server/app';
 
-test('cada una de las diez categorías tiene un ejercicio nuevo completo y con imagen disponible',()=>{
+test('cada materia tiene ejercicios completos e imágenes disponibles',()=>{
  assert.equal(new Set(LESSONS.map(l=>l.id)).size,LESSONS.length);
  for(const category of CATEGORIES){
   const lesson=ACTIVITY_LESSONS.find(l=>l.category===category)!;
@@ -33,7 +33,7 @@ test('las sugerencias conectan sinónimos, IA y errores de escritura sin inventa
  assert.equal(searchLabs('fracsiones').lessons[0].id,'fracciones');
  assert.equal(searchLabs('zzzzzzzz').kind,'empty');
  assert.equal(searchLabs('zzzzzzzz').lessons.length,0);
- assert.ok(searchLabs('fútbol','Ciencia').lessons.every(l=>l.category==='Ciencia'));
+ assert.ok(searchLabs('fútbol','Ciencias').lessons.every(l=>l.category==='Ciencias'));
 });
 test('los recorridos correctos del robot y del mapa llegan a sus metas y respetan los bordes',()=>{
  assert.deepEqual(runRobot([2,2,0]),ROBOT_GOAL);
@@ -49,7 +49,7 @@ test('las dos condiciones del puente y las mezclas coinciden con los ejercicios'
  assert.equal(mixPaints(0,2).name,'naranja');assert.equal(mixPaints(1,2).name,'violeta');
  for(let i=0;i<3;i++)assert.ok(mixPaints(i,i));
 });
-test('los diez intereses se guardan y los nuevos ejercicios validan respuestas y conservan el progreso',async()=>{
+test('las tres materias se guardan y los ejercicios validan respuestas y conservan el progreso',async()=>{
  const f=createApplication({dbPath:':memory:'});
  await new Promise<void>(resolve=>f.server.listen(0,'127.0.0.1',resolve));
  const base=`http://127.0.0.1:${(f.server.address() as AddressInfo).port}/api`;

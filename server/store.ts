@@ -1,3 +1,4 @@
+import {SCHOOL_STAGES,LEARNING_FORMATS,schoolInterests,schoolSubject} from '../shared/school';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
@@ -27,12 +28,12 @@ export function openStore(path:string){
 export type Store=ReturnType<typeof openStore>;
 export const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
 export function createUser(db:Store,alias='Explorador'){
- const id=randomUUID();const profile:Profile={id,alias,stage:'Secundaria',interests:[],preference:'Con experimentos visuales',onboarded:false,email:null,assessment:null,textScale:1,accessibility:{...DEFAULT_ACCESSIBILITY}};
+ const id=randomUUID();const profile:Profile={id,alias,stage:'Secundaria',interests:[],preference:LEARNING_FORMATS[0].label,onboarded:false,email:null,assessment:null,textScale:1,accessibility:{...DEFAULT_ACCESSIBILITY}};
  db.prepare('INSERT INTO users(id,alias,profile,created_at) VALUES (?,?,?,?)').run(id,alias,JSON.stringify(profile),new Date().toISOString());return profile;
 }
 export function getProfile(db:Store,id:string):Profile{
  const row=db.prepare('SELECT profile,alias,email FROM users WHERE id=?').get(id) as {profile:string;alias:string;email:string|null};
- const profile=JSON.parse(row.profile);return {...profile,accessibility:{...DEFAULT_ACCESSIBILITY,...profile.accessibility},alias:row.alias,email:row.email};
+ const profile=JSON.parse(row.profile) as Profile;const diagnostic=profile.assessment?.observed?.diagnostic;if(diagnostic){const topic=schoolSubject(diagnostic.topic);if(topic)diagnostic.topic=topic;}return {...profile,stage:SCHOOL_STAGES.some(stage=>stage===profile.stage)?profile.stage:'',interests:schoolInterests(profile.interests),accessibility:{...DEFAULT_ACCESSIBILITY,...profile.accessibility},alias:row.alias,email:row.email};
 }
 export function updateProfile(db:Store,profile:Profile){db.prepare('UPDATE users SET alias=?,profile=? WHERE id=?').run(profile.alias,JSON.stringify(profile),profile.id);}
 export function sessionFor(db:Store,token:string){

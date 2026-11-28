@@ -6,7 +6,7 @@ import {openStore,createUser,getProfile} from '../server/store';
 import {buildLearningPath,DEFAULT_ACCESSIBILITY,nextLearningLesson} from '../shared/accessibility';
 import {dictatedText,spokenText} from '../src/lib/speech';
 
-const input={alias:'Prueba accesible',stage:'Secundaria',interests:['Ciencia'],preference:'Explorando',readingConfidence:'Prefiero contenido visual o interactivo',mathAnswer:0,readingAnswer:1,reasoning:'Conté las partes.'};
+const input={alias:'Prueba accesible',stage:'Secundaria',interests:['Ciencias'],preference:'Explorando',readingConfidence:'Prefiero contenido visual o interactivo',mathAnswer:0,readingAnswer:1,reasoning:'Conté las partes.'};
 const result={welcome:'Tu aventura continúa.',strengths:[],focus:['Relacionar partes de una misma unidad.'],nextLesson:'optica',explanation:'Una ruta sugerida.',evidence:'El reactivo de fracciones requiere una nueva exploración.'};
 async function fixture(){
  let sent:Record<string,unknown>|undefined;
@@ -20,6 +20,20 @@ async function fixture(){
 
 test('los perfiles anteriores conservan datos y reciben preferencias de accesibilidad por defecto',()=>{
  const db=openStore(':memory:');try{const p=createUser(db);const {accessibility,...legacy}=p;db.prepare('UPDATE users SET profile=? WHERE id=?').run(JSON.stringify(legacy),p.id);const loaded=getProfile(db,p.id);assert.deepEqual(loaded.accessibility,DEFAULT_ACCESSIBILITY);assert.equal(loaded.alias,p.alias);assert.equal(loaded.id,p.id);}finally{db.close();}
+});
+
+test('un perfil anterior adapta sus materias y pide una etapa válida sin perder su orientación guardada',()=>{
+ const db=openStore(':memory:');
+ try{
+  const profile=createUser(db,'Mi apodo');
+  const assessment={welcome:'Una ruta guardada.',strengths:['Una idea observada.'],focus:['Seguir practicando.'],nextLesson:'rios',explanation:'Conecta las ideas.',evidence:'Evidencia anterior.',source:'openai',model:'test',observed:{diagnostic:{topic:'Lectura',correct:[true,false]}}};
+  db.prepare('UPDATE users SET profile=? WHERE id=?').run(JSON.stringify({...profile,stage:'Universidad',interests:['Ciencia','Lectura','Tecnología'],assessment}),profile.id);
+  const loaded=getProfile(db,profile.id);
+  assert.equal(loaded.id,profile.id);assert.equal(loaded.alias,'Mi apodo');assert.equal(loaded.stage,'');
+  assert.deepEqual(loaded.interests,['Ciencias','Español','Matemáticas']);
+  assert.equal(loaded.assessment?.observed?.diagnostic?.topic,'Español');
+  assert.equal(loaded.assessment?.evidence,assessment.evidence);assert.equal(loaded.assessment?.nextLesson,'rios');
+ }finally{db.close();}
 });
 
 test('las rutas con apoyo visual o no visual crecen en complejidad y mantienen todos los temas',()=>{
