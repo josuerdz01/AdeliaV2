@@ -1,5 +1,5 @@
 // Escena de barras de chocolate. Solo dibuja y emite gestos: el estado vive en FractionsLab.
-import {useEffect,useLayoutEffect,useMemo,useRef} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Canvas,useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import {Html,RoundedBox} from '@react-three/drei';
 import * as THREE from 'three';
@@ -115,6 +115,11 @@ function Chocolate({bar,state,onMove,onReturn,reduced}:{bar:BarId}&Omit<Props,'o
 }
 
 function Label({position,children}:{position:[number,number,number];children:string}){
+ // Html de drei pierde su contenido si se monta en el mismo commit que el doble efecto de StrictMode:
+ // montarlo un tick después evita que la primera etiqueta quede vacía.
+ const [ready,setReady]=useState(false);
+ useEffect(()=>{setReady(true);},[]);
+ if(!ready)return null;
  return <Html position={position} center zIndexRange={[5,0]} style={{pointerEvents:'none'}}><span className="choco-label" aria-hidden="true">{children}</span></Html>;
 }
 
@@ -137,8 +142,8 @@ function World(props:Omit<Props,'onUnavailable'>){
    <Line x={LEFT+widthOf('a')} z={TRAY} y={.6} width={.06} depth={DEPTH+.3} color={THEME.cut}/>
    <Label position={[LEFT+widthOf('a'),.6,TRAY-.78]}>marca de 3/4</Label>
   </>}
-  <Label position={[LENGTH/2-.62,.3,ROW.a]}>Leche · 3/4</Label>
-  <Label position={[LENGTH/2-.62,.3,ROW.b]}>Fresa · 1/6</Label>
+  <Label position={[-.4,.3,ROW.a-.85]}>Leche · 3/4</Label>
+  <Label position={[LENGTH/2-.62,.3,ROW.b-.78]}>Fresa · 1/6</Label>
   {!state.moved.length&&<Label position={[0,.2,TRAY]}>Júntalos aquí</Label>}
  </>;
 }
