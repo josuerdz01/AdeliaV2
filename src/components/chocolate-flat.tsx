@@ -9,12 +9,12 @@ type Props = {
   onReturn: (bar: BarId) => void;
 };
 
-const COLORS: Record<BarId, string> = { a: '#6B3E26', b: '#E88FA6' };
-const FROSTING: Record<BarId, string> = { a: '#8B5A3C', b: '#F6C1CF' };
+const COLORS: Record<BarId, string> = { a: '#6b5a50', b: '#d9b8ad' };
+const FROSTING: Record<BarId, string> = { a: '#4a3e37', b: '#b98a86' };
 const FROSTING_HEIGHT = 12;
-const EMPTY = '#FFF9F0';
-const LINE = '#222039';
-const AMBER = '#E59A1F';
+const EMPTY = '#e8e5d6';
+const LINE = '#5e6b73';
+const AMBER = '#e9c27a';
 
 const LEFT = 20;
 const WIDTH = 440;
@@ -77,7 +77,7 @@ export default function ChocolateFlat({ state, onMove, onReturn }: Props) {
         {!fits(bar, cut) && (
           <rect
             x={LEFT + halfPiece * pieceWidth} y={y - 3} width={pieceWidth} height={HEIGHT + 6} rx="6"
-            fill="none" stroke={AMBER} strokeWidth="5"
+            fill="none" stroke={AMBER} strokeWidth="3" strokeOpacity="0.8"
           />
         )}
       </g>
@@ -104,7 +104,7 @@ export default function ChocolateFlat({ state, onMove, onReturn }: Props) {
           </clipPath>
         ))}
       </defs>
-      <rect width="480" height="312" rx="18" fill="#fff" />
+      <rect width="480" height="312" rx="18" fill="#eff6f9" />
       {sourceBar('a', 'Pastel de chocolate')}
       {sourceBar('b', 'Pastel de fresa')}
       <Label y={ROWS.tray}>Charola</Label>

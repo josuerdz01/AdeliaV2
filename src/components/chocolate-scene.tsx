@@ -1,77 +1,115 @@
-// Escena de dos pasteles largos y un cuchillo que corta los dos. Solo dibuja y emite gestos:
-// el estado vive en FractionsLab.
+// Dos pasteles largos en sus charolas y un cuchillo que corta los dos, con el mundo visual del foco.
+// Solo dibuja y emite gestos: el estado vive en FractionsLab.
 import {useEffect,useLayoutEffect,useMemo,useRef} from 'react';
 import {Canvas,useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import {RoundedBox} from '@react-three/drei';
 import * as THREE from 'three';
-import {AMOUNTS,canMove,fits,sameSize,type BarId,type ChocoState} from '../../shared/chocolate';
+import {AMOUNTS,canMove,describe,fits,sameSize,type BarId,type ChocoState} from '../../shared/chocolate';
 
 type Props={state:ChocoState;onCut:()=>void;onMove:(bar:BarId)=>void;onReturn:(bar:BarId)=>void;onUnavailable:()=>void;reduced:boolean};
 
+// Paleta del foco: fondo y plataforma azul pálido, cerámica crema, metal gris verdoso, grafito.
 const THEME={
- platform:['#F4EFFF','#E3D9FB','#C9B8F2'],tray:'#FFFFFF',trayEdge:'#A68AF0',groove:'#6034BC',mark:'#222039',warn:'#FFB020',
- cake:{a:{body:'#6B3E26',top:'#8B5A3C',cream:'#F6E7D8'},b:{body:'#E88FA6',top:'#F6C1CF',cream:'#FFFFFF'}} as Record<BarId,{body:string;top:string;cream:string}>,
- blade:'#C9CED6',handle:'#7950D6',token:'#FFFFFF',ink:'#222039',glow:'#FFB347',
+ background:'#eff6f9',platform:'#dce9ef',platformEdge:'#c4d9e4',
+ ceramic:'#e8e5d6',ceramicLight:'#f4f0e1',rim:'#c3c5b4',metal:'#b3b5a3',metalDark:'#8e9386',tick:'#5e6b73',
+ blade:'#d6d8d0',graphite:'#1f2a23',graphiteSoft:'#53624c',accent:'#7950D6',warm:'#ffbd44',warmLight:'#ffc65c',
 };
-const LENGTH=6,DEPTH=.92,LEFT=-LENGTH/2;
-const ROW:Record<BarId,number>={a:-1.45,b:-.15},TRAY=1.35,KNIFE_Z=-2.55;
+type Layers={sponge:string;filling:string;frosting:string;crack:string};
+// Chocolate y fresa desaturados: se distinguen por valor (oscuro / claro) y no por saturación.
+const CAKE:Record<BarId,Layers>={
+ a:{sponge:'#6b5a50',filling:'#d8cdb9',frosting:'#4a3e37',crack:'#cbbfaa'},
+ b:{sponge:'#d9b8ad',filling:'#a97a76',frosting:'#b98a86',crack:'#6a4743'},
+};
+const LENGTH=4.8,DEPTH=.74,LEFT=-LENGTH/2,TRAY_TOP=.085,CAKE_H=.42;
+const ROW:Record<BarId,number>={a:-.98,b:.3},TRAY=1.6,KNIFE_Z=-2.3;
 const BARS:BarId[]=['a','b'];
 const widthOf=(bar:BarId)=>LENGTH*AMOUNTS[bar].n/AMOUNTS[bar].d;
-const hop=(t:number,offset=0)=>{const phase=((t+offset)%1.6)/1.6;return phase<.3?Math.sin(phase/.3*Math.PI)*.14:0;};
+const hop=(t:number,offset=0)=>{const phase=((t+offset)%1.6)/1.6;return phase<.3?Math.sin(phase/.3*Math.PI)*.12:0;};
+const pulse=(t:number)=>(Math.sin(t*3.2)+1)/2;
+const pointer=(kind:string)=>()=>{document.body.style.cursor=kind;};
 
 function FitCamera(){
  const {camera,size}=useThree();
- useLayoutEffect(()=>{const cam=camera as THREE.OrthographicCamera;cam.zoom=Math.min(size.width/6.9,size.height/4.9);cam.lookAt(0,0,-.35);cam.updateProjectionMatrix();},[camera,size]);
+ useLayoutEffect(()=>{
+  const cam=camera as THREE.PerspectiveCamera,aspect=size.width/size.height;
+  cam.position.set(1.2,5.6,7.6);cam.lookAt(0,0,-.3);
+  // En pantallas angostas se abre el lente para que quepan los pasteles completos, sin acercar.
+  const wide=THREE.MathUtils.radToDeg(2*Math.atan(3.3/(9.2*aspect))),tall=THREE.MathUtils.radToDeg(2*Math.atan(2.05/9.2));
+  cam.fov=Math.max(32,wide,tall);cam.updateProjectionMatrix();
+ },[camera,size]);
  return null;
 }
 
-function useNumber(text:string){
- const texture=useMemo(()=>{
-  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d')!;
-  ctx.fillStyle=THEME.ink;ctx.font='700 78px Fredoka, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,64,70);
-  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;return map;
- },[text]);
- useEffect(()=>()=>texture.dispose(),[texture]);
- return texture;
+function useMaterials<T extends Record<string,THREE.Material>>(make:()=>T,deps:unknown[]){
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ const materials=useMemo(make,deps);
+ useEffect(()=>()=>Object.values(materials).forEach(m=>m.dispose()),[materials]);
+ return materials;
 }
 
-function Line({x,z,y,width=.035,depth=DEPTH,color}:{x:number;z:number;y:number;width?:number;depth?:number;color:string}){
- return <mesh position={[x,y,z]} raycast={()=>null}><boxGeometry args={[width,.02,depth]}/><meshBasicMaterial color={color}/></mesh>;
+// Marcas finas sobre la charola: muestran dónde caen los cortes de la unidad completa.
+function Ticks({cut,z}:{cut:number;z:number}){
+ return <>{Array.from({length:cut-1},(_,i)=><mesh key={`${cut}-${i}`} position={[LEFT+(i+1)*LENGTH/cut,TRAY_TOP+.004,z]} raycast={()=>null}>
+  <boxGeometry args={[.018,.006,DEPTH+.04]}/><meshBasicMaterial color={THEME.tick} transparent opacity={.45}/>
+ </mesh>)}</>;
 }
 
-// Bandeja: una unidad completa. Las ranuras muestran el corte actual.
-function Tray({z,cut,glow}:{z:number;cut:number|null;glow?:boolean}){
- const edge=useMemo(()=>new THREE.MeshStandardMaterial({color:THEME.trayEdge,roughness:.8,emissive:THEME.glow,emissiveIntensity:0}),[]);
- useEffect(()=>()=>edge.dispose(),[edge]);
- useFrame(({clock})=>{edge.emissiveIntensity=glow?.15+.35*(Math.sin(clock.elapsedTime*3.2)+1)/2:0;});
+// Charola de cerámica con borde de metal claro. La de servir es más clara y lleva asas.
+function Tray({z,cut,serving=false,glow=0}:{z:number;cut:number|null;serving?:boolean;glow?:number}){
+ const m=useMaterials(()=>({
+  plate:new THREE.MeshStandardMaterial({color:serving?THEME.ceramicLight:THEME.ceramic,roughness:.38,metalness:.08,emissive:THEME.warm,emissiveIntensity:0}),
+  rim:new THREE.MeshStandardMaterial({color:THEME.rim,roughness:.4,metalness:.35}),
+  foot:new THREE.MeshStandardMaterial({color:THEME.metalDark,roughness:.35,metalness:.8}),
+ }),[serving]);
+ const glowRef=useRef(glow);glowRef.current=glow;
+ useFrame((_,dt)=>{m.plate.emissiveIntensity=THREE.MathUtils.damp(m.plate.emissiveIntensity,glowRef.current,6,dt);});
+ const w=LENGTH+.24,d=DEPTH+.24;
  return <group position={[0,0,z]}>
-  <RoundedBox args={[LENGTH+.2,.14,DEPTH+.2]} radius={.06} smoothness={3} position={[0,.07,0]} material={edge} receiveShadow/>
-  <mesh position={[0,.145,0]} receiveShadow><boxGeometry args={[LENGTH,.02,DEPTH]}/><meshStandardMaterial color={THEME.tray} roughness={.85}/></mesh>
-  {cut&&Array.from({length:cut-1},(_,i)=><Line key={`${cut}-${i}`} x={LEFT+(i+1)*LENGTH/cut} z={0} y={.162} color={THEME.groove}/>)}
+  <RoundedBox args={[w,.07,d]} radius={.03} smoothness={4} position={[0,.045,0]} material={m.plate} receiveShadow castShadow/>
+  {[-1,1].map(s=><RoundedBox key={`l${s}`} args={[w+.05,.05,.05]} radius={.02} smoothness={4} position={[0,.095,s*(d/2)]} material={m.rim} castShadow/>)}
+  {[-1,1].map(s=><RoundedBox key={`e${s}`} args={[.05,.05,d+.05]} radius={.02} smoothness={4} position={[s*(w/2),.095,0]} material={m.rim} castShadow/>)}
+  {[-1,1].map(s=><mesh key={`f${s}`} position={[s*(w/2-.3),.008,0]} material={m.foot}><boxGeometry args={[.22,.016,d-.12]}/></mesh>)}
+  {serving&&[-1,1].map(s=><mesh key={`h${s}`} position={[s*(w/2+.1),.1,0]} rotation={[Math.PI/2,0,s>0?0:Math.PI]} material={m.rim} castShadow>
+   <torusGeometry args={[.16,.022,10,32,Math.PI]}/>
+  </mesh>)}
+  {cut&&<Ticks cut={cut} z={0}/>}
  </group>;
 }
 
-function Slice({from,width,materials,cream=true}:{from:number;width:number;materials:Record<'body'|'top'|'cream',THREE.Material>;cream?:boolean}){
- const gap=.055,w=Math.max(.08,width-gap),r=Math.min(.06,w/5);
- return <group position={[from+width/2,0,0]}>
-  <RoundedBox args={[w,.26,DEPTH-.08]} radius={r} smoothness={3} position={[0,.29,0]} material={materials.body} castShadow receiveShadow/>
-  <RoundedBox args={[w,.1,DEPTH-.06]} radius={Math.min(.05,w/5)} smoothness={3} position={[0,.46,0]} material={materials.top} castShadow/>
-  {cream&&w>.3&&<mesh position={[0,.55,0]} material={materials.cream} castShadow><sphereGeometry args={[Math.min(.11,w/5),16,12]}/></mesh>}
+type CakeMaterials=Record<keyof Layers,THREE.MeshStandardMaterial>;
+
+// Una rebanada: bizcocho, relleno, bizcocho y betún, con bordes suaves.
+function Slice({from,width,m,crack}:{from:number;width:number;m:CakeMaterials;crack?:boolean}){
+ const w=Math.max(.06,width-.035),r=Math.min(.035,w/4),d=DEPTH-.08;
+ return <group position={[from+width/2,TRAY_TOP,0]}>
+  <RoundedBox args={[w,.16,d]} radius={r} smoothness={4} position={[0,.08,0]} material={m.sponge} castShadow receiveShadow/>
+  <mesh position={[0,.175,0]} material={m.filling}><boxGeometry args={[w-.012,.035,d-.012]}/></mesh>
+  <RoundedBox args={[w,.13,d]} radius={r} smoothness={4} position={[0,.255,0]} material={m.sponge} castShadow/>
+  <RoundedBox args={[w+.01,.08,d+.01]} radius={Math.min(.035,w/4)} smoothness={4} position={[0,.355,0]} material={m.frosting} castShadow/>
+  {crack&&<group position={[0,CAKE_H-.02,0]}>
+   {/* Grieta en zigzag sobre el betún y bajando por el frente: la rebanada quedó partida. */}
+   {[-1,0,1].map(i=><mesh key={i} position={[i*.035,0,i*d/3.2]} rotation={[0,i===0?-.9:.9,0]} material={m.crack}><boxGeometry args={[.018,.012,d/2.6]}/></mesh>)}
+   <mesh position={[.03,-.12,d/2+.008]} rotation={[0,0,.25]} material={m.crack}><boxGeometry args={[.016,.22,.01]}/></mesh>
+  </group>}
  </group>;
 }
 
-function Cake({bar,state,onMove,onReturn,reduced}:{bar:BarId}&Omit<Props,'onUnavailable'|'onCut'>){
+function Cake({bar,state,onMove,onReturn,reduced,shine}:{bar:BarId;shine:number}&Omit<Props,'onUnavailable'|'onCut'>){
  const cut=state.cut[bar],amount=widthOf(bar),slot=LENGTH/cut,good=fits(bar,cut);
  const order=state.moved.indexOf(bar),inTray=order>=0;
  const offset=order===1?widthOf(state.moved[0]):0;
  const home=useMemo(()=>new THREE.Vector3(inTray?LEFT+offset:LEFT,0,inTray?TRAY:ROW[bar]),[inTray,offset,bar]);
  const group=useRef<THREE.Group>(null),shake=useRef(0),initial=useRef(home.clone());
  const drag=useRef<{dx:number;dz:number;x:number;z:number;moved:boolean;target:THREE.Vector3}|null>(null);
- const plane=useMemo(()=>new THREE.Plane(new THREE.Vector3(0,1,0),-.5),[]),hit=useMemo(()=>new THREE.Vector3(),[]);
- const materials=useMemo(()=>{const c=THEME.cake[bar],make=(color:string)=>new THREE.MeshStandardMaterial({color,roughness:.6,metalness:0,emissive:THEME.glow,emissiveIntensity:0});return {body:make(c.body),top:make(c.top),cream:make(c.cream)};},[bar]);
- useEffect(()=>()=>{Object.values(materials).forEach(m=>m.dispose());document.body.style.cursor='auto';},[materials]);
- useEffect(()=>{if(!good&&!reduced)shake.current=.45;},[cut,good,reduced]);
- const invite=sameSize(state)&&!inTray;
+ const plane=useMemo(()=>new THREE.Plane(new THREE.Vector3(0,1,0),-.4),[]),hit=useMemo(()=>new THREE.Vector3(),[]);
+ const m=useMaterials(()=>{
+  const c=CAKE[bar],make=(color:string,roughness:number)=>new THREE.MeshStandardMaterial({color,roughness,metalness:0,emissive:THEME.warm,emissiveIntensity:0});
+  return {sponge:make(c.sponge,.85),filling:make(c.filling,.6),frosting:make(c.frosting,.42),crack:new THREE.MeshStandardMaterial({color:c.crack,roughness:.9})};
+ },[bar]);
+ useEffect(()=>()=>{document.body.style.cursor='auto';},[]);
+ const first=useRef(true);
+ useEffect(()=>{if(first.current){first.current=false;return;}if(!good&&!reduced)shake.current=.45;},[cut,good,reduced]);
+ const shineRef=useRef(shine);shineRef.current=shine;
 
  useFrame(({clock},dt)=>{
   const g=group.current;if(!g)return;
@@ -79,11 +117,13 @@ function Cake({bar,state,onMove,onReturn,reduced}:{bar:BarId}&Omit<Props,'onUnav
   const speed=reduced?100:drag.current?24:10,far=Math.abs(target.z-g.position.z);
   g.position.x=THREE.MathUtils.damp(g.position.x,target.x,speed,dt);
   g.position.z=THREE.MathUtils.damp(g.position.z,target.z,speed,dt);
-  g.position.y=THREE.MathUtils.damp(g.position.y,drag.current?.moved?.35:reduced?0:Math.min(.7,far),speed+4,dt);
-  if(invite&&!reduced&&!drag.current)g.position.y+=hop(clock.elapsedTime,bar==='b'?.3:0);
-  if(shake.current>0){shake.current=Math.max(0,shake.current-dt);g.position.x+=Math.sin(shake.current*55)*.09*(shake.current/.45);}
-  const glow=invite&&!reduced?.1+.18*(Math.sin(clock.elapsedTime*3.2)+1)/2:0;
-  for(const m of Object.values(materials))m.emissiveIntensity=glow;
+  g.position.y=THREE.MathUtils.damp(g.position.y,drag.current?.moved?.3:reduced?0:Math.min(.6,far*.8),speed+4,dt);
+  const invite=shineRef.current>0&&!inTray&&!reduced&&!drag.current;
+  if(invite)g.position.y+=hop(clock.elapsedTime,bar==='b'?.3:0);
+  g.rotation.z=0;
+  if(shake.current>0){shake.current=Math.max(0,shake.current-dt);const k=shake.current/.45;g.position.x+=Math.sin(shake.current*55)*.06*k;g.rotation.z=Math.sin(shake.current*40)*.015*k;}
+  const glow=reduced?shineRef.current*.6:shineRef.current*(invite?.55+.45*pulse(clock.elapsedTime):1);
+  m.sponge.emissiveIntensity=m.filling.emissiveIntensity=m.frosting.emissiveIntensity=glow;
  });
 
  const pointAt=(e:ThreeEvent<PointerEvent>)=>e.ray.intersectPlane(plane,hit);
@@ -95,7 +135,7 @@ function Cake({bar,state,onMove,onReturn,reduced}:{bar:BarId}&Omit<Props,'onUnav
  function move(e:ThreeEvent<PointerEvent>){
   const d=drag.current;if(!d)return;e.stopPropagation();const p=pointAt(e);if(!p)return;
   if(Math.hypot(p.x-d.x,p.z-d.z)>.2)d.moved=true;
-  d.target.set(THREE.MathUtils.clamp(p.x+d.dx,LEFT-.4,LENGTH/2),0,THREE.MathUtils.clamp(p.z+d.dz,ROW.a-.3,TRAY+.3));
+  d.target.set(THREE.MathUtils.clamp(p.x+d.dx,LEFT-.4,LENGTH/2-.3),0,THREE.MathUtils.clamp(p.z+d.dz,ROW.a-.3,TRAY+.3));
  }
  function up(e:ThreeEvent<PointerEvent>){
   const d=drag.current;if(!d)return;e.stopPropagation();drag.current=null;
@@ -106,83 +146,92 @@ function Cake({bar,state,onMove,onReturn,reduced}:{bar:BarId}&Omit<Props,'onUnav
   if(canMove(state,bar))onMove(bar);else if(!reduced)shake.current=.45;
  }
 
- const whole=Math.floor(cut*AMOUNTS[bar].n/AMOUNTS[bar].d),hitWidth=Math.max(amount,1.4);
+ const whole=Math.floor(cut*AMOUNTS[bar].n/AMOUNTS[bar].d+1e-9),rest=amount-whole*slot,hitWidth=Math.max(amount,1.4);
  return <group ref={group} position={initial.current}>
-  {good?Array.from({length:whole},(_,i)=><Slice key={`${cut}-${i}`} from={i*slot} width={slot} materials={materials}/>)
-   :<>
-    {/* El corte no coincide: la línea atraviesa el pastel y el marco ámbar muestra la rebanada a medias. */}
-    <Slice from={0} width={amount} materials={materials} cream={false}/>
-    {Array.from({length:cut-1},(_,i)=>(i+1)*slot).filter(x=>x<amount-.01).map(x=><Line key={x} x={x} z={0} y={.52} width={.07} color={THEME.tray}/>)}
-    <group position={[(whole+.5)*slot,.6,0]}>
-     {[-1,1].map(s=><Line key={`h${s}`} x={0} z={s*DEPTH/2} y={0} width={slot} depth={.09} color={THEME.warn}/>)}
-     {[-1,1].map(s=><Line key={`v${s}`} x={s*slot/2} z={0} y={0} width={.09} depth={DEPTH+.09} color={THEME.warn}/>)}
-    </group>
-   </>}
-  <mesh position={[hitWidth/2,.35,0]} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{drag.current=null;}}
-   onPointerOver={()=>{document.body.style.cursor='grab';}} onPointerOut={()=>{document.body.style.cursor='auto';}}>
-   <boxGeometry args={[hitWidth,.6,DEPTH+.3]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/>
+  {Array.from({length:whole},(_,i)=><Slice key={`${cut}-${i}`} from={i*slot} width={slot} m={m}/>)}
+  {!good&&<>
+   {/* El corte no encaja: queda una rebanada partida, con grieta y una luz cálida tenue. */}
+   <Slice from={whole*slot} width={rest} m={m} crack/>
+   <pointLight position={[whole*slot+rest/2,.95,.25]} color={THEME.warmLight} intensity={1} distance={1.6} decay={2}/>
+  </>}
+  <mesh position={[hitWidth/2,.3,0]} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{drag.current=null;}}
+   onPointerOver={pointer('grab')} onPointerOut={pointer('auto')}>
+   <boxGeometry args={[hitWidth,.8,DEPTH+.4]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/>
   </mesh>
  </group>;
 }
 
-// Cuchillo: cada toque cambia el corte de los dos pasteles. La ficha muestra en cuántas partes corta.
+// Cuchillo de cocina acostado: hoja de metal, virola morada y mango de grafito con remaches.
 function Knife({state,onCut,reduced}:Pick<Props,'state'|'onCut'|'reduced'>){
  const group=useRef<THREE.Group>(null),chop=useRef(0);
- const number=useNumber(state.tool?String(state.tool):'?');
- const handle=useMemo(()=>new THREE.MeshStandardMaterial({color:THEME.handle,roughness:.45,emissive:THEME.glow,emissiveIntensity:0}),[]);
- useEffect(()=>()=>{handle.dispose();document.body.style.cursor='auto';},[handle]);
+ const blade=useMemo(()=>{
+  const s=new THREE.Shape();
+  s.moveTo(0,0);s.lineTo(2.25,0);s.quadraticCurveTo(2.55,.02,2.75,.2);s.quadraticCurveTo(2.2,.36,1.2,.38);s.lineTo(0,.38);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:.018,bevelEnabled:true,bevelSize:.008,bevelThickness:.006,bevelSegments:2,curveSegments:24});
+  g.rotateX(-Math.PI/2);g.translate(0,0,.19);return g;
+ },[]);
+ useEffect(()=>()=>blade.dispose(),[blade]);
+ const m=useMaterials(()=>({
+  blade:new THREE.MeshStandardMaterial({color:THEME.blade,roughness:.25,metalness:.55}),
+  handle:new THREE.MeshStandardMaterial({color:THEME.graphite,roughness:.45,metalness:.25,emissive:THEME.warm,emissiveIntensity:0}),
+  bolster:new THREE.MeshStandardMaterial({color:THEME.accent,roughness:.38,metalness:.3}),
+  rivet:new THREE.MeshStandardMaterial({color:THEME.metal,roughness:.3,metalness:.8}),
+ }),[]);
+ useEffect(()=>()=>{document.body.style.cursor='auto';},[]);
  const invite=!state.tool;
  useFrame(({clock},dt)=>{
   const g=group.current;if(!g)return;
-  chop.current=Math.max(0,chop.current-dt*3);
+  chop.current=Math.max(0,chop.current-dt*2.6);
   const k=Math.sin(Math.PI*chop.current);
-  g.position.y=k*.45+(invite&&!reduced?hop(clock.elapsedTime):0);
-  g.rotation.z=k*.35;
-  handle.emissiveIntensity=invite&&!reduced?.12+.4*(Math.sin(clock.elapsedTime*3.2)+1)/2:0;
+  g.position.y=k*.4+(invite&&!reduced?hop(clock.elapsedTime):0);
+  g.rotation.x=-k*.5;
+  m.handle.emissiveIntensity=invite&&!reduced?.06+.22*pulse(clock.elapsedTime):0;
  });
  function tap(e:ThreeEvent<MouseEvent>){e.stopPropagation();if(!reduced)chop.current=1;onCut();}
- return <group position={[-.6,0,KNIFE_Z]}>
+ return <group position={[-.45,0,KNIFE_Z]} rotation={[0,.05,0]}>
   <group ref={group}>
-   <RoundedBox args={[2.3,.06,.36]} radius={.025} smoothness={3} position={[.55,.14,0]} castShadow><meshStandardMaterial color={THEME.blade} roughness={.25} metalness={.6}/></RoundedBox>
-   <RoundedBox args={[1.05,.2,.26]} radius={.08} smoothness={4} position={[-1.12,.18,0]} material={handle} castShadow/>
-   {[-1.4,-.85].map(x=><mesh key={x} position={[x,.285,0]}><cylinderGeometry args={[.035,.035,.02,12]}/><meshStandardMaterial color={THEME.blade} metalness={.6} roughness={.3}/></mesh>)}
+   <mesh geometry={blade} position={[-.35,.035,0]} material={m.blade} castShadow receiveShadow/>
+   <RoundedBox args={[.16,.15,.26]} radius={.04} smoothness={4} position={[-.42,.08,0]} material={m.bolster} castShadow/>
+   <RoundedBox args={[1.15,.13,.24]} radius={.06} smoothness={5} position={[-1.08,.072,0]} material={m.handle} castShadow receiveShadow/>
+   {[-1.4,-1.08,-.76].map(x=><mesh key={x} position={[x,.14,0]} material={m.rivet}><cylinderGeometry args={[.028,.028,.012,16]}/></mesh>)}
   </group>
-  <group position={[2.35,0,0]}>
-   <mesh position={[0,.1,0]} castShadow><cylinderGeometry args={[.32,.34,.16,40]}/><meshStandardMaterial color={THEME.token} roughness={.6}/></mesh>
-   <mesh position={[0,.185,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[.5,.5]}/><meshBasicMaterial map={number} transparent toneMapped={false}/></mesh>
-  </group>
-  <mesh position={[.4,.25,0]} onClick={tap} onPointerOver={()=>{document.body.style.cursor='pointer';}} onPointerOut={()=>{document.body.style.cursor='auto';}}>
-   <boxGeometry args={[4.4,.6,.75]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/>
+  <mesh position={[.25,.25,0]} onClick={tap} onPointerOver={pointer('pointer')} onPointerOut={pointer('auto')}>
+   <boxGeometry args={[4.1,.7,1]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/>
   </mesh>
  </group>;
 }
 
 function World(props:Omit<Props,'onUnavailable'>){
- const {state}=props,same=sameSize(state),joined=state.moved.length===2&&same;
+ const {state,reduced}=props,same=sameSize(state),joined=state.moved.length===2&&same;
+ // Brillo cálido suave: invita a mover cuando encajan y se queda fijo cuando ya están juntos.
+ const shine=joined?.035:same?.06:0;
+ const trayGlow=joined?.08:same?.05:0;
  return <>
+  <color attach="background" args={[THEME.background]}/><fog attach="fog" args={[THEME.background,10,24]}/>
   <FitCamera/>
-  <ambientLight intensity={.85} color="#F6F2FF"/><hemisphereLight args={['#FFFFFF','#B9A3EE',.75]}/>
-  <directionalLight castShadow position={[3,8,4]} intensity={1.5} shadow-mapSize={[1024,1024]} shadow-normalBias={.03} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5}/>
-  <group scale={[1,1,.78]} position={[0,0,-.4]}>
-   <mesh position={[0,-.38,0]}><cylinderGeometry args={[4.45,4.55,.34,64]}/><meshStandardMaterial color={THEME.platform[2]} roughness={.8}/></mesh>
-   <mesh position={[0,-.15,0]} receiveShadow><cylinderGeometry args={[4.4,4.45,.14,64]}/><meshStandardMaterial color={THEME.platform[1]} roughness={.8}/></mesh>
-   <mesh position={[0,-.06,0]} receiveShadow><cylinderGeometry args={[4.18,4.18,.06,64]}/><meshStandardMaterial color={THEME.platform[0]} roughness={.85}/></mesh>
+  <ambientLight intensity={.9}/><hemisphereLight args={['#f4f2da','#b5cedb',1.6]}/>
+  <directionalLight position={[-3,7,5]} intensity={2.4} color="#eee8d4" castShadow shadow-mapSize={[1024,1024]} shadow-normalBias={.03} shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4}/>
+  <directionalLight position={[4,2,-3]} intensity={1.8} color="#bbdce8"/>
+  <group position={[0,0,-.35]}>
+   <mesh position={[0,-.09,0]} receiveShadow><cylinderGeometry args={[3.7,3.7,.16,96]}/><meshStandardMaterial color={THEME.platform} roughness={.8}/></mesh>
+   <mesh position={[0,-.19,0]}><cylinderGeometry args={[3.75,3.75,.08,96]}/><meshStandardMaterial color={THEME.platformEdge} roughness={.5} metalness={.4}/></mesh>
   </group>
-  <Knife state={state} onCut={props.onCut} reduced={props.reduced}/>
+  <Knife state={state} onCut={props.onCut} reduced={reduced}/>
   {BARS.map(bar=><Tray key={bar} z={ROW[bar]} cut={state.cut[bar]}/>)}
-  {/* La charola solo muestra ranuras cuando las rebanadas son del mismo tamaño. */}
-  <Tray z={TRAY} cut={joined?state.cut.a:null} glow={same&&state.moved.length<2&&!props.reduced}/>
-  {BARS.map(bar=><Cake key={bar} bar={bar} state={state} onMove={props.onMove} onReturn={props.onReturn} reduced={props.reduced}/>)}
-  {state.moved.length>0&&<Line x={LEFT+widthOf('a')} z={TRAY} y={.62} width={.06} depth={DEPTH+.3} color={THEME.mark}/>}
+  {/* La charola de servir solo muestra marcas cuando las rebanadas de los dos son del mismo tamaño. */}
+  <Tray z={TRAY} cut={joined?state.cut.a:null} serving glow={trayGlow}/>
+  {joined&&<pointLight position={[0,1.4,TRAY+.3]} color={THEME.warmLight} intensity={1.1} distance={4} decay={2}/>}
+  {BARS.map(bar=><Cake key={bar} bar={bar} state={state} onMove={props.onMove} onReturn={props.onReturn} reduced={reduced} shine={shine}/>)}
  </>;
 }
 
 export default function ChocolateScene({onUnavailable,...props}:Props){
  const cleanup=useRef<()=>void>(()=>{});
  useEffect(()=>()=>cleanup.current(),[]);
- return <div className="choco-scene">
-  <Canvas orthographic shadows dpr={[1,1.75]} camera={{position:[0,8,6.2],near:.1,far:60,zoom:50}} gl={{antialias:true,alpha:true}} style={{touchAction:'none'}} resize={{debounce:{resize:120,scroll:0}}}
-   aria-label="Mesa con un cuchillo, dos pasteles y una charola vacía. También puedes usar los botones de abajo."
+ const {tool,cut}=props.state;
+ return <div className="choco-scene" role="img" aria-label={describe(props.state)}>
+  <Canvas shadows dpr={[1,1.75]} camera={{position:[1.2,5.6,7.6],fov:34,near:.1,far:60}} gl={{antialias:true,alpha:false}} style={{touchAction:'none'}} resize={{debounce:{resize:120,scroll:0}}}
+   aria-label="Mesa con un cuchillo, dos pasteles en sus charolas y una charola vacía. También puedes usar los botones de abajo."
    onCreated={({gl})=>{
     let timer=0;const canvas=gl.domElement;
     const lost=(e:Event)=>{e.preventDefault();timer=window.setTimeout(onUnavailable,2500);};
@@ -192,5 +241,10 @@ export default function ChocolateScene({onUnavailable,...props}:Props){
    }}>
    <World {...props}/>
   </Canvas>
+  {/* Tarjeta de esquina como la del foco: en cuántas partes corta el cuchillo. */}
+  <div className="choco-readout bulb-readout" aria-hidden="true">
+   <strong>{tool??`${cut.a} y ${cut.b}`}</strong>
+   <span>{tool?'partes cada pastel':'partes, sin cuchillo'}</span>
+  </div>
  </div>;
 }
