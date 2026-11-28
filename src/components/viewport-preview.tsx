@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Monitor,Smartphone} from 'lucide-react';
 import {useLocation,useNavigate} from 'react-router-dom';
+import {DemoControls} from './demo-controls';
 
 // La app conserva el mismo documento al alternar: las respuestas y los laboratorios
 // no se reinician y sus media queries reciben el ancho real del viewport simulado.
@@ -17,7 +18,7 @@ export function ViewportPreview(){
   return()=>{window.removeEventListener('message',changed);window.removeEventListener('popstate',back);};
  },[]);
  function toggle(){setMobile(value=>{const next=!value;try{sessionStorage.setItem('adelia.viewport',next?'mobile':'desktop');}catch{/* La vista sigue disponible si el navegador no permite guardar la preferencia. */}return next;});}
- return <div className={`viewport-preview ${mobile?'is-mobile':''}`}><button type="button" className="icon-button viewport-toggle" aria-label={mobile?'Volver a vista de escritorio':'Simular vista móvil'} title={mobile?'Vista de escritorio':'Vista móvil'} aria-pressed={mobile} onClick={toggle}>{mobile?<Monitor size={21}/>:<Smartphone size={21}/>}</button><div className="viewport-device"><iframe ref={frame} src={source.current} title="ADELia" allow="microphone; autoplay; fullscreen" allowFullScreen/></div></div>;
+ return <div className={`viewport-preview ${mobile?'is-mobile':''}`}><button type="button" className="icon-button viewport-toggle" aria-label={mobile?'Volver a vista de escritorio':'Simular vista móvil'} title={mobile?'Vista de escritorio':'Vista móvil'} aria-pressed={mobile} onClick={toggle}>{mobile?<Monitor size={21}/>:<Smartphone size={21}/>}</button><DemoControls frame={frame} mobile={mobile}/><div className="viewport-device"><iframe ref={frame} src={source.current} title="ADELia" allow="microphone; autoplay; fullscreen" allowFullScreen/></div></div>;
 }
 
 export function ViewportRouteSync(){

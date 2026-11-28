@@ -1,0 +1,10 @@
+.demo-controls{display:none}
+@media(min-width:980px){
+ .demo-controls{position:fixed;z-index:101;top:66px;right:14px;display:flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);box-shadow:var(--shadow-card);color:var(--primary)}
+ .demo-controls select{width:172px;min-height:34px;padding:4px 10px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font:600 .75rem var(--font-body);cursor:pointer}
+ .demo-controls button{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--primary);cursor:pointer}
+ .demo-controls .demo-play{background:var(--lavender-soft)}
+ .demo-controls button:hover{background:var(--lavender-soft)}
+ .demo-controls :is(button,select):focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+ .demo-status{position:absolute;top:calc(100% + 6px);right:0;max-width:340px;width:max-content;padding:7px 12px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface);box-shadow:var(--shadow-card);font:500 .7rem/1.5 var(--font-body);color:var(--muted);pointer-events:none}
+}

@@ -201,3 +201,11 @@ Los trece laboratorios abren con un área inmersiva que ocupa al menos el viewpo
 Se incorporaron los ejercicios de `diorama-fracciones`: fracciones con dos pasteles y una charola, balanza con pesas que se quitan y devuelven, y robot en un plano cartesiano. Conservan las materias escolares y la vista inmersiva de `main`, la evaluación en el servidor y el reto de transferencia de fracciones. Las escenas 3D se cargan bajo demanda y ofrecen controles de teclado y respaldo 2D; `?modo=2d` permite abrir ese respaldo directamente.
 
 Verificación: 95 pruebas automatizadas aprobadas y compilación de cliente y servidor. Revisión en navegador de las tres escenas a 1440 y 390 px, controles de teclado, los tres respaldos 2D y registro de aciertos con la IA desactivada en un servidor local de prueba. La revisión no incluye dispositivos físicos ni una nueva validación de OpenAI.
+
+## Control de demostración en escritorio
+
+En la esquina superior derecha, el selector permite elegir Fracciones (Secundaria) o El misterio de la caja (Preparatoria). Play comienza en la selección de perfil, elige estudiante, completa el cuestionario y escribe las explicaciones. Se detiene antes de «Preparar mi ruta». Otro Play activa ese botón real y pausa al mostrar el resultado; el siguiente abre el ejercicio elegido desde la ruta y automatiza el laboratorio. Se pausa nuevamente antes de comprobar la idea. Fracciones también permite automatizar el reto de transferencia.
+
+Pausa detiene las acciones pendientes; intervenir con ratón, teclado o rueda también pausa la demo. Puedes navegar libremente y retomar con Play. Replay reinicia el caso seleccionado desde el perfil de estudiante. El control permanece fuera del iframe del prototipo y se oculta por debajo de 980 px. No modifica las reglas, el diseño de las pantallas, las recomendaciones ni las llamadas normales a IA: utiliza los controles existentes y conserva sus efectos habituales sobre el perfil y el progreso.
+
+Verificado con los dos casos en navegador, escritura progresiva, pausa/reanudación, Replay, generación manual seguida de navegación libre, prácticas de ambos laboratorios y reto de transferencia. Las pruebas de navegador usaron un servidor local con IA simulada; no se ejecutaron llamadas nuevas a OpenAI para esta revisión.
