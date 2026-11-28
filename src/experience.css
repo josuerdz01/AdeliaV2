@@ -55,28 +55,18 @@ html[data-vision=low-vision] .discover-page .discovery-image{min-height:0;height
 .profile-modal-actions>.button{flex:1;min-width:0}
 @media(max-width:760px){.profile-dialog-link{padding:18px;gap:12px}.profile-library .library-item>img{width:64px;height:72px;flex-shrink:0}.profile-library .library-item{gap:10px}.profile-modal-actions>.button{font-size:.85rem;padding:12px}}
 
-/* Fracciones · barras de chocolate */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Fracciones · pasteles */
 .choco-lab{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--radius-card);background:var(--lavender-soft)}
 .choco-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.choco-predict{background:var(--surface);border-radius:20px;padding:12px}
-.choco-predict p{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--ink)}
-.choco-predict>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.choco-predict button,.choco-cuts button,.choco-move{min-height:44px;border:2px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
-.choco-predict button[aria-pressed=true],.choco-cuts button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-.choco-predict button:disabled{cursor:default}
-.choco-predict button:disabled:not([aria-pressed=true]){opacity:.45}
 .choco-stage{position:relative;border-radius:22px;overflow:hidden;background:#ECE6FD}
 .choco-scene,.choco-flat{height:300px;width:100%;display:block}
 .choco-chip{position:absolute;top:10px;right:10px;z-index:6;padding:6px 12px;border-radius:14px;background:var(--surface);font-family:var(--font-heading);font-weight:600;color:var(--ink);pointer-events:none}
-.choco-label{display:inline-block;white-space:nowrap;padding:3px 9px;border-radius:var(--radius-pill);background:#ffffffeb;color:var(--ink);font-size:.7rem;font-weight:700;box-shadow:var(--shadow-option)}
 .choco-controls{display:flex;flex-direction:column;gap:10px}
-.choco-row{background:var(--surface);border-radius:20px;padding:12px;border-left:0}
-.choco-row>strong{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.85rem;color:var(--ink)}
-.choco-row>strong::before{content:'';width:16px;height:16px;border-radius:5px;background:#7A4A2E}
-.choco-row-b>strong::before{background:#DB6F8C}
-.choco-cuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:8px}
-.choco-cuts button{padding:0;border-radius:14px}
+.choco-move,.choco-knife{min-height:44px;border:2px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
 .choco-move{width:100%;border-color:var(--primary);color:var(--primary)}
+.choco-knife{width:100%;min-height:48px;border-color:var(--primary);font-size:1rem}
 .choco-move:disabled{opacity:.4;cursor:default;border-color:var(--line);color:var(--muted)}
 .choco-message{margin:0;padding:12px 14px;border-radius:18px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem;min-height:3.2em}
 .choco-message.tone-retry{background:var(--honey-soft)}
@@ -144,3 +134,21 @@ html[data-vision=low-vision] .discover-page .discovery-image{min-height:0;height
  .reference-quiz[data-step="0"] .accessibility-options legend{margin-bottom:20px}
  .reference-quiz[data-step="0"] .reference-guide p{max-width:720px;font-size:.85rem;line-height:1.7}
 }
+
+/* Robot en el plano */
+.robot-lab{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:30px;background:var(--mint-soft);overflow:hidden}
+.robot-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.robot-stage{position:relative;border-radius:22px;overflow:hidden;background:#f4fbf7}
+.robot-scene,.robot-flat{height:300px;width:100%;display:block}
+.robot-coords{position:absolute;top:10px;left:10px;padding:8px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);font-family:var(--font-heading);font-size:1.3rem;line-height:1;color:var(--primary);pointer-events:none}
+.robot-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.robot-palette button{min-height:56px;border:2px solid var(--line);border-radius:var(--radius-control);background:var(--surface);color:var(--primary);font-size:1.8rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow-option)}
+.robot-palette button:disabled{opacity:.4;cursor:default}
+.robot-program{list-style:none;margin:0;padding:10px;display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center;border-radius:18px;background:var(--surface)}
+.robot-chip{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--lavender-soft);color:var(--primary);font-size:1.5rem;font-weight:700;border:2px solid transparent}
+.robot-chip.is-active{background:var(--honey);border-color:var(--primary);transform:scale(1.1)}
+.robot-empty{color:var(--muted);font-weight:700;font-size:.85rem}
+.robot-actions{display:flex;gap:8px;align-items:center}
+.robot-message{margin:0;padding:12px 14px;border-radius:18px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem;min-height:3.2em}
+.robot-message.tone-retry{background:var(--honey-soft)}
+.robot-message.tone-good{background:var(--mint-soft);color:var(--success)}

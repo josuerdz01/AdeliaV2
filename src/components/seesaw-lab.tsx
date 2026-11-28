@@ -39,6 +39,8 @@ export function SeesawLab({nonvisual=false}:{nonvisual?:boolean}){
 
  const {text,tone}=balanceMessage(state);
  const flat=<SeesawFlat state={state}/>;
+ // En 3D la escena indica qué hacer: los botones quedan solo para lectores de pantalla y teclado.
+ const showControls=nonvisual||unavailable||params.get('modo')==='2d';
 
  return <section className="seesaw-lab">
   <div className="seesaw-toolbar">
@@ -46,7 +48,7 @@ export function SeesawLab({nonvisual=false}:{nonvisual?:boolean}){
    <button className="quiet-button" onClick={()=>setState(INITIAL_SEESAW)}>Reiniciar</button>
   </div>
   <div className="seesaw-stage">
-   {nonvisual||unavailable||params.get('modo')==='2d'?flat:
+   {showControls?flat:
     <SceneBoundary fallback={flat}>
      <Suspense fallback={<div className="experiment-loading">Preparando el sube y baja 3D…</div>}>
       <SeesawScene state={state} onToggle={toggle} onUnavailable={()=>setUnavailable(true)} reduced={reduced}/>
@@ -57,7 +59,7 @@ export function SeesawLab({nonvisual=false}:{nonvisual?:boolean}){
     <span>vs {remaining(state,'right')} kg</span>
    </div>
   </div>
-  <div className="seesaw-controls">
+  <div className={`seesaw-controls${showControls?'':' sr-only'}`}>
    {SIDES.map(({side,name})=><div key={side} className="seesaw-side" role="group" aria-label={name}>
     <strong>{name}</strong>
     <button disabled={remaining(state,side)===0} onClick={()=>removeOne(side)}>Quitar 1 kg</button>

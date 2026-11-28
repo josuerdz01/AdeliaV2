@@ -1,4 +1,4 @@
-// Respaldo 2D de las barras de chocolate. El SVG se anuncia como imagen: los toques
+// Respaldo 2D de los dos pasteles largos y la charola. El SVG se anuncia como imagen: los toques
 // son un atajo y las mismas acciones están en los botones de .choco-controls.
 import { useId } from 'react';
 import { AMOUNTS, canMove, describe, fits, type BarId, type ChocoState } from '../../shared/chocolate';
@@ -9,7 +9,9 @@ type Props = {
   onReturn: (bar: BarId) => void;
 };
 
-const COLORS: Record<BarId, string> = { a: '#8B5A3C', b: '#E88FA6' };
+const COLORS: Record<BarId, string> = { a: '#6B3E26', b: '#E88FA6' };
+const FROSTING: Record<BarId, string> = { a: '#8B5A3C', b: '#F6C1CF' };
+const FROSTING_HEIGHT = 12;
 const EMPTY = '#FFF9F0';
 const LINE = '#222039';
 const AMBER = '#E59A1F';
@@ -26,6 +28,16 @@ function CutLines({ parts, y, from = 0, to = WIDTH }: { parts: number; y: number
   const positions = Array.from({ length: parts - 1 }, (_, i) => ((i + 1) * WIDTH) / parts)
     .filter(x => x > from + 0.5 && x < to - 0.5);
   return <>{positions.map(x => <line key={x} x1={LEFT + x} x2={LEFT + x} y1={y} y2={y + HEIGHT} stroke={LINE} strokeWidth="2" />)}</>;
+}
+
+/** Bizcocho con una franja de betún arriba. */
+function Cake({ bar, x, y, width, onClick, cursor }: { bar: BarId; x: number; y: number; width: number; onClick?: () => void; cursor?: string }) {
+  return (
+    <g onClick={onClick} style={{ cursor: cursor ?? 'default' }}>
+      <rect x={x} y={y} width={width} height={HEIGHT} fill={COLORS[bar]} />
+      <rect x={x} y={y} width={width} height={FROSTING_HEIGHT} fill={FROSTING[bar]} />
+    </g>
+  );
 }
 
 function Label({ y, children }: { y: number; children: string }) {
@@ -53,10 +65,10 @@ export default function ChocolateFlat({ state, onMove, onReturn }: Props) {
         <g clipPath={clip(bar)}>
           <rect x={LEFT} y={y} width={WIDTH} height={HEIGHT} fill={EMPTY} />
           {here && (
-            <rect
-              x={LEFT} y={y} width={widthOf(bar)} height={HEIGHT} fill={COLORS[bar]}
+            <Cake
+              bar={bar} x={LEFT} y={y} width={widthOf(bar)}
               onClick={movable ? () => onMove(bar) : undefined}
-              style={{ cursor: movable ? 'pointer' : 'default' }}
+              cursor={movable ? 'pointer' : 'default'}
             />
           )}
           <CutLines parts={cut} y={y} />
@@ -93,14 +105,14 @@ export default function ChocolateFlat({ state, onMove, onReturn }: Props) {
         ))}
       </defs>
       <rect width="480" height="312" rx="18" fill="#fff" />
-      {sourceBar('a', 'Leche')}
-      {sourceBar('b', 'Fresa')}
-      <Label y={ROWS.tray}>Barra de abajo</Label>
+      {sourceBar('a', 'Pastel de chocolate')}
+      {sourceBar('b', 'Pastel de fresa')}
+      <Label y={ROWS.tray}>Charola</Label>
       <g clipPath={clip('tray')}>
         <rect x={LEFT} y={ROWS.tray} width={WIDTH} height={HEIGHT} fill={EMPTY} />
         {segments.map(({ bar, start }) => (
-          <g key={bar} onClick={() => onReturn(bar)} style={{ cursor: 'pointer' }}>
-            <rect x={LEFT + start} y={ROWS.tray} width={widthOf(bar)} height={HEIGHT} fill={COLORS[bar]} stroke={LINE} strokeWidth="2" />
+          <g key={bar}>
+            <Cake bar={bar} x={LEFT + start} y={ROWS.tray} width={widthOf(bar)} onClick={() => onReturn(bar)} cursor="pointer" />
             {sharedCut === null && (
               // Cada chocolate conserva el tamaño de sus pedazos, contado desde donde empieza.
               <g transform={`translate(${start} 0)`}>

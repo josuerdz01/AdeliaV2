@@ -105,10 +105,13 @@ function Weight({side,index,angle,state,onToggle,reduced,invite}:{side:Side;inde
   g.position.y=THREE.MathUtils.damp(g.position.y,target.y+Math.sin(Math.PI*lift.current)*.55,speed,dt);
   g.position.z=THREE.MathUtils.damp(g.position.z,target.z,speed,dt);
   g.rotation.z=removed||drag.current?.moved?0:angle.current;
-  // Invitación al primer toque: brillo cálido y un saltito, sin letreros encima.
-  const t=clock.elapsedTime,phase=(t%1.6)/1.6;
-  material.emissiveIntensity=invite&&!reduced?.1+.35*(Math.sin(t*3.2)+1)/2:0;
-  if(invite&&!reduced&&phase<.3)g.position.y+=Math.sin(phase/.3*Math.PI)*.14;
+  // Invitación: brillo cálido y un saltito, sin letreros encima. La pesa que se puede quitar
+  // primero lo hace una vez; las del piso lo hacen desfasadas para invitar a volver a ponerlas.
+  const t=clock.elapsedTime,floorHop=removed&&!drag.current?.moved&&!reduced;
+  const phase=((t+(floorHop?index*.55+(side==='right'?.3:0):0))%1.6)/1.6;
+  const tilted=difference(state)!==0,strength=floorHop?(tilted?1:.45):1;
+  material.emissiveIntensity=(invite||floorHop)&&!reduced?strength*(.1+.35*(Math.sin(t*3.2)+1)/2):0;
+  if((invite||floorHop)&&!reduced&&phase<.3)g.position.y+=Math.sin(phase/.3*Math.PI)*.14*(floorHop&&tilted?1.8:strength);
  });
 
  const pointAt=(e:ThreeEvent<PointerEvent>)=>{const z=group.current?.position.z??0;return e.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),-z),hit);};
