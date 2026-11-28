@@ -328,3 +328,12 @@ La comprobación de IA usó respuestas simuladas y no ejecutó solicitudes reale
 - [x] Trece laboratorios inmersivos con controles en primer plano, explicación debajo y reto después; conservar el estado al recorrer estas secciones y al salir de pantalla completa.
 - [x] 70 pruebas automatizadas aprobadas y comprobación real con OpenAI de un diagnóstico de Primaria y Español.
 - [x] Revisión funcional de los trece laboratorios a 390 y 1440 px, sin errores de JavaScript ni desbordamiento horizontal. Comprobados controles, representación seleccionada en fracciones, escena 3D, pantalla completa, explicación debajo y regreso conservando el estado.
+
+## Integración de la rama de ejercicios · 28 de noviembre
+
+- [x] Integrar desde `diorama-fracciones` únicamente fracciones con pasteles, balanza de pesas y robot en coordenadas, con sus modelos, escenas, pruebas y entradas del catálogo.
+- [x] Resolver los conflictos de catálogo y página de lección conservando las tres materias escolares y la vista inmersiva de `main`.
+- [x] Adaptar instrucciones y escenas a la vista actual y mostrar controles 2D cuando falle la carga de una escena.
+- [x] 95 pruebas automatizadas aprobadas y compilación de TypeScript, cliente y servidor.
+- [x] Revisar las tres escenas en navegador a 1440 y 390 px, resolver sus prácticas con teclado, probar los tres respaldos 2D y registrar los aciertos con el backend local sin IA. Fracciones conserva el paso a su reto de transferencia.
+- La revisión se hizo en el navegador del equipo; no sustituye pruebas táctiles en dispositivos físicos ni validación nueva con OpenAI.

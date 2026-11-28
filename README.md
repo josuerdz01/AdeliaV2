@@ -195,3 +195,9 @@ El paso «¿Cómo quieres leer y responder?» está oculto. La pregunta sobre c�
 El diagnóstico contiene 18 preguntas: dos por cada combinación de materia y etapa. Cada una presenta un título breve, la situación completa, la pregunta y las cuatro opciones, en ese orden. El servidor evalúa exactamente las preguntas de la etapa seleccionada y genera las fortalezas a partir de esos aciertos.
 
 Los trece laboratorios abren con un área inmersiva que ocupa al menos el viewport. Los controles y la observación del modelo aparecen primero, con una invitación específica a actuar. «Entender lo que pasó» lleva a la explicación debajo del experimento y el reto continúa después. El botón de pantalla completa usa la capacidad del navegador cuando está disponible; salir conserva el estado del modelo. Las actividades de lectura mantienen su composición habitual.
+
+## Integración de tres laboratorios · 28 de noviembre
+
+Se incorporaron los ejercicios de `diorama-fracciones`: fracciones con dos pasteles y una charola, balanza con pesas que se quitan y devuelven, y robot en un plano cartesiano. Conservan las materias escolares y la vista inmersiva de `main`, la evaluación en el servidor y el reto de transferencia de fracciones. Las escenas 3D se cargan bajo demanda y ofrecen controles de teclado y respaldo 2D; `?modo=2d` permite abrir ese respaldo directamente.
+
+Verificación: 95 pruebas automatizadas aprobadas y compilación de cliente y servidor. Revisión en navegador de las tres escenas a 1440 y 390 px, controles de teclado, los tres respaldos 2D y registro de aciertos con la IA desactivada en un servidor local de prueba. La revisión no incluye dispositivos físicos ni una nueva validación de OpenAI.
