@@ -286,3 +286,33 @@ La ampliación conserva la ruta inicial curada de ocho pasos. No se atribuye una
 - [x] Activar noUnusedLocals y noUnusedParameters como comprobaciones permanentes de TypeScript.
 - [x] Compilación y 59 pruebas aprobadas. Veinte cambios consecutivos entre las cinco pestañas, a 390 y 1440 px, con opacidad uno, sin animación global ni desbordamiento horizontal en móvil.
 - [x] Medir una consulta inicial de notificaciones durante esos veinte cambios y otra al abrir la campana. Verificar lectura persistente, biblioteca, accesibilidad, bienvenida, selección de perfil, cuestionario, Aula y detalle del alumno. Sin errores de consola.
+
+
+## Coherencia del recorrido · 28 de noviembre
+
+- [x] Conservar la identidad visual de ADELia: tipografía, paleta, pingüino, tarjetas y controles existentes.
+- [x] Ordenar accesibilidad → etapa educativa → apoyos para aprender (lectura con voz y dictado). Separar ambos grupos también en Mi perfil; el lector de pantalla no activa la voz de ADELia automáticamente.
+- [x] Eliminar la pantalla intermedia «Tu aventura comenzará» y mantener un contador continuo de diez pasos.
+- [x] Ofrecer dos ejercicios de cada una de las diez materias. Si hay varios intereses, elegir explícitamente el tema inicial. Compartir preguntas entre cliente y servidor y calcular los aciertos en el servidor.
+- [x] Conservar la materia elegida en la ruta, al cambiar apoyos y al continuar sin análisis. Limpiar las respuestas al cambiar de materia y recuperar las preferencias al revisar el cuestionario.
+- [x] Ajustar bienvenida, selección de perfil, inicio y resultados para que sus acciones describan el siguiente destino. Distinguir una primera actividad de una actividad para retomar.
+- [x] Ajustar la narrativa de Aula: preparar preguntas, escuchar explicaciones, consultar intentos y cerrar con una reflexión. Mostrar orden y límite de diez preguntas. Retirar respuesta y puntuación del controlador al finalizar. Conservar el recorrido de presentación existente.
+- [x] Comprobar 63 pruebas automatizadas, TypeScript, compilación de cliente/servidor y ausencia de errores en el diff.
+- [x] Recorrer la interfaz a 390 y 1440 px: accesibilidad, apoyos, evaluación de matemáticas, ruta, Mi perfil, Aula y cierre de dinámica, sin desbordamiento ni errores de JavaScript. Comprobar cambio de materia, voz independiente del lector de pantalla y recuperación al fallar el análisis.
+
+La comprobación de IA usó respuestas simuladas y no ejecutó solicitudes reales. El estado de conexión se actualizó en la revisión siguiente.
+
+
+## Tarjetas, minilecciones y OpenAI · 28 de noviembre
+
+- [x] Benchmark de Brilliant: participación activa, feedback específico y siguiente paso breve, conservando el estilo de ADELia.
+- [x] Bienvenida deslizable con tacto, ratón, teclado y controles explícitos.
+- [x] Iconos de presentación habitual, texto ampliado y lector de pantalla; tarjetas en tres columnas en escritorio.
+- [x] Mensajes verdes específicos de cada pantalla y respuestas anteriores abiertas automáticamente.
+- [x] Revisión de razonamientos incorrectos con IA, observación concreta y minilección con pregunta para reintentar. El resultado lógico y el progreso se conservan ante errores del proveedor.
+- [x] Vista móvil de 390 px desde un botón discreto en escritorio, manteniendo las respuestas al alternar.
+- [x] Labs limitado a trece ejercicios interactivos.
+- [x] Reutilización autorizada de la configuración anterior de ADELia mediante referencia local, sin copiar la clave. El servidor informa `aiAvailable: true`.
+- [x] Tres comprobaciones reales con OpenAI: ruta inicial, razonamiento incorrecto con minilección y razonamiento correcto desde el endpoint de la app.
+- [x] 66 pruebas automatizadas y compilación de cliente/servidor aprobadas.
+- [x] Revisión renderizada y funcional a 390 y 1440 px: gesto táctil, arrastre, teclado, accesibilidad, simulador, conservación de texto, respuestas abiertas, trece Labs y minilección ante error. Sin errores de JavaScript ni desbordamiento horizontal. Comprobadas navegación atrás, recarga y persistencia de la vista móvil.

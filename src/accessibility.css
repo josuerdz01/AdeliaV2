@@ -98,3 +98,12 @@ button.roulette-stage:focus-visible{outline-offset:10px}
 @media(max-width:760px){.action-dock{gap:8px;padding:10px;border-radius:22px;align-items:stretch}.action-dock>.button{padding:12px;font-size:.8rem;line-height:1.5}.action-dock.with-navigation{bottom:calc(96px + env(safe-area-inset-bottom))}.modal-footer{padding-inline:20px}.learning-path{padding:20px}.learning-path li{gap:10px}.accessibility-option{padding:15px;gap:12px}.reference-result{padding-bottom:210px}.controller-footer>.button,.controller-footer>.quiet-button{flex:1;min-width:0;font-size:.75rem;padding:10px;line-height:1.4}}
 @media(max-width:420px){html[data-vision=low-vision] .action-dock{flex-direction:column}.page.has-action-dock{padding-bottom:330px}}
 @media(prefers-reduced-motion:reduce){.auth-tab-pill,.auth-alias-reveal{transition:none}}
+
+/* Los apoyos comparten las tarjetas y los tokens de ADELia. */
+.accessibility-options .learning-support-options{margin-top:24px}
+.reference-quiz .accessibility-options .learning-support-options{margin-top:0}
+.learning-support-options .dictation-preference{margin:0}
+.diagnostic-review{border-radius:var(--radius-card);background:var(--surface);padding:16px 20px;font-size:.85rem;line-height:1.7}
+.diagnostic-review summary{min-height:44px;align-content:center;cursor:pointer;color:var(--primary);font-weight:700}
+.diagnostic-review>div{padding-top:14px}
+.diagnostic-review p{font-size:.85rem;margin-top:6px}

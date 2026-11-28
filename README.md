@@ -29,21 +29,21 @@ El servidor admite `OPENAI_API_KEY`, `OPENAI_DIAGNOSTIC_MODEL` y `OPENAI_TUTOR_M
 
 ## Flujos
 
-1. Bienvenida → selección de perfil → Conozcámonos mejor (apoyos de accesibilidad y las seis pantallas originales) → dos reactivos y explicación → ruta sugerida.
+1. Bienvenida → selección de perfil → accesibilidad → etapa educativa → apoyos para aprender (lectura con voz y dictado) → intereses y tema inicial → preferencia de aprendizaje y lectura → dos ejercicios de la materia elegida → explicación → ruta sugerida. El progreso se cuenta de forma continua en diez pasos; se eliminó la pantalla intermedia «Tu aventura comenzará».
 2. El análisis combina preferencias declaradas con dos reactivos y una explicación. Es una orientación inicial, no una prueba de dominio general. Si OpenAI falla se muestra el error y se permite explorar sin presentar un análisis simulado.
 3. Descubre muestra datos curiosos independientes del catálogo, con etiquetas para abrir ejercicios relacionados. Conserva el desplazamiento vertical con encaje por tema, botones y teclado. Selecciona seis tarjetas por tanda según intentos recientes, temas por reforzar, actividades por completar, intereses y señales de exploración. Cada tercer espacio favorece explorar otros temas; un acierto posterior sustituye el error anterior. Al final se puede actualizar la selección. Los guardados viven en Mi perfil.
-4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes. La explicación es obligatoria, escrita o dictada; una explicación breve o imprecisa no elimina el acierto lógico. OpenAI puede revisar el razonamiento por separado y proponer una mejora; si falla, el acierto sigue registrado.
+4. Fracciones permite convertir 3/4 y 1/6 a doceavos, construir una representación y responder un reto. Para marcar la lección como completada se requiere acertar un segundo ejercicio con cantidades diferentes. La explicación es obligatoria, escrita o dictada; una explicación breve o imprecisa no elimina el acierto lógico. OpenAI revisa el razonamiento por separado, tanto al acertar como al equivocarse. En una respuesta incorrecta ofrece una observación y una minilección con una pregunta para reintentar, sin revelar la respuesta final. Si falla el servicio, el intento se conserva y las pistas se identifican como guía.
 5. «Un foco, dos estados» conserva la escena 3D y el sonido opcional de V1. Explorar → predecir tres cambios → cambiar la regla de los símbolos. La transferencia se registra en Lógica y reglas.
-6. Mi perfil conserva intentos, lecciones completadas, guardados, tamaño de texto y acceso opcional a la cuenta. Revisar el punto de partida vuelve a la primera tarjeta de bienvenida. El acceso destacado a ADELia Aula está al principio del perfil.
+6. Mi perfil conserva intentos, lecciones completadas, guardados, tamaño de texto y acceso opcional a la cuenta. Revisar el punto de partida abre directamente el cuestionario con las preferencias guardadas. El acceso destacado a ADELia Aula está al principio del perfil.
 7. ADELia Aula permite crear grupos, consultar señales por alumno y por grupo, revisar lecciones completadas y dirigir proyecciones.
 
 ## Accesibilidad y voz
 
-El primer paso del cuestionario permite elegir presentación habitual, baja visión o uso sin apoyo visual, activar el dictado y solicitar la lectura. Dictar y escuchar son preferencias independientes. La voz está desactivada por defecto y su API exige la preferencia guardada. Los apoyos se guardan antes de continuar y se pueden editar en Mi perfil. Los perfiles anteriores reciben valores por defecto sin perder sus datos.
+El primer paso del cuestionario permite elegir presentación habitual, baja visión o uso sin apoyo visual. Tras la etapa educativa aparece un paso separado de apoyos para aprender, con lectura con voz y dictado. Elegir lector de pantalla no activa automáticamente la voz de ADELia. Dictar y escuchar son preferencias independientes. La voz está desactivada por defecto y su API exige la preferencia guardada. Los apoyos se guardan antes de continuar y se pueden editar en Mi perfil. Los perfiles anteriores reciben valores por defecto sin perder sus datos.
 
 Baja visión amplía el texto y aumenta el contraste. El modo sin apoyo visual ofrece descripciones y controles por teclado para el foco y el prisma, sin depender del lienzo 3D. Fracciones mantiene etiquetas y una lectura de su estado. Los ejercicios, las pistas, el cuestionario y la retroalimentación registran sus textos para el altavoz del encabezado. Solo se prepara y muestra la voz si se eligió escuchar; no requiere un perfil de discapacidad.
 
-La ruta combina las respuestas de los reactivos con preferencias funcionales de presentación. Comienza con reglas o textos breves y escala hacia actividades con más variables; todos los temas siguen disponibles. Completar una actividad actualiza la recomendación al siguiente paso pendiente. Las preferencias no se usan para inferir menor capacidad ni para cambiar aciertos.
+La nueva evaluación ofrece dos ejercicios propios de cada una de las diez materias. Si se eligen varios intereses, el estudiante indica con cuál empezar. El servidor valida la materia y las dos respuestas, calcula los aciertos con el catálogo compartido y envía únicamente esa evidencia al análisis. La ruta comienza con actividades de la materia evaluada; los apoyos modifican su presentación sin desviar al estudiante a otra materia. Los perfiles y peticiones anteriores conservan compatibilidad. Completar una actividad actualiza la recomendación al siguiente paso pendiente. Las preferencias no se usan para inferir menor capacidad ni para cambiar aciertos.
 
 El dictado graba al pulsar el micrófono y transcribe al detenerlo, usando `MediaRecorder` y OpenAI `gpt-transcribe` desde el servidor. Admite WebM, MP4 (Safari), Ogg y WAV; cada grabación dura como máximo un minuto y el endpoint limita el audio a 6 MB. Solo funciona con la preferencia de dictado guardada. El audio se procesa en memoria y se envía a OpenAI; no se guarda en disco en ADELia. Ante un error de conexión se puede reintentar la misma grabación. Cambiar de pantalla o desactivar el apoyo cierra el micrófono y cancela la petición. Si no hay grabación/API disponible, se usa el reconocimiento del navegador conservando las palabras provisionales, con salida de espera y errores recuperables. Siempre se revisa el texto antes de enviar la respuesta. La integración sigue la [documentación oficial de transcripción](https://developers.openai.com/api/docs/guides/speech-to-text).
 
@@ -158,7 +158,7 @@ Verificación de esta ampliación: 59 pruebas automatizadas, compilación de cli
 
 Usar siempre el pingüino aprobado con birrete y moño, sin cabello. La referencia compartida está en `src/lib/brand.ts`; no reutilizar `penguin_tutor_avatar.png`, la variante anterior con cabello. La marca y los iconos de instalación ya usan la identidad aprobada.
 
-Biblioteca y Accesibilidad y voz se abren desde Mi perfil en las hojas modales de la app. La biblioteca conserva pestañas para completadas y guardados, incluidas las curiosidades. Los cambios de accesibilidad se guardan explícitamente; cancelar o cerrar descarta el borrador local. El buscador de Labs muestra el foco en el contenedor completo.
+Biblioteca y Accesibilidad y aprendizaje se abren desde Mi perfil en las hojas modales de la app. La biblioteca conserva pestañas para completadas y guardados, incluidas las curiosidades. Los cambios de accesibilidad se guardan explícitamente; cancelar o cerrar descarta el borrador local. El buscador de Labs muestra el foco en el contenedor completo.
 
 ## Portadas definitivas de Labs
 
@@ -171,3 +171,16 @@ Las pantallas principales aparecen directamente al cambiar de pestaña. La trans
 Las notificaciones pertenecen a la sesión mediante `NotificationsProvider`: se conservan al navegar y se actualizan con la actividad, al cambiar de perfil y al abrir la campana. Las peticiones anteriores se cancelan y el estado de otra cuenta no se muestra. Los contextos de aplicación y voz mantienen referencias estables para evitar renders provocados únicamente por una notificación temporal o un cambio de ruta.
 
 TypeScript comprueba `noUnusedLocals` y `noUnusedParameters` durante `pnpm check` y `pnpm build`. Se retiraron 19 importaciones sin uso, el manejo duplicado del scroll y 130 selectores obsoletos de versiones anteriores de onboarding, voz, perfil y Aula. Las clases construidas dinámicamente conservan sus reglas.
+
+
+## Bienvenida, retroalimentación y vista móvil · 28 de noviembre
+
+La bienvenida es un carrusel de tres tarjetas con gesto táctil, arrastre de ratón, flechas del teclado, indicadores y botón de avance. Conserva las ilustraciones y tokens de ADELia. El bloque verde del cuestionario explica la acción de cada pantalla; accesibilidad añade iconos y tres tarjetas en escritorio. «Recordar mis respuestas» comienza abierto.
+
+En escritorio, el botón de móvil de la esquina alterna entre la vista normal y un viewport móvil de 390 px. La app conserva el mismo documento al cambiar el ancho, de modo que las explicaciones escritas y los laboratorios no se reinician. La dirección sigue la navegación interna y se mantienen micrófono y pantalla completa. En pantallas pequeñas no se muestra el botón.
+
+Labs ofrece solo los 13 ejercicios interactivos. Las cinco actividades de lectura siguen disponibles en las rutas de aprendizaje y en otros recorridos de la app.
+
+Referencia de producto: [cómo enseña Brilliant](https://brilliant.org/about/). Se tomaron como referencia la participación activa y el feedback específico según la respuesta: Labs prioriza la manipulación y la nueva retroalimentación señala un punto concreto, explica brevemente la idea y propone un siguiente paso. Se conserva la identidad y el contenido propios de ADELia.
+
+La configuración local puede contener `ADELIA_ENV_FILE` como referencia a un archivo existente autorizado. El cargador resuelve la referencia después de leer `.env.local` y solo importa los ajustes de OpenAI de ese archivo: no modifica el puerto ni la base de datos de ADELia V2. No es necesario duplicar la clave.

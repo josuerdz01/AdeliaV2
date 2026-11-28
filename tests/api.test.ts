@@ -11,3 +11,32 @@ test('el modo de ejemplo está marcado y la cuenta conserva el progreso del invi
 test('el foco exige predecir y aplicar la regla nueva antes de completar la lección',async()=>{const f=await fixture();try{const c=f.client();await c('/bootstrap');const body={lessonId:'foco',answer:0,explanation:'El símbolo depende de la regla que acordamos, no de la luz misma.',hints:0,clientId:'foco-rule-before',phase:'transfer'};assert.equal((await c('/attempts',body)).status,400);const prediction=await c('/attempts',{...body,phase:'practice',answer:1,clientId:'foco-three-taps'});assert.equal(prediction.data.correct,true);assert.equal(prediction.data.completed,false);const transfer=await c('/attempts',{...body,clientId:'foco-new-rule'});assert.equal(transfer.data.completed,true);assert.deepEqual(transfer.data.progress.completed,['foco']);assert.equal(transfer.data.progress.attempts[0].skill,'logic');}finally{await f.close();}});
 test('una explicación breve conserva el acierto y una explicación vacía se rechaza',async()=>{const f=await fixture();try{const c=f.client();await c('/bootstrap');const result=await c('/attempts',{lessonId:'foco',answer:1,explanation:'no sé',hints:0,clientId:'correct-short-reason'});assert.equal(result.status,200);assert.equal(result.data.correct,true);assert.equal(result.data.progress.attempts[0].correct,true);assert.equal(result.data.reasoning.status,'unavailable');const empty=await c('/attempts',{lessonId:'foco',answer:0,explanation:'   ',hints:0,phase:'transfer',clientId:'correct-empty-reason'});assert.equal(empty.status,400);assert.deepEqual(empty.data.fields,['explanation']);const transfer=await c('/attempts',{lessonId:'foco',answer:0,explanation:'Regla nueva: encendido es 0.',hints:0,phase:'transfer',clientId:'correct-short-transfer'});assert.equal(transfer.data.correct,true);assert.equal(transfer.data.completed,true);assert.equal(transfer.data.reasoning.status,'unavailable');assert.deepEqual(transfer.data.progress.completed,['foco']);}finally{await f.close();}});
 test('una observación de IA y un fallo del proveedor conservan el acierto y la lección completada',async()=>{let reviews=0;const fetcher:typeof fetch=async()=>{reviews++;return reviews===1?new Response(JSON.stringify({output:[{content:[{type:'output_text',text:JSON.stringify({status:'developing',feedback:'Acertaste. Conecta los tres cambios con el estado final.'})}]}]})):new Response('{}',{status:503});};const f=await fixture({apiKey:'test-key',fetcher});try{const c=f.client();await c('/bootstrap');const practice=await c('/attempts',{lessonId:'foco',answer:1,explanation:'porque sí',hints:0,clientId:'ai-reasoning-practice'});assert.equal(practice.status,200);assert.equal(practice.data.correct,true);assert.equal(practice.data.reasoning.status,'developing');assert.equal(practice.data.reasoning.source,'openai');assert.equal(practice.data.progress.attempts[0].correct,true);const transfer=await c('/attempts',{lessonId:'foco',answer:0,explanation:'porque sí',hints:0,phase:'transfer',clientId:'ai-reasoning-transfer'});assert.equal(transfer.status,200);assert.equal(transfer.data.correct,true);assert.equal(transfer.data.completed,true);assert.equal(transfer.data.reasoning.status,'unavailable');assert.equal(transfer.data.reasoning.source,'guide');assert.deepEqual(transfer.data.progress.completed,['foco']);assert.equal(transfer.data.progress.attempts.length,2);assert.equal(reviews,2);}finally{await f.close();}});
+
+test('una respuesta incorrecta recibe revisión de su razonamiento y una minilección sin sumar una completada',async()=>{
+ let sent:{answerCorrect:boolean;studentResponse:string}|undefined;
+ const miniLesson={explanation:'Cada toque cambia el estado del foco.',prompt:'¿Cómo queda después del primer toque?'};
+ const f=await fixture({apiKey:'test-key',fetcher:async(_url,request)=>{
+  sent=JSON.parse(JSON.parse(String(request?.body)).input);
+  return new Response(JSON.stringify({output:[{content:[{type:'output_text',text:JSON.stringify({status:'developing',feedback:'Revisa cada cambio de estado, uno a la vez.',miniLesson})}]}]}));
+ }});
+ try{
+  const c=f.client();await c('/bootstrap');
+  const response=await c('/attempts',{lessonId:'foco',answer:0,explanation:'Pensé que tres cambios lo dejan igual.',hints:0,clientId:'incorrect-ai-mini'});
+  assert.equal(response.status,200);assert.equal(response.data.correct,false);assert.equal(response.data.completed,false);
+  assert.equal(sent?.answerCorrect,false);assert.equal(sent?.studentResponse,'0 · Apagado');
+  assert.equal(response.data.reasoning.source,'openai');assert.deepEqual(response.data.reasoning.miniLesson,miniLesson);
+  assert.equal(response.data.progress.attempts[0].correct,false);assert.deepEqual(response.data.progress.completed,[]);
+ }finally{await f.close();}
+});
+
+test('un fallo de IA al equivocarse conserva el intento y ofrece una pista identificada como guía',async()=>{
+ const f=await fixture({apiKey:'test-key',fetcher:async()=>new Response('{}',{status:503})});
+ try{
+  const c=f.client();await c('/bootstrap');
+  const response=await c('/attempts',{lessonId:'fracciones',answer:0,explanation:'Sumé los números de arriba y los de abajo.',hints:0,clientId:'incorrect-ai-unavailable'});
+  assert.equal(response.status,200);assert.equal(response.data.correct,false);assert.equal(response.data.reasoning.source,'guide');
+  assert.equal(response.data.reasoning.status,'unavailable');assert.ok(response.data.reasoning.miniLesson.explanation);
+  assert.doesNotMatch(response.data.reasoning.feedback,/acertaste|tu acierto/i);
+  assert.equal(response.data.progress.attempts.length,1);assert.deepEqual(response.data.progress.completed,[]);
+ }finally{await f.close();}
+});

@@ -16,3 +16,5 @@ export const ACTIVITY_LESSONS:Lesson[]=[
  {id:'puentes',category:'Lógica',skill:'logic',title:'Un puente con dos llaves',image:'lab-puentes-8ac37e3a.webp',color:'honey',minutes:5,eyebrow:'Cumplir dos condiciones',description:'Prueba dos llaves y descubre qué necesita un puente para abrirse.',text:'El puente se abre solo cuando las dos llaves están activas al mismo tiempo. Una sola llave no basta. Esta regla aparece en decisiones de todos los días: para salir necesitas tener tus cosas listas y permiso para salir.',question:'Si solo una llave está activa, ¿qué pasa con el puente?',options:['Se abre por completo.','Se queda cerrado.','Se abre la mitad, siempre.','Las llaves dejan de funcionar.'],correct:1,why:'La regla pide las dos llaves al mismo tiempo. Con una sola falta una condición y el puente permanece cerrado.',hints:['Prueba primero cada llave por separado.','Ahora activa ambas. ¿Qué cambia?','La palabra «y» indica que se necesitan las dos condiciones.']},
 ];
 export const isActivity=(id:string)=>ACTIVITY_LESSONS.some(l=>l.id===id);
+
+export const isInteractiveLesson=(id:string)=>['fracciones','foco','optica'].includes(id)||isActivity(id);

@@ -1,7 +1,7 @@
 import {MASCOT_AVATAR} from '../lib/brand';
 import type {CSSProperties} from 'react';
 import {Link} from 'react-router-dom';
-import {Check,ChevronRight,Lightbulb} from 'lucide-react';
+import {BookOpen,Check,ChevronRight,Lightbulb} from 'lucide-react';
 import type {AttemptResult} from '../../shared/types';
 import {AnimatedIcon} from './animated-icon';
 import {Modal} from './modal';
@@ -19,11 +19,12 @@ export function LessonFeedback({result,hasTransfer,onTransfer,onClose}:{result:A
    <div className="discovery-mascot"><img src={MASCOT_AVATAR} alt=""/><span>{result.correct?<AnimatedIcon name="checkCircle" size={27}/>:<Lightbulb size={25}/>}</span></div>
    <span className="discovery-outcome">{result.correct?<><Check size={16}/>¡Respuesta correcta!</>:'Cada intento te acerca'}</span>
    <h3>{title}</h3>
-   <p>{result.feedback}</p><ReadAloud label="Escuchar esta retroalimentación" text={`${result.correct?'Respuesta correcta.':'Cada intento te acerca.'} ${title} ${result.feedback} ${result.reasoning?.feedback??''}`}/>
-   {result.correct&&result.reasoning&&<aside className={`reasoning-note reasoning-${result.reasoning.status}`}>
+   <p>{result.feedback}</p><ReadAloud label="Escuchar esta retroalimentación" text={`${result.correct?'Respuesta correcta.':'Cada intento te acerca.'} ${title} ${result.feedback} ${result.reasoning?.feedback??''} ${result.reasoning?.miniLesson?.explanation??''} ${result.reasoning?.miniLesson?.prompt??''}`}/>
+   {result.reasoning&&<aside className={`reasoning-note reasoning-${result.reasoning.status}`}>
     <span className="reasoning-note-icon"><AnimatedIcon name={result.reasoning.status==='clear'?'sparkles':'lightbulb'} size={20}/></span>
-    <div><strong>{result.reasoning.status==='clear'?'Tu explicación conecta la idea':result.reasoning.status==='developing'?'Afinemos tu explicación':'Tu acierto sigue registrado'}</strong><p>{result.reasoning.feedback}</p></div>
+    <div><strong>{!result.correct?(result.reasoning.source==='openai'?'Una observación sobre tu razonamiento':'Una pista para seguir'):result.reasoning.status==='clear'?'Tu explicación conecta la idea':result.reasoning.status==='developing'?'Afinemos tu explicación':'Tu acierto sigue registrado'}</strong><p>{result.reasoning.feedback}</p></div>
    </aside>}
+   {!result.correct&&result.reasoning?.miniLesson&&<aside className="reasoning-note mini-lesson"><span className="reasoning-note-icon"><BookOpen size={20}/></span><div><strong>Una idea antes de volver a intentar</strong><p>{result.reasoning.miniLesson.explanation}</p><p className="mini-lesson-prompt">{result.reasoning.miniLesson.prompt}</p></div></aside>}
 
   </div>
  </Modal>;
